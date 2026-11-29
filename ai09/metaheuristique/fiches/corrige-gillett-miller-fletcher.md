@@ -43,6 +43,16 @@ En cas d'ex æquo, annonce ta règle sur la copie. Ici : D d'abord, puis par num
 
 </details>
 
+## Question 1 en interactif
+
+Les deux méthodes pas à pas sur le graphe : choisis l'onglet « axe fig. 2 » ou « axe fig. 3 », puis avance avec « Étape suivante » (ou les flèches du clavier après avoir cliqué dans le cadre). Fais chaque étape sur ta feuille avant de cliquer. Le troisième onglet montre l'autre départage des ex æquo.
+
+<iframe class="embed" src="/ai09/metaheuristique/ateliers/gillett-miller-fletcher.html?embed=1&amp;tab=0" title="Atelier Gillett-Miller + Fletcher sur la grille Q = 8" loading="lazy"></iframe>
+
+[Ouvrir l'atelier en plein écran](/ai09/metaheuristique/ateliers/gillett-miller-fletcher.html)
+
+Les corrections écrites ci-dessous reprennent les mêmes étapes, à recopier sur ta copie.
+
 ## Question 1a : axe de la figure 2
 
 <details class="corr"><summary>Voir les clusters</summary>

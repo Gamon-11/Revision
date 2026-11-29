@@ -191,6 +191,13 @@
   function slug(t) {
     return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
+  /* les ateliers intégrés dans une fiche (?embed=1) envoient leur hauteur */
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || typeof e.data.rvEmbedHeight !== "number") return;
+    document.querySelectorAll("iframe.embed").forEach(function (f) {
+      if (f.contentWindow === e.source) f.style.height = Math.ceil(e.data.rvEmbedHeight) + 2 + "px";
+    });
+  });
   function renderFiche() {
     var src = new URLSearchParams(location.search).get("src") || "";
     var loc = locateItem(src);
