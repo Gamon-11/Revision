@@ -27,6 +27,10 @@ fiche.html                  lecteur de fiches Markdown (tableaux, formules LaTeX
 assets/data.js              TOUT le contenu (UV, sections, ressources)
 assets/app.js, site.css     rendu et style communs
 ai09/index.html             page de l'UV : rappel de ce qu'il faut réviser + sections
+ai30/index.html             page de l'UV AI30 (systèmes multi-agents)
+ai30/cours/fiches/*.md      questions de cours avec réponses
+ai30/vote/exercices/*.md    exemples du CM04 vote et annales corrigés
+ai30/vote/ateliers/         calculateur de vote interactif
 ai09/metaheuristique/       section Métaheuristique
   index.html                page de la section (générée depuis data.js)
   ateliers/*.html           ateliers interactifs autonomes
@@ -52,3 +56,4 @@ ai09/metaheuristique/       section Métaheuristique
 1. Ajouter un objet dans `uvs` de `assets/data.js` (`id`, `code`, `nom`, `resume`, `couleur`, `sections`).
 2. Créer `<id>/index.html` en copiant `ai09/index.html` : changer `data-uv="ai09"` et remplacer le bloc de rappel
    (format de l'épreuve, priorités, antisèche) par celui de la nouvelle UV.
+3. Facultatif : `prochaine: "…"` dans l'UV affiche une carte « Prochaine section » sur sa page.

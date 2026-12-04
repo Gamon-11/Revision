@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI30 · Révisions</title>
+<meta name="description" content="Ce qu'il faut réviser pour le final AI30 (systèmes multi-agents) et les sections de révision.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem("rv-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="uv" data-uv="ai30">
+<header id="top" class="top"></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">AI30 · Final systèmes multi-agents (ex-IA04)</p>
+    <h1>Ce qu'il faut réviser pour le final</h1>
+    <p class="lead">Les six annales (P18 à A24) mélangent questions de cours sur les agents, vote, Go et des chapitres pas encore vus (jeux, indices de pouvoir, appariements, croyances). Le vote tombe chaque année depuis A21, et en FISA il a même son exercice réservé : c'est la priorité.</p>
+  </section>
+
+  <div class="layout-uv">
+    <section class="panel" aria-labelledby="t-format">
+      <h3 id="t-format">Format de l'épreuve</h3>
+      <p>2 h, <strong>2 feuilles A4 manuscrites recto-verso</strong> autorisées (A22 à A24). 5 ou 6 exercices rendus sur <strong>2 copies séparées</strong>, 0,5 point de présentation. « L'élégance, la précision et la concision font partie des critères » : 5 lignes max par question de cours.</p>
+      <div class="exam">
+        <div class="copie status-ok"><div class="n">Bloc 1</div><div class="t">Vote et choix social</div><div class="pts">3–5,5 pts</div><div class="skip">A21 Coombs, A22 électeur médian, A23 Condorcet en Go, A24 référendum (FISA). Section <a href="/ai30/vote">Vote</a>.</div></div>
+        <div class="copie status-ok"><div class="n">Bloc 2</div><div class="t">Agents, SMA, Go, REST</div><div class="pts">2–5 pts</div><div class="skip">A21 agent cognitif, A23 Pokémon (Ferber, boucle PDA), P18-P19 REST. Section <a href="/ai30/cours">Questions de cours</a>.</div></div>
+        <div class="copie status-todo"><div class="n">Bloc 3</div><div class="t">Jeux, pouvoir, appariements, croyances</div><div class="pts">≈ 10 pts</div><div class="skip">Chapitres pas encore vus en CM : à ajouter ensuite.</div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-prio">
+      <h2 class="section-title" id="t-prio">Priorités, dans l'ordre <span class="count" id="progress-label"></span></h2>
+      <div class="progress" aria-hidden="true"><span></span></div>
+      <ol class="prio">
+        <li><input type="checkbox" id="p-duels" aria-labelledby="pl-duels"><div><div class="ptitle" id="pl-duels"><span class="rank">1</span> Calculer toutes les règles de vote sur un profil <span class="badge-hot">chaque année</span></div>
+          <div class="pdesc">Duels et graphe de majorité, simple, deux tours, Borda, Copeland, Simpson, IRV, Coombs, tournoi. <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex04-quatre-regles-quatre-gagnants.md">Ex 4</a> · <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex05-sans-gagnant-condorcet.md">Ex 5</a> · <a href="/ai30/vote/ateliers/calculateur-vote.html">Calculateur</a></div></div></li>
+        <li><input type="checkbox" id="p-coombs" aria-labelledby="pl-coombs"><div><div class="ptitle" id="pl-coombs"><span class="rank">2</span> Coombs et la manipulation (A21)</div>
+          <div class="pdesc">Dérouler Coombs avec la règle de départage, définir le vote stratégique, trouver un bulletin qui manipule. <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex06-coombs-manipulation.md">Ex 6</a></div></div></li>
+        <li><input type="checkbox" id="p-contre" aria-labelledby="pl-contre"><div><div class="ptitle" id="pl-contre"><span class="rank">3</span> Contre-exemples et propriétés</div>
+          <div class="pdesc">Les quatre paradoxes du deux-tours, Borda viole l'IIA, May, Arrow, électeur médian et pic simple. <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex03-paradoxes-deux-tours.md">Ex 3</a> · <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex07-proprietes-median-arrow.md">Ex 7</a></div></div></li>
+        <li><input type="checkbox" id="p-fisa" aria-labelledby="pl-fisa"><div><div class="ptitle" id="pl-fisa"><span class="rank">4</span> Les exercices FISA et « ChatGPT » <span class="badge-hot">FISA</span></div>
+          <div class="pdesc">A22 Ex 2b (Condorcet de ChatGPT), A23 Ex 5 (programme Go), A24 Ex 5 (référendum). <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex08-chatgpt-condorcet.md">Ex 8</a> · <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex09-referendum-a24-fisa.md">Ex 9</a></div></div></li>
+        <li><input type="checkbox" id="p-agents" aria-labelledby="pl-agents"><div><div class="ptitle" id="pl-agents"><span class="rank">5</span> Questions de cours sur les agents et la simulation</div>
+          <div class="pdesc">Agent, SMA, réactif ou cognitif, environnement, Ferber, boucle perception/délibération/action, boucle de simulation. <a href="/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-agents-sma-simulation.md">Fiche</a></div></div></li>
+        <li><input type="checkbox" id="p-go" aria-labelledby="pl-go"><div><div class="ptitle" id="pl-go"><span class="rank">6</span> Lire du Go concurrent</div>
+          <div class="pdesc">Prévoir l'affichage, repérer data race et deadlock, channels, mutex, WaitGroup, context. <a href="/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-go-concurrence.md">Fiche</a></div></div></li>
+        <li><input type="checkbox" id="p-rest" aria-labelledby="pl-rest"><div><div class="ptitle" id="pl-rest"><span class="rank">7</span> REST, JSON et conception d'un SMA communicant</div>
+          <div class="pdesc">Verbes et codes HTTP, adressage orienté ressources, agents et messages d'un système (P18, P19). <a href="/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-communication-rest-json.md">Fiche</a></div></div></li>
+      </ol>
+      <p class="skip">Plus au programme : logique modale et JADE (P18, P19). Les coches sont gardées dans ton navigateur.</p>
+    </section>
+
+    <section aria-labelledby="t-cheat">
+      <h2 class="section-title" id="t-cheat">Antisèche</h2>
+      <div class="cheats">
+        <div class="panel">
+          <h3>Duels de Condorcet</h3>
+          <p>N(x, y) = votants qui classent x avant y. x <strong>bat</strong> y si N(x, y) &gt; N(y, x). Gagnant de Condorcet : bat tous les autres (unique, peut ne pas exister).</p>
+          <ul class="tight">
+            <li>Copeland : +1 par duel gagné, −1 perdu</li>
+            <li>Simpson : min<sub>y</sub> N(x, y), le plus grand gagne</li>
+            <li>Kemeny : ordre qui minimise les désaccords par paire</li>
+            <li>Contrôle : N(x, y) + N(y, x) = n ; Borda total = n·m(m−1)/2</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Éliminations successives</h3>
+          <ul class="tight">
+            <li><strong>Deux tours</strong> : &gt; 50 % au 1er tour, sinon duel des deux premiers</li>
+            <li><strong>IRV</strong> : on élimine le <em>moins</em> de premières places</li>
+            <li><strong>Coombs</strong> : on élimine le <em>plus</em> de dernières places</li>
+            <li>Majorité = strictement plus de n/2. <strong>Annoncer le départage.</strong></li>
+          </ul>
+          <p>Deux-tours : ni monotone, ni participation, ni séparable, manipulable, pas Condorcet (mais jamais le perdant de Condorcet).</p>
+        </div>
+        <div class="panel">
+          <h3>Go : pièges</h3>
+          <ul class="tight">
+            <li>Channel non bufferisé : envoi bloquant jusqu'à la réception (deadlock si personne ne lit)</li>
+            <li><code>n++</code> n'est pas atomique : mutex ou microservice par channel</li>
+            <li>Fin de <code>main</code> = fin de toutes les goroutines</li>
+            <li><code>len(v)/2</code> : division entière (A23)</li>
+            <li>JSON : champs en majuscule seulement, slice nil → <code>null</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-sec">
+      <h2 class="section-title" id="t-sec">Sections <span class="count" id="sections-count"></span></h2>
+      <div class="grid" id="sections"></div>
+    </section>
+  </div>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="/assets/data.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -140,6 +140,111 @@ window.SITE = {
          * Prochaine section : copier le bloc ci-dessus, changer id / titre / resume,
          * puis ajouter la page dans tools/pages.py (ou copier /ai09/ppc/index.html).
          */
+      ],
+      prochaine: "PLNE, à ajouter quand elle sera vue en cours."
+    },
+    {
+      id: "ai30",
+      code: "AI30",
+      nom: "Systèmes multi-agents",
+      examen: "Final AI30 (ex-IA04)",
+      resume: "Agents et SMA, Go et concurrence, communication REST/JSON, simulation, théorie du choix social et vote.",
+      couleur: "#1f8a5b",
+      prochaine: "Théorie des jeux, indices de pouvoir, appariements, croyances : à ajouter quand ils seront vus en cours.",
+
+      sections: [
+        {
+          id: "cours",
+          titre: "Questions de cours",
+          recherche: "Chercher (ex. Ferber, deadlock, REST, Arrow)…",
+          resume: "Les questions de cours qui peuvent tomber, tirées des CM 00 à 04 et des annales P18 à A24, avec la réponse attendue en 5 lignes max.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : ce qui tombe à l'examen, annale par annale, et ce qui concerne les FISA.",
+              items: [
+                { type: "fiche", titre: "Cartographie des annales", resume: "P18, P19, A21 à A24 : format, exercices, chapitres, exercices FISA et ordre de révision.", src: "/ai30/cours/fiches/cartographie-annales.md", tags: ["annales", "priorités", "FISA"] }
+              ]
+            },
+            {
+              titre: "1 · Agents, SMA et simulation",
+              resume: "Définitions, environnement, Ferber, boucle perception/délibération/action, boucle de simulation. Tombé en P18, P19, A21, A23.",
+              items: [
+                { type: "fiche", titre: "Agents, SMA et simulation", resume: "19 questions : agent, SMA, réactif ou cognitif (A21), dimensions de l'environnement (P18), vrai/faux (P19), Ferber et Pokémon (A23), boucle de simulation, barrière, conception d'un SMA (P19).", src: "/ai30/cours/fiches/qc-agents-sma-simulation.md", tags: ["CM00", "simulation", "A23"] }
+              ]
+            },
+            {
+              titre: "2 · Go et concurrence",
+              resume: "Lire un programme Go, prévoir son affichage, trouver la data race ou le deadlock.",
+              items: [
+                { type: "fiche", titre: "Go et concurrence", resume: "Slices, interfaces, composition, goroutines, channels, deadlock, data race, mutex, WaitGroup, microservice, context. Sorties vérifiées.", src: "/ai30/cours/fiches/qc-go-concurrence.md", tags: ["CM01", "goroutines", "channels"] }
+              ]
+            },
+            {
+              titre: "3 · Communication, REST et JSON",
+              resume: "Systèmes répartis, sockets, REST orienté ressources, API du serveur de vote, JSON. Tombé en P18 et P19.",
+              items: [
+                { type: "fiche", titre: "Communication, REST et JSON", resume: "Centralisé ou réparti, serveur TCP, verbes et codes HTTP, adressage REST (P18, P19), handler Go, pièges de encoding/json.", src: "/ai30/cours/fiches/qc-communication-rest-json.md", tags: ["CM02", "REST", "JSON"] }
+              ]
+            },
+            {
+              titre: "4 · Choix social",
+              resume: "Les définitions et théorèmes du CM04 à réciter ; les calculs sont dans la section Vote.",
+              items: [
+                { type: "fiche", titre: "Choix social et vote", resume: "SWF et SCF, relations d'ordre, Condorcet, méthodes par score, assentiment, May, Arrow, électeur médian, jury de Condorcet.", src: "/ai30/cours/fiches/qc-choix-social.md", tags: ["CM04", "théorèmes"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "vote",
+          titre: "Vote (CM04)",
+          recherche: "Chercher (ex. Coombs, Copeland, A21, FISA)…",
+          resume: "Tous les exemples du CM04 corrigés et justifiés, puis les exercices de vote des annales (A21, A22, A23, A24 FISA). Un calculateur pour vérifier tes calculs.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : les règles et les propriétés sur une page, et l'outil pour vérifier tes calculs.",
+              items: [
+                { type: "fiche", titre: "Mémo : règles et propriétés", resume: "Vocabulaire, les 13 règles du cours, tableau des propriétés, théorèmes et pièges de rédaction. À recopier sur la feuille A4.", src: "/ai30/vote/exercices/memo-vote.md", tags: ["mémo", "feuille A4"] },
+                { type: "atelier", titre: "Calculateur de vote", resume: "Tous les profils du cours et des annales : duels, graphe de majorité, simple, deux tours, Borda, Copeland, Simpson, Kemeny, IRV, Coombs, tournoi, avec les étapes.", href: "/ai30/vote/ateliers/calculateur-vote.html", tags: ["vérifier", "interactif"] }
+              ]
+            },
+            {
+              titre: "1 · Condorcet et majorité",
+              resume: "Duels, graphe de majorité, scrutin à un et deux tours (diapos 12 à 16, 27-28, 39-40).",
+              items: [
+                { type: "exercice", titre: "Ex 1 : gagnant de Condorcet et graphe de majorité", resume: "Les trois petits profils du cours, le paradoxe de Condorcet, ce qu'il faut savoir réciter.", src: "/ai30/vote/exercices/ex01-condorcet-graphe.md", tags: ["Condorcet", "graphe"] },
+                { type: "exercice", titre: "Ex 2 : majoritaire à un et deux tours", resume: "Perdant de Condorcet élu, le même profil à deux tours, dictature de la majorité et Borda.", src: "/ai30/vote/exercices/ex02-majoritaire-1-2-tours.md", tags: ["plurality", "deux tours"] }
+              ]
+            },
+            {
+              titre: "2 · Les paradoxes du deux-tours",
+              resume: "Les quatre contre-exemples à recopier : manipulation, non-monotonie, abstention, séparabilité (diapos 17 à 26).",
+              items: [
+                { type: "exercice", titre: "Ex 3 : manipulation, monotonie, participation, séparabilité", resume: "Avant / après pour chaque profil, la propriété violée et un tableau récapitulatif.", src: "/ai30/vote/exercices/ex03-paradoxes-deux-tours.md", tags: ["contre-exemple", "propriétés"] }
+              ]
+            },
+            {
+              titre: "3 · Calculer toutes les règles",
+              resume: "Les deux exercices de calcul du CM04 : quatre règles, quatre gagnants (diapo 34), puis le profil 5/4/3 sans gagnant de Condorcet.",
+              items: [
+                { type: "exercice", titre: "Ex 4 : quatre règles, quatre gagnants", resume: "Simple d, deux tours a, Borda b, Condorcet c : chaque calcul détaillé avec ses contrôles.", src: "/ai30/vote/exercices/ex04-quatre-regles-quatre-gagnants.md", tags: ["Borda", "diapo 34"] },
+                { type: "exercice", titre: "Ex 5 : sans gagnant de Condorcet", resume: "Profil 5/4/3 : graphe, Copeland, Simpson, Young, Dodgson, Kemeny, tournoi selon l'agenda, IRV.", src: "/ai30/vote/exercices/ex05-sans-gagnant-condorcet.md", tags: ["Copeland", "Kemeny", "TD04"] },
+                { type: "exercice", titre: "Ex 6 : Coombs et vote stratégique (A21)", resume: "Coombs contre IRV sur l'exemple du cours, puis l'annale A21 : Coombs pas à pas et la manipulation de l'agent 1.", src: "/ai30/vote/exercices/ex06-coombs-manipulation.md", tags: ["Coombs", "A21", "manipulation"] }
+              ]
+            },
+            {
+              titre: "4 · Théorie et annales",
+              resume: "Propriétés à démontrer, électeur médian, Arrow, et les exercices ChatGPT et FISA des annales.",
+              items: [
+                { type: "exercice", titre: "Ex 7 : propriétés, électeur médian, Arrow", resume: "Borda viole l'IIA, deux-tours non Condorcet (A21), pic simple (TD04), ChatGPT et l'électeur médian (A22), May, Arrow, jury.", src: "/ai30/vote/exercices/ex07-proprietes-median-arrow.md", tags: ["A22", "Arrow", "pic simple"] },
+                { type: "exercice", titre: "Ex 8 : ChatGPT et Condorcet (A22 FISA, A23)", resume: "Trouver les erreurs d'un raisonnement de ChatGPT, puis d'un programme Go ; version corrigée testée.", src: "/ai30/vote/exercices/ex08-chatgpt-condorcet.md", tags: ["FISA", "A23", "Go"] },
+                { type: "exercice", titre: "Ex 9 : gouvernance par référendum (A24 FISA)", resume: "Abstention, suite de référendums pour ruiner tout le monde, pouvoir de l'agenda.", src: "/ai30/vote/exercices/ex09-referendum-a24-fisa.md", tags: ["FISA", "A24"] }
+              ]
+            }
+          ]
+        }
       ]
     }
   ]

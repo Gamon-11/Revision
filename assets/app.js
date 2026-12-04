@@ -98,7 +98,7 @@
       return '<a class="card" href="/' + esc(uv.id) + "/" + esc(s.id) + '"><h3>' + esc(s.titre) + "</h3><p>" + esc(s.resume) + "</p>" +
         '<div class="meta">' + chips + "</div></a>";
     }).join("") +
-      '<div class="card uv-card soon" style="border-top-width:1px"><h3>Prochaine section</h3><p>PLNE, à ajouter quand elle sera vue en cours.</p></div>';
+      (uv.prochaine ? '<div class="card uv-card soon" style="border-top-width:1px"><h3>Prochaine section</h3><p>' + esc(uv.prochaine) + '</p></div>' : "");
     var cnt = document.getElementById("sections-count");
     if (cnt) cnt.textContent = secs.length + " section" + (secs.length > 1 ? "s" : "");
     initChecklist(uv.id);
