@@ -107,25 +107,109 @@
     initChecklist(uv.id);
   }
 
+  /* Priorités : un item qui renvoie vers des ateliers prend la couleur de la dernière
+   * note FSRS (liseré gauche) et un badge « à revoir » quand un atelier est dû ;
+   * un item sans atelier garde sa case à cocher (gardée dans le navigateur). */
   function initChecklist(uvId) {
-    var boxes = document.querySelectorAll(".prio input[type=checkbox]");
-    if (!boxes.length) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll(".prio > li"));
+    if (!items.length) return;
     var key = "rv-check-" + uvId;
     var state = {};
     try { state = JSON.parse(store(key) || "{}") || {}; } catch (e) { state = {}; }
     var bar = document.querySelector(".progress span");
     var lbl = document.getElementById("progress-label");
-    function update() {
+    var cards = null; // null : pas connecté (ou pas encore chargé)
+
+    function atelierLinks(li) {
+      return Array.prototype.slice.call(li.querySelectorAll('a[href*="/ateliers/"]'));
+    }
+    items.forEach(function (li) {
+      if (atelierLinks(li).length) {
+        li.classList.add("has-atelier");
+        var cb = li.querySelector("input[type=checkbox]");
+        if (cb) cb.remove();
+      }
+    });
+    var boxes = document.querySelectorAll(".prio input[type=checkbox]");
+
+    function paint() {
       var done = 0;
       boxes.forEach(function (b) { b.closest("li").classList.toggle("done", b.checked); if (b.checked) done++; });
-      if (bar) bar.style.width = (100 * done / boxes.length) + "%";
-      if (lbl) lbl.textContent = done + " / " + boxes.length + " maîtrisés";
+      items.forEach(function (li) {
+        var links = atelierLinks(li);
+        if (!links.length) return;
+        var old = li.querySelector(".rv-due");
+        if (old) old.remove();
+        li.querySelectorAll(".rv-dot").forEach(function (d) { d.remove(); });
+        li.style.removeProperty("--rv-note");
+        li.classList.remove("rv-unrated", "rv-rated");
+        if (!cards) return;
+        var worst = 0, rated = 0, due = 0;
+        var finJour = window.RV.startOfDay(new Date()).getTime() + 864e5;
+        links.forEach(function (a) {
+          var c = cards[window.RV.itemId(a.getAttribute("href"))];
+          if (!c) return;
+          rated++;
+          if (!worst || c.derniere_note < worst) worst = c.derniere_note;
+          var dueNow = new Date(c.echeance).getTime() < finJour;
+          if (dueNow) due++;
+          var n = window.RV.NOTES[c.derniere_note - 1];
+          if (n) {
+            var dot = document.createElement("span");
+            dot.className = "rv-dot";
+            dot.style.background = n.couleur;
+            dot.title = "Dernière note : " + n.nom + (dueNow ? " · à revoir" : "");
+            a.parentNode.insertBefore(dot, a);
+          }
+        });
+        if (rated && worst) {
+          li.classList.add("rv-rated");
+          li.style.setProperty("--rv-note", window.RV.NOTES[worst - 1].couleur);
+        } else {
+          li.classList.add("rv-unrated");
+        }
+        if (rated === links.length) done++;
+        if (due) {
+          var b = document.createElement("a");
+          b.className = "rv-due";
+          b.href = "/revision";
+          b.textContent = "à revoir";
+          b.title = due > 1 ? due + " ateliers à revoir aujourd'hui" : "Atelier à revoir aujourd'hui";
+          li.appendChild(b);
+        }
+      });
+      var total = items.length;
+      if (bar) bar.style.width = (100 * done / total) + "%";
+      if (lbl) lbl.textContent = done + " / " + total + " faits";
     }
+
     boxes.forEach(function (b) {
       b.checked = !!state[b.id];
-      b.addEventListener("change", function () { state[b.id] = b.checked; store(key, JSON.stringify(state)); update(); });
+      b.addEventListener("change", function () { state[b.id] = b.checked; store(key, JSON.stringify(state)); paint(); });
     });
-    update();
+    paint();
+
+    // notes FSRS : seulement si connecté, sinon rien ne s'affiche
+    if (!document.querySelector(".prio li.has-atelier")) return;
+    loadSrs().then(function () { return window.RV.getUser(); }).then(function (user) {
+      if (!user) return;
+      return window.RV.loadCards().then(function (rows) {
+        cards = {};
+        rows.forEach(function (r) { cards[r.item_id] = r; });
+        paint();
+      });
+    }).catch(function () {});
+  }
+
+  function loadSrs() {
+    if (window.RV) return Promise.resolve();
+    return new Promise(function (ok, ko) {
+      var s = document.createElement("script");
+      s.src = "/assets/srs.js";
+      s.onload = ok;
+      s.onerror = ko;
+      document.head.appendChild(s);
+    });
   }
 
   /* ---------- page section ---------- */
