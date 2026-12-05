@@ -31,6 +31,11 @@ ai30/index.html             page de l'UV AI30 (systèmes multi-agents)
 ai30/cours/fiches/*.md      questions de cours avec réponses
 ai30/vote/exercices/*.md    exemples du CM04 vote et annales corrigés
 ai30/vote/ateliers/         calculateur de vote interactif
+connexion.html              connexion / inscription (email + mot de passe + pseudo)
+revision.html               tableau de révision espacée (FSRS), façon Anki
+assets/srs.js               Supabase + FSRS, et bloc « note la difficulté » en bas des ateliers
+supabase/migration.sql      tables et règles de sécurité à lancer dans Supabase
+supabase/MISE-EN-PLACE.md   les réglages Supabase à faire une fois
 ai09/metaheuristique/       section Métaheuristique
   index.html                page de la section (générée depuis data.js)
   ateliers/*.html           ateliers interactifs autonomes
@@ -41,6 +46,8 @@ ai09/metaheuristique/       section Métaheuristique
 
 - **Atelier** : déposer le `.html` dans `ai09/<section>/ateliers/`, puis ajouter dans `assets/data.js`
   `{ type: "atelier", titre: "…", resume: "…", href: "/ai09/<section>/ateliers/mon-atelier.html", tags: ["…"] }`.
+  Ajouter juste avant `</body>` : `<script src="/assets/srs.js" data-atelier defer></script>` (bloc de notation).
+  L'atelier apparaît tout seul dans le tableau de révision comme « nouveau ».
 - **Fiche ou corrigé** : déposer le `.md` dans `ai09/<section>/fiches/`, puis ajouter
   `{ type: "fiche", titre: "…", resume: "…", src: "/ai09/<section>/fiches/ma-fiche.md" }`
   (`type: "corrige"` pour un corrigé). Les blocs ```` ```latex ```` sont rendus en formules.
@@ -57,3 +64,13 @@ ai09/metaheuristique/       section Métaheuristique
 2. Créer `<id>/index.html` en copiant `ai09/index.html` : changer `data-uv="ai09"` et remplacer le bloc de rappel
    (format de l'épreuve, priorités, antisèche) par celui de la nouvelle UV.
 3. Facultatif : `prochaine: "…"` dans l'UV affiche une carte « Prochaine section » sur sa page.
+
+## Comptes et révision espacée
+
+Chaque camarade crée un compte (email, mot de passe, pseudo) sur `/connexion`. En bas de chaque atelier,
+il note la difficulté : Again, Hard, Good ou Easy. L'algorithme FSRS (bibliothèque ts-fsrs, version FSRS-6,
+intervalles en jours) calcule la date de la prochaine révision. `/revision` liste les ateliers en retard,
+à revoir aujourd'hui, les nouveaux (3 par jour par défaut, réglable) et ceux à venir.
+
+Les données sont dans Supabase ; chacun ne voit que les siennes (règles RLS). Mise en place :
+voir `supabase/MISE-EN-PLACE.md`. Les bibliothèques sont copiées dans `assets/vendor` (pas de CDN).

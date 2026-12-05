@@ -45,9 +45,12 @@
       return (i ? '<span class="sep">/</span>' : "") +
         (last ? '<span class="here">' + esc(x[0]) + "</span>" : '<a href="' + x[1] + '">' + esc(x[0]) + "</a>");
     }).join("");
+    var pseudo = store("rv-pseudo"); /* mis à jour par assets/srs.js */
     h.className = "top";
     h.innerHTML = '<div class="wrap"><a class="brand" href="/"><span class="logo" aria-hidden="true">R</span>' + esc(SITE.titre) + "</a>" +
       '<nav class="crumbs" aria-label="Fil d\'Ariane">' + c + '</nav><span class="spacer"></span>' +
+      (pseudo ? '<a class="user-link" id="rv-user" href="/revision" title="Mon tableau de révision">' + esc(pseudo) + "</a>"
+              : '<a class="user-link" id="rv-user" href="/connexion">Connexion</a>') +
       '<button class="icon-btn" id="theme" type="button" aria-label="Changer de thème"></button></div>';
     var b = document.getElementById("theme");
     function paint() { b.textContent = currentTheme() === "dark" ? "☀" : "☾"; }
@@ -272,6 +275,8 @@
   else if (page === "uv") renderUv();
   else if (page === "section") renderSection();
   else if (page === "fiche") renderFiche();
+  else if (page === "revision") header([["Mes révisions", ""]]);
+  else if (page === "connexion") header([["Connexion", ""]]);
   else header([]);
   footer();
 })();
