@@ -265,35 +265,40 @@
     ".rv-link{appearance:none;border:0;background:none;padding:0;color:var(--rv-accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}" +
     ".rv-err{color:#c23b3b;font-size:.9rem;margin-top:10px}";
 
-  function mountRating() {
+  /* id : identifiant de l'item (par défaut, l'adresse de la page) ;
+   * opts.parent : où placer le bloc (par défaut, en bas de body) ;
+   * opts.titre : titre du bloc (par défaut « Atelier terminé ? »). */
+  function mountRating(id, opts) {
+    opts = opts || {};
     var qs = new URLSearchParams(location.search);
     if (qs.get("embed") === "1" || window.top !== window.self) return; // pas dans un atelier intégré à une fiche
-    var id = itemId(location.pathname);
+    if (typeof id !== "string") id = itemId(location.pathname);
+    var T = opts.titre || "Atelier terminé ?";
     var st = document.createElement("style");
     st.textContent = CSS;
     document.head.appendChild(st);
     var box = document.createElement("section");
     box.className = "rv-rate";
     box.setAttribute("aria-label", "Révision espacée");
-    box.innerHTML = "<h2>Atelier terminé ?</h2><p>Chargement…</p>";
-    document.body.appendChild(box);
+    box.innerHTML = "<h2>" + T + "</h2><p>Chargement…</p>";
+    (opts.parent || document.body).appendChild(box);
     var here = encodeURIComponent(location.pathname);
 
     getUser().then(function (user) {
       if (!user) {
-        box.innerHTML = "<h2>Atelier terminé ?</h2><p>Connecte-toi pour noter sa difficulté et le retrouver au bon moment dans ton tableau de révision.</p>" +
+        box.innerHTML = "<h2>" + T + "</h2><p>Connecte-toi pour noter sa difficulté et le retrouver au bon moment dans ton tableau de révision.</p>" +
           '<a href="/connexion?next=' + here + '">Se connecter ou créer un compte →</a>';
         return;
       }
       getProfile(user).catch(function () {});
       return loadCard(id).then(function (row) { draw(row, false); });
     }).catch(function (e) {
-      box.innerHTML = "<h2>Atelier terminé ?</h2><p class=\"rv-err\">" + esc(errText(e)) + "</p>";
+      box.innerHTML = "<h2>" + T + "</h2><p class=\"rv-err\">" + esc(errText(e)) + "</p>";
     });
 
     function draw(row, corriger) {
       if (row && isToday(row.derniere_revision) && !corriger) return drawDone(row);
-      box.innerHTML = "<h2>" + (corriger ? "Corriger ta note" : "Atelier terminé ? Note la difficulté") + "</h2>" +
+      box.innerHTML = "<h2>" + (corriger ? "Corriger ta note" : T + " Note la difficulté") + "</h2>" +
         "<p>" + (row && !corriger ? "Dernière note : " + label(row.derniere_note) + ". " : "") +
         "Sois honnête : c'est ce qui règle la date de la prochaine révision.</p>" +
         '<div class="rv-btns">' + NOTES.map(function (n) {
@@ -351,11 +356,12 @@
     humanDelay: humanDelay,
     fmtDate: fmtDate,
     errText: errText,
-    esc: esc
+    esc: esc,
+    mountRating: mountRating
   };
 
   if (thisScript && thisScript.hasAttribute("data-atelier")) {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountRating);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mountRating(); });
     else mountRating();
   }
 })();

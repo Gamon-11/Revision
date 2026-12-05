@@ -114,10 +114,14 @@ a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .prio li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .prio input[type=checkbox]{width:20px;height:20px;margin:3px 0 0;accent-color:var(--atelier);cursor:pointer}
 .prio li.has-atelier{grid-template-columns:minmax(0,1fr) auto}
-.prio li.rv-unrated{box-shadow:inset 4px 0 0 color-mix(in srgb,var(--line) 70%,transparent)}
-.prio li.rv-rated{box-shadow:inset 4px 0 0 var(--rv-note)}
-.prio .rv-due{align-self:start;font:600 .75rem/1 var(--font-body);padding:4px 9px;border-radius:999px;background:#d64545;color:#fff;text-decoration:none;white-space:nowrap}
-.prio .rv-due::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:1px}
+/* notes FSRS (connecté) : liseré gauche = dernière note, gris = jamais noté */
+.card.rv-unrated,.prio li.rv-unrated{border-left:4px solid color-mix(in srgb,var(--line) 65%,var(--muted))}
+.card.rv-rated,.prio li.rv-rated{border-left:4px solid var(--rv-note)}
+.rv-due{align-self:start;font:600 .75rem/1 var(--font-body);padding:4px 9px;border-radius:999px;background:#d64545;color:#fff;text-decoration:none;white-space:nowrap}
+.card > .rv-due{position:absolute;top:12px;right:12px}
+a.card.rv-rated:hover{border-left-color:var(--rv-note)}
+a.card.rv-unrated:hover{border-left-color:color-mix(in srgb,var(--line) 65%,var(--muted))}
+.rv-due::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:1px}
 .prio .rv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
 .prio li.done{opacity:.6}
 .prio li.done .ptitle{text-decoration:line-through}

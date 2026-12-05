@@ -4,14 +4,16 @@
   var RV = window.RV, esc = RV.esc, SITE = window.SITE;
   var dash = document.getElementById("dash");
 
-  /* tous les ateliers déclarés dans assets/data.js */
-  function ateliers() {
+  /* les ateliers déclarés dans assets/data.js, plus les exercices, fiches et corrigés
+   * déjà notés (ceux jamais notés ne sont pas proposés comme « nouveaux ») */
+  function ateliers(byId) {
     var out = [];
     SITE.uvs.forEach(function (uv) {
       (uv.sections || []).forEach(function (s) {
         (s.groupes || []).forEach(function (g) {
           g.items.forEach(function (it) {
-            if (it.type === "atelier" && it.href) out.push({ id: RV.itemId(it.href), it: it, uv: uv, s: s });
+            if (it.type === "atelier" && it.href) out.push({ id: RV.itemId(it.href), it: it, uv: uv, s: s, href: it.href });
+            else if (it.src && byId[RV.itemId(it.src)]) out.push({ id: RV.itemId(it.src), it: it, uv: uv, s: s, href: "/fiche.html?src=" + encodeURIComponent(it.src) });
           });
         });
       });
@@ -19,13 +21,13 @@
     return out;
   }
 
-  function couleur(n) { return n ? "var(--" + RV.NOTES[n - 1].cle + ")" : "var(--new)"; }
+  function couleur(n) { return n ? "var(--" + RV.NOTES[n - 1].cle + ")" : "var(--line)"; }
 
   function carte(a, row, cls) {
     var when, pill;
     if (!row) {
       when = "nouveau";
-      pill = '<span class="note" style="background:var(--new)">Nouveau</span>';
+      pill = '<span class="note" style="background:var(--muted)">Nouveau</span>';
     } else {
       var n = RV.NOTES[row.derniere_note - 1];
       var d = RV.daysBetween(new Date(), new Date(row.echeance));
@@ -33,7 +35,7 @@
       pill = '<span class="note" style="background:' + couleur(row.derniere_note) + '">' + n.nom + "</span>";
     }
     var title = row ? "Dernière note : " + RV.NOTES[row.derniere_note - 1].nom + " · " + row.nb_revisions + " révision" + (row.nb_revisions > 1 ? "s" : "") + " · prochaine le " + RV.fmtDate(row.echeance) : "Jamais fait";
-    return '<a class="card rv-card ' + (cls || "") + '" style="--c:' + couleur(row && row.derniere_note) + '" href="' + esc(a.it.href) + '" title="' + esc(title) + '">' +
+    return '<a class="card rv-card ' + (cls || "") + '" style="--c:' + couleur(row && row.derniere_note) + '" href="' + esc(a.href) + '" title="' + esc(title) + '">' +
       '<div class="top-line"><span class="chip tag">' + esc(a.uv.code) + " · " + esc(a.s.titre) + "</span>" + pill + "</div>" +
       "<h3>" + esc(a.it.titre) + "</h3><p>" + esc(a.it.resume) + '</p><div class="meta"><span class="when">' + esc(when) + "</span></div></a>";
   }
@@ -53,7 +55,7 @@
     var tomorrow0 = new Date(today0); tomorrow0.setDate(tomorrow0.getDate() + 1);
 
     var late = [], todayL = [], fresh = [], later = [];
-    ateliers().forEach(function (a) {
+    ateliers(byId).forEach(function (a) {
       var r = byId[a.id];
       if (!r) return fresh.push(a);
       var due = new Date(r.echeance);
@@ -83,7 +85,7 @@
       '<div class="stat"><b>' + faits + "</b><span>faits aujourd'hui</span></div>";
     document.getElementById("legend").innerHTML = "Couleur = dernière note : " + RV.NOTES.map(function (n) {
       return '<span><i style="background:var(--' + n.cle + ')"></i>' + n.nom + " (" + n.fr.toLowerCase() + ")</span>";
-    }).join("") + '<span><i style="background:var(--new)"></i>Jamais fait</span>';
+    }).join("") + '<span><i style="background:var(--line)"></i>Jamais fait</span>';
 
     var mk = function (cls) { return function (x) { return carte(x[0], x[1], cls); }; };
     var html =

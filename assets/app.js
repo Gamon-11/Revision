@@ -68,6 +68,83 @@
     if (f) f.innerHTML = '<div class="wrap">Site de révision personnel. Les ateliers marchent aussi hors ligne une fois chargés.</div>';
   }
 
+  /* ---------- notes FSRS sur les cartes ----------
+   * Connecté : chaque carte prend sur son bord gauche la couleur de la dernière note
+   * (la plus basse si la carte regroupe plusieurs items), un gris léger si rien n'est
+   * noté, et un badge « à revoir » si un item est dû aujourd'hui ou en retard.
+   * Pas connecté : rien ne change. */
+  var srsP = null;
+  function srsCards() {
+    if (!srsP) {
+      srsP = loadSrs().then(function () { return window.RV.getUser(); }).then(function (user) {
+        if (!user) return null;
+        return window.RV.loadCards().then(function (rows) {
+          var m = {};
+          rows.forEach(function (r) { m[r.item_id] = r; });
+          return m;
+        });
+      }).catch(function () { return null; });
+    }
+    return srsP;
+  }
+  function itemKey(it) {
+    var p = it.type === "atelier" ? it.href : it.src;
+    return p ? p.replace(/\?.*$/, "").replace(/#.*$/, "").replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") : "";
+  }
+  function rvAttr(items) {
+    return ' data-rv="' + esc(items.map(itemKey).filter(Boolean).join(" ")) + '"';
+  }
+  function decorate(el, ids, cards) {
+    var old = el.querySelector(":scope > .rv-due");
+    if (old) old.remove();
+    el.classList.remove("rv-rated", "rv-unrated");
+    el.style.removeProperty("--rv-note");
+    if (!cards || !ids.length) return;
+    var finJour = window.RV.startOfDay(new Date()).getTime() + 864e5;
+    var worst = 0, rated = 0, due = 0;
+    ids.forEach(function (id) {
+      var c = cards[id];
+      if (!c) return;
+      rated++;
+      if (!worst || c.derniere_note < worst) worst = c.derniere_note;
+      if (new Date(c.echeance).getTime() < finJour) due++;
+    });
+    if (worst) {
+      el.classList.add("rv-rated");
+      el.style.setProperty("--rv-note", window.RV.NOTES[worst - 1].couleur);
+    } else {
+      el.classList.add("rv-unrated");
+    }
+    if (ids.length > 1) el.title = rated + " / " + ids.length + " notés" + (due ? " · " + due + " à revoir" : "");
+    else if (worst) el.title = "Dernière note : " + window.RV.NOTES[worst - 1].nom + (due ? " · à revoir" : "");
+    else el.title = "Jamais noté";
+    if (due) {
+      var b = document.createElement("span");
+      b.className = "rv-due";
+      b.textContent = due > 1 ? due + " à revoir" : "à revoir";
+      el.appendChild(b);
+    }
+  }
+  function paintCards(root) {
+    if (!root || !root.querySelector("[data-rv]")) return;
+    srsCards().then(function (cards) {
+      if (!cards) return;
+      root.querySelectorAll("[data-rv]").forEach(function (el) {
+        decorate(el, el.dataset.rv.split(" ").filter(Boolean), cards);
+      });
+    });
+  }
+  function loadSrs() {
+    if (window.RV) return Promise.resolve();
+    return new Promise(function (ok, ko) {
+      var s = document.createElement("script");
+      s.src = "/assets/srs.js";
+      s.onload = ok;
+      s.onerror = ko;
+      document.head.appendChild(s);
+    });
+  }
+
   /* ---------- accueil ---------- */
   function renderHome() {
     header([]);
@@ -75,14 +152,15 @@
     document.getElementById("hero-lead").textContent = SITE.sousTitre;
     var g = document.getElementById("uvs");
     g.innerHTML = SITE.uvs.map(function (uv) {
-      var n = 0;
-      (uv.sections || []).forEach(function (s) { n += allItems(s).length; });
-      return '<a class="card uv-card" style="--uv:' + esc(uv.couleur || "") + '" href="/' + esc(uv.id) + '">' +
+      var n = 0, all = [];
+      (uv.sections || []).forEach(function (s) { n += allItems(s).length; all = all.concat(allItems(s)); });
+      return '<a class="card uv-card" style="--uv:' + esc(uv.couleur || "") + '" href="/' + esc(uv.id) + '"' + rvAttr(all) + '>' +
         '<span class="code">' + esc(uv.code) + "</span><h3>" + esc(uv.nom) + "</h3><p>" + esc(uv.resume) + "</p>" +
         '<div class="meta"><span class="chip">' + (uv.sections || []).length + " section" + ((uv.sections || []).length > 1 ? "s" : "") +
         '</span><span class="chip">' + n + " ressources</span>" + (uv.examen ? '<span class="chip tag">' + esc(uv.examen) + "</span>" : "") + "</div></a>";
     }).join("") +
       '<div class="card uv-card soon"><span class="code">+</span><h3>Autre UV</h3><p>Ajoute une entrée dans <code>assets/data.js</code> et un dossier à son nom.</p></div>';
+    paintCards(g);
   }
 
   /* ---------- page UV ---------- */
@@ -98,12 +176,13 @@
       var chips = [["atelier", "atelier", "ateliers"], ["exercice", "exercice", "exercices"], ["fiche", "fiche ou corrigé", "fiches et corrigés"]]
         .filter(function (t) { return n[t[0]]; })
         .map(function (t) { return '<span class="chip ' + t[0] + '">' + n[t[0]] + " " + (n[t[0]] > 1 ? t[2] : t[1]) + "</span>"; }).join("");
-      return '<a class="card" href="/' + esc(uv.id) + "/" + esc(s.id) + '"><h3>' + esc(s.titre) + "</h3><p>" + esc(s.resume) + "</p>" +
+      return '<a class="card" href="/' + esc(uv.id) + "/" + esc(s.id) + '"' + rvAttr(items) + '><h3>' + esc(s.titre) + "</h3><p>" + esc(s.resume) + "</p>" +
         '<div class="meta">' + chips + "</div></a>";
     }).join("") +
       (uv.prochaine ? '<div class="card uv-card soon" style="border-top-width:1px"><h3>Prochaine section</h3><p>' + esc(uv.prochaine) + '</p></div>' : "");
     var cnt = document.getElementById("sections-count");
     if (cnt) cnt.textContent = secs.length + " section" + (secs.length > 1 ? "s" : "");
+    paintCards(box);
     initChecklist(uv.id);
   }
 
@@ -191,25 +270,7 @@
 
     // notes FSRS : seulement si connecté, sinon rien ne s'affiche
     if (!document.querySelector(".prio li.has-atelier")) return;
-    loadSrs().then(function () { return window.RV.getUser(); }).then(function (user) {
-      if (!user) return;
-      return window.RV.loadCards().then(function (rows) {
-        cards = {};
-        rows.forEach(function (r) { cards[r.item_id] = r; });
-        paint();
-      });
-    }).catch(function () {});
-  }
-
-  function loadSrs() {
-    if (window.RV) return Promise.resolve();
-    return new Promise(function (ok, ko) {
-      var s = document.createElement("script");
-      s.src = "/assets/srs.js";
-      s.onload = ok;
-      s.onerror = ko;
-      document.head.appendChild(s);
-    });
+    srsCards().then(function (m) { if (m) { cards = m; paint(); } });
   }
 
   /* ---------- page section ---------- */
@@ -234,7 +295,7 @@
 
     function card(it) {
       var tags = (it.tags || []).map(function (t) { return '<span class="chip tag">' + esc(t) + "</span>"; }).join("");
-      return '<a class="card" href="' + esc(itemHref(it)) + '"><div><span class="chip ' + it.type + '">' + TYPES[it.type] + "</span></div>" +
+      return '<a class="card" href="' + esc(itemHref(it)) + '"' + rvAttr([it]) + '><div><span class="chip ' + it.type + '">' + TYPES[it.type] + "</span></div>" +
         "<h3>" + esc(it.titre) + "</h3><p>" + esc(it.resume) + '</p><div class="meta">' + tags + "</div></a>";
     }
     function draw() {
@@ -253,6 +314,7 @@
         out += '<h2 class="section-title">' + esc(g.titre) + '<span class="count">' + items.length + '</span></h2>' + (g.resume ? '<p class="group-lead">' + esc(g.resume) + '</p>' : '') + '<div class="grid">' + items.map(card).join("") + "</div>";
       });
       document.getElementById("groups").innerHTML = out || '<p class="empty">Rien ne correspond à cette recherche.</p>';
+      paintCards(document.getElementById("groups"));
     }
     fbox.addEventListener("click", function (e) {
       var b = e.target.closest("button");
@@ -350,6 +412,10 @@
         }
       }
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+      var titres = { exercice: "Exercice terminé ?", fiche: "Fiche relue ?", corrige: "Corrigé refait ?" };
+      loadSrs().then(function () {
+        window.RV.mountRating(itemKey(loc.it), { parent: out, titre: titres[loc.it.type] });
+      }).catch(function () {});
     }).catch(function () {
       out.innerHTML = '<div class="err">Impossible de charger la fiche. Si tu as ouvert le fichier directement depuis le disque, lance plutôt un petit serveur : <code>npx serve .</code></div>';
     });
