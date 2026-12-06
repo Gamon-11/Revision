@@ -19,74 +19,109 @@
 :root[data-theme="dark"]{
   --bg:#0f141b; --paper:#151c25; --ink:#e6edf5; --muted:#97a5b6; --line:#2a3644;
   --accent:#7aa7ff; --accent-soft:#1c2a42; --ok:#4fd29a; --ok-soft:#15302a; --no:#ff7b7b; --no-soft:#3a1f22; color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;overflow-x:clip}
 .rv-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px max(16px,env(safe-area-inset-left,0px));font:500 13px/1.4 var(--font-body);background:var(--paper);border-bottom:1px solid var(--line);color:var(--muted)}
 .rv-bar a{color:var(--accent);text-decoration:none;font-weight:600}
 .rv-bar a:hover{text-decoration:underline}
-.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 48px;display:flex;flex-direction:column;gap:16px}
-h1{font-family:var(--font-display);font-size:1.6rem;margin:0}
-header p{margin:4px 0 0;color:var(--muted);max-width:75ch}
-.main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 48px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--font-display);font-size:1.7rem;margin:0}
+header p{margin:4px 0 0;color:var(--muted);max-width:78ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;font:600 .74rem/1.2 var(--font-body);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.cours{background:var(--accent);color:var(--paper)}
+.tag.cite{border:1.5px solid var(--accent);color:var(--accent)}
+.tag.hors{border:1.5px dashed var(--muted);color:var(--muted)}
+.main{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:18px;align-items:start}
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:2px}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;overflow:visible}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
-.card h2{font-family:var(--font-display);font-size:1.05rem;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2{font-family:var(--font-display);font-size:1.05rem;margin:0;line-height:1.25}
+.card .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.def{margin:0 0 8px;color:var(--muted);font-size:.86rem}
 label{font-size:.85rem;color:var(--muted);display:block;margin:10px 0 4px}
-select,textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-textarea{font-family:var(--font-mono);font-size:.9rem;min-height:150px;resize:vertical}
+select,textarea,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{font-family:var(--font-mono);font-size:.9rem;min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .hint{font-size:.8rem;color:var(--muted);margin:6px 0 0}
 .err{color:var(--no);background:var(--no-soft);border-radius:8px;padding:8px 10px;font-size:.85rem;margin-top:8px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row label{margin:0;display:flex;gap:6px;align-items:center;color:var(--ink)}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;width:100%}
 th,td{text-align:center;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);font-weight:500;font-size:.78rem}
 td.win{background:var(--ok-soft);color:var(--ok);font-weight:600}
 td.lose{color:var(--no)}
-td.l{text-align:left}
-.win-chip{font-family:var(--font-mono);font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
-.steps{margin:6px 0 0;padding-left:20px;font-size:.88rem}
+td.l,th.l{text-align:left}
+.sum td{text-align:left;white-space:normal}
+.sum td:last-child{text-align:right;white-space:nowrap}
+.sum a{color:var(--ink);text-decoration:none}
+.sum a:hover{color:var(--accent)}
+.win-chip{font-family:var(--font-mono);font-size:.95rem;padding:3px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+.none{font-size:.85rem;color:var(--muted);font-weight:600}
+.res{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.res .lbl{font-size:.8rem;color:var(--muted)}
+.steps{margin:6px 0 0;padding-left:20px;font-size:.86rem}
 .steps li{margin:2px 0}
 .mono{font-family:var(--font-mono);font-size:.85em}
-.summary td{text-align:left}
-svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+svg{display:block;width:100%;max-width:300px;height:auto;margin:6px auto 0}
 .muted{color:var(--muted);font-size:.85rem}
-details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.88rem}
+.sec{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.sec h3{font-family:var(--font-display);font-size:1.15rem;margin:0}
+.sec span{color:var(--muted);font-size:.85rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.out{display:flex;flex-direction:column;gap:12px}
+.jury{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:6px 10px;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.bar{height:9px;background:var(--accent-soft);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.jury b{text-align:right;font-weight:600}
+input[type=range]{width:100%;max-width:320px;accent-color:var(--accent)}
 </style></head><body>
 <nav class="rv-bar" aria-label="Fil d'Ariane"><a href="/ai30/vote">← Vote (CM04)</a><span><a href="/">Révisions</a> / <a href="/ai30">AI30</a></span></nav>
 <div class="wrap">
   <header>
     <h1>Calculateur de vote</h1>
-    <p>Pour vérifier tes calculs après avoir fait l'exercice sur papier : choisis un profil du cours ou des annales, ou tape le tien. Tous les résultats se recalculent à chaque modification, avec le détail des étapes.</p>
+    <p>Pour vérifier tes calculs après l'exercice sur papier. Toutes les méthodes du CM04 « Prise de décision collective et théorie du choix social » sont calculées sur le même profil, avec le détail des étapes. Chaque carte dit sur quelle diapo la méthode est vue.</p>
+    <div class="legend">
+      <span class="tag cours">Vu en cours · diapo N</span><span>définie dans le diapo</span>
+      <span class="tag cite">Cité · diapo N</span><span>seulement nommée</span>
+      <span class="tag hors">Hors cours</span><span>aucune carte de cette page</span>
+    </div>
+    <p class="hint">Numéro imprimé en bas à droite des diapos de 04_vote.pdf (page du PDF = numéro + 1).</p>
   </header>
 
   <div class="main">
-    <section class="card" aria-labelledby="t-profil">
-      <h2 id="t-profil">Profil</h2>
-      <label for="preset">Profils du cours et des annales</label>
-      <select id="preset"></select>
-      <label for="src">Une ligne par groupe de votants : <span class="mono">effectif : ordre</span></label>
-      <textarea id="src" spellcheck="false"></textarea>
-      <p class="hint">Exemple : <span class="mono">5 : a b c d</span> ou <span class="mono">5 abcd</span>. Candidats d'une lettre ou d'un chiffre, du préféré au moins aimé.</p>
-      <div id="err" class="err" hidden></div>
-      <label>Règle de départage (ex æquo)</label>
-      <div class="row">
-        <label><input type="radio" name="tie" value="asc" checked> le plus petit gagne</label>
-        <label><input type="radio" name="tie" value="desc"> le plus grand gagne</label>
-      </div>
-      <label>Coombs</label>
-      <div class="row">
-        <label><input type="checkbox" id="coombsMaj" checked> s'arrêter dès qu'un candidat a la majorité stricte</label>
-      </div>
-      <p class="hint">Décoche pour la variante de l'annale A21 (on élimine jusqu'au dernier).</p>
-      <label for="agenda">Tournoi : ordre des rencontres</label>
-      <input type="text" id="agenda" spellcheck="false">
-      <p class="hint">Les deux premiers s'affrontent, le gagnant affronte le suivant, etc.</p>
-    </section>
-
-    <div class="results" id="out"></div>
+    <aside class="side">
+      <section class="card" aria-labelledby="t-profil">
+        <h2 id="t-profil">Profil</h2>
+        <label for="preset">Profils du cours et des annales</label>
+        <select id="preset"></select>
+        <label for="src">Une ligne par groupe de votants : <span class="mono">effectif : ordre</span></label>
+        <textarea id="src" spellcheck="false"></textarea>
+        <p class="hint">Exemple : <span class="mono">5 : a b c d</span> ou <span class="mono">5 abcd</span>. Candidats d'une lettre ou d'un chiffre, du préféré au moins aimé.</p>
+        <div id="err" class="err" hidden></div>
+        <label>Règle de départage (ex æquo)</label>
+        <div class="row">
+          <label><input type="radio" name="tie" value="asc" checked> le plus petit gagne</label>
+          <label><input type="radio" name="tie" value="desc"> le plus grand gagne</label>
+        </div>
+        <label>Coombs</label>
+        <div class="row"><label><input type="checkbox" id="coombsMaj" checked> s'arrêter dès qu'un candidat a la majorité stricte</label></div>
+        <p class="hint">Décoche pour la variante de l'annale A21 (on élimine jusqu'au dernier).</p>
+        <label for="agenda">Tournoi : ordre des rencontres</label>
+        <input type="text" id="agenda" spellcheck="false">
+        <div class="two">
+          <div><label for="appr">Assentiment : k premiers</label><input type="number" id="appr" min="1"></div>
+          <div><label for="vec">Score (1er → dernier)</label><input type="text" id="vec" spellcheck="false" placeholder="3 2 1 0"></div>
+        </div>
+        <label for="axe">Axe pour l'électeur médian</label>
+        <input type="text" id="axe" spellcheck="false">
+      </section>
+      <section class="card" id="duels"></section>
+    </aside>
+    <div class="out" id="out"></div>
   </div>
 </div>
 <script>
@@ -116,164 +151,230 @@ var PRESETS=[
   ["Ex 8.1 · A22 FISA, réponse de ChatGPT","1 : A B C D E\n1 : B A C E D\n1 : C B A E D\n1 : E D C B A"],
   ["Ex 8.2 · A23, premier profil","1 : 1 2 3\n1 : 2 1 3\n1 : 3 2 1"]
 ];
+var SECT=[
+  ["maj","II. Le vote majoritaire","diapos 10-29"],
+  ["nr","III.1 Méthodes sans classement","diapos 30-31"],
+  ["sc","III.2 Méthodes par score","diapos 32-34"],
+  ["cd","III.3 Méthodes Condorcet et tournois","diapos 35-46"],
+  ["tr","III.4 Plusieurs tours et votes transférables","diapos 47-51"],
+  ["iv","IV. Pic simple et autres","diapos 57-58"]
+];
 var $=function(id){return document.getElementById(id)};
-var sel=$("preset"), src=$("src"), out=$("out"), err=$("err"), agendaIn=$("agenda");
+var sel=$("preset"),src=$("src"),out=$("out"),err=$("err"),agendaIn=$("agenda"),apprIn=$("appr"),vecIn=$("vec"),axeIn=$("axe");
 sel.innerHTML=PRESETS.map(function(p,i){return '<option value="'+i+'">'+esc(p[0])+'</option>'}).join("")+'<option value="custom">Profil personnalisé</option>';
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
 function parse(text){
-  var P=[], C=null, lines=text.split(/\n/);
+  var P=[],C=null,lines=text.split(/\n/);
   for(var i=0;i<lines.length;i++){
-    var l=lines[i].trim(); if(!l) continue;
+    var l=lines[i].trim();if(!l)continue;
     var m=l.match(/^(\d+)\s*[:x×]?\s*(.+)$/);
-    if(!m) throw new Error("Ligne "+(i+1)+" : commence par un effectif, par exemple « 5 : a b c ».");
-    var n=+m[1], rest=m[2].trim();
+    if(!m)throw new Error("Ligne "+(i+1)+" : commence par un effectif, par exemple « 5 : a b c ».");
+    var n=+m[1],rest=m[2].trim();
     var order=/[\s,>]/.test(rest)?rest.split(/[\s,>]+/).filter(Boolean):rest.split("");
-    if(order.some(function(c){return c.length!==1})) throw new Error("Ligne "+(i+1)+" : un candidat = une lettre ou un chiffre.");
-    var set={}; order.forEach(function(c){set[c]=1});
-    if(Object.keys(set).length!==order.length) throw new Error("Ligne "+(i+1)+" : un candidat apparaît deux fois.");
+    if(order.some(function(c){return c.length!==1}))throw new Error("Ligne "+(i+1)+" : un candidat = une lettre ou un chiffre.");
+    var set={};order.forEach(function(c){set[c]=1});
+    if(Object.keys(set).length!==order.length)throw new Error("Ligne "+(i+1)+" : un candidat apparaît deux fois.");
     var key=order.slice().sort().join("");
-    if(C===null) C=key; else if(C!==key) throw new Error("Ligne "+(i+1)+" : tous les bulletins doivent classer les mêmes candidats.");
-    if(n>0) P.push({n:n,r:order});
+    if(C===null)C=key;else if(C!==key)throw new Error("Ligne "+(i+1)+" : tous les bulletins doivent classer les mêmes candidats.");
+    if(n>0)P.push({n:n,r:order});
   }
-  if(!P.length) throw new Error("Profil vide.");
-  if(C.length<2) throw new Error("Il faut au moins 2 candidats.");
+  if(!P.length)throw new Error("Profil vide.");
+  if(C.length<2)throw new Error("Il faut au moins 2 candidats.");
   return {P:P,C:C.split("")};
 }
-
-function ctx(){
-  var asc=document.querySelector('input[name=tie]:checked').value==="asc";
-  return {better:function(a,b){return asc?a<b:a>b}}; // a gagne l'ex æquo contre b ?
+function readOrder(input,C){
+  var o=input.value.split(/[\s,>]+/).filter(Boolean);
+  if(o.length===1&&o[0].length===C.length)o=o[0].split("");
+  if(o.slice().sort().join("")!==C.slice().sort().join("")){o=C.slice().sort();input.value=o.join(" ")}
+  return o;
 }
+function ctx(){var asc=document.querySelector('input[name=tie]:checked').value==="asc";return {better:function(a,b){return asc?a<b:a>b}}}
 function total(P){return P.reduce(function(s,g){return s+g.n},0)}
-function N(P,a,b){var s=0;P.forEach(function(g){if(g.r.indexOf(a)<g.r.indexOf(b))s+=g.n});return s}
 function tops(P,C){var s={};C.forEach(function(c){s[c]=0});P.forEach(function(g){for(var i=0;i<g.r.length;i++){if(C.indexOf(g.r[i])>=0){s[g.r[i]]+=g.n;break}}});return s}
 function lasts(P,C){var s={};C.forEach(function(c){s[c]=0});P.forEach(function(g){for(var i=g.r.length-1;i>=0;i--){if(C.indexOf(g.r[i])>=0){s[g.r[i]]+=g.n;break}}});return s}
-function best(C,score,T){ // max score, départage
-  return C.reduce(function(b,c){return (score[c]>score[b]||(score[c]===score[b]&&T.better(c,b)))?c:b});
-}
-function worst(C,score,T,most){ // élimine : min (ou max si most) ; départage = le « moins bon » au sens du tie-break
-  return C.reduce(function(w,c){
-    var cmp=most?(score[c]>score[w]):(score[c]<score[w]);
-    return (cmp||(score[c]===score[w]&&T.better(w,c)))?c:w;
-  });
-}
-function argmaxAll(C,score){var m=Math.max.apply(null,C.map(function(c){return score[c]}));return C.filter(function(c){return score[c]===m})}
+function scoring(P,C,v){var s={};C.forEach(function(c){s[c]=0});P.forEach(function(g){g.r.forEach(function(c,i){s[c]+=g.n*(v[i]||0)})});return s}
+function best(C,score,T){return C.reduce(function(b,c){return (score[c]>score[b]||(score[c]===score[b]&&T.better(c,b)))?c:b})}
+function worst(C,score,T,most){return C.reduce(function(w,c){var cmp=most?(score[c]>score[w]):(score[c]<score[w]);return (cmp||(score[c]===score[w]&&T.better(w,c)))?c:w})}
+function argmaxAll(C,s){var m=Math.max.apply(null,C.map(function(c){return s[c]}));return C.filter(function(c){return s[c]===m})}
+function neg(C,s){var o={};C.forEach(function(c){o[c]=s[c]===Infinity?-Infinity:-s[c]});return o}
 function half(n){return String(n/2).replace(".",",")}
-function fmt(C,s){return C.map(function(c){return c+" = "+s[c]}).join(", ")}
-function winChip(w,ties){return ties&&ties.length>1?'<span class="win-chip">'+ties.join(", ")+' ex æquo → '+esc(w)+'</span>':'<span class="win-chip">'+esc(w)+'</span>'}
+function fmt(C,s){return C.map(function(c){return c+" = "+(s[c]===Infinity?"∞":s[c])}).join(", ")}
+function perms(a){if(a.length<=1)return[a.slice()];var r=[];a.forEach(function(x,i){perms(a.slice(0,i).concat(a.slice(i+1))).forEach(function(p){r.push([x].concat(p))})});return r}
+function lfact(n){var s=0;for(var i=2;i<=n;i++)s+=Math.log(i);return s}
 
-function perms(a){if(a.length<=1)return[a.slice()];var r=[];a.forEach(function(x,i){var rest=a.slice(0,i).concat(a.slice(i+1));perms(rest).forEach(function(p){r.push([x].concat(p))})});return r}
+function young(a,C,P){
+  var others=C.filter(function(b){return b!==a});
+  var vec=P.map(function(g){return others.map(function(b){return g.r.indexOf(a)<g.r.indexOf(b)?1:-1})});
+  var d=others.map(function(b,j){return P.reduce(function(s,g,i){return s+g.n*vec[i][j]},0)});
+  var bestv=Infinity,it=0;
+  (function rec(i,d,rm){
+    if(++it>3e6||rm>=bestv)return;
+    if(i===P.length){if(d.every(function(x){return x>0}))bestv=rm;return}
+    for(var x=0;x<=P[i].n;x++)rec(i+1,d.map(function(v,j){return v-x*vec[i][j]}),rm+x);
+  })(0,d,0);
+  return it>3e6?null:bestv;
+}
+function dodgson(a,C,P,M,n){
+  var others=C.filter(function(b){return b!==a});
+  var need=others.map(function(b){return Math.max(0,Math.floor(n/2)+1-M[a][b])});
+  var S=new Map([[need.join(","),0]]);
+  for(var gi=0;gi<P.length;gi++){var g=P[gi],p=g.r.indexOf(a);
+    for(var v=0;v<g.n;v++){var T2=new Map();
+      S.forEach(function(c,k){var nd=k.split(",").map(Number);for(var l=0;l<=p;l++){if(l>0){var j=others.indexOf(g.r[p-l]);nd[j]=Math.max(0,nd[j]-1)}var key=nd.join(","),cost=c+l;if(!(T2.get(key)<=cost))T2.set(key,cost)}});
+      S=T2;if(S.size>2e5)return null}}
+  var r=S.get(others.map(function(){return 0}).join(","));return r===undefined?Infinity:r;
+}
+
+function tag(d,cite){return cite?'<span class="tag cite">Cité · diapo '+d+'</span>':'<span class="tag cours">Vu en cours · diapo '+d+'</span>'}
+function winChip(w,ties){
+  if(w===null)return '<span class="none">non calculé</span>';
+  if(w==="")return '<span class="none">aucun</span>';
+  return ties&&ties.length>1?'<span class="win-chip">'+esc(ties.join(", "))+' ex æquo → '+esc(w)+'</span>':'<span class="win-chip">'+esc(w)+'</span>';
+}
+function stepsHtml(a){return a.length?'<ol class="steps">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>':''}
 
 function compute(){
   var data;
-  try{data=parse(src.value);err.hidden=true}catch(e){err.textContent=e.message;err.hidden=false;out.innerHTML="";return}
-  var P=data.P, C=data.C, T=ctx(), n=total(P), m=C.length, html=[];
-  var M={}; C.forEach(function(a){M[a]={};C.forEach(function(b){if(a!==b)M[a][b]=N(P,a,b)})});
+  try{data=parse(src.value);err.hidden=true}catch(e){err.textContent=e.message;err.hidden=false;out.innerHTML="";$("duels").innerHTML="";return}
+  var P=data.P,C=data.C,T=ctx(),n=total(P),m=C.length,R=[];
+  var M={};C.forEach(function(a){M[a]={};C.forEach(function(b){if(a!==b){var s=0;P.forEach(function(g){if(g.r.indexOf(a)<g.r.indexOf(b))s+=g.n});M[a][b]=s}})});
   var beats=function(a,b){return M[a][b]>M[b][a]};
   var cw=C.filter(function(a){return C.every(function(b){return a===b||beats(a,b)})})[0]||null;
   var cl=C.filter(function(a){return C.every(function(b){return a===b||beats(b,a)})})[0]||null;
-  var summary=[];
+  function add(o){R.push(o)}
 
-  // Duels
+  // Duels (colonne de gauche)
   var rows=C.map(function(a){return '<tr><th>'+esc(a)+'</th>'+C.map(function(b){
-    if(a===b) return '<td class="muted">–</td>';
+    if(a===b)return '<td class="muted">–</td>';
     return '<td class="'+(beats(a,b)?"win":(beats(b,a)?"lose":""))+'">'+M[a][b]+'</td>'}).join("")+'</tr>'}).join("");
-  html.push('<section class="card"><h2>Duels et Condorcet '+(cw?winChip(cw):'<span class="win-chip">aucun gagnant</span>')+'</h2>'+
-    '<p class="muted">'+n+' votants, '+m+' candidats. Case (ligne x, colonne y) = N(x, y) ; en vert, x bat y.</p>'+
-    '<div class="tbl"><table><tr><th></th>'+C.map(function(c){return '<th>'+esc(c)+'</th>'}).join("")+'</tr>'+rows+'</table></div>'+
-    '<p class="muted">Gagnant de Condorcet : <b>'+(cw||"aucun")+'</b> · perdant de Condorcet : <b>'+(cl||"aucun")+'</b></p>'+graph(C,beats)+'</section>');
-  summary.push(["Condorcet",cw||"aucun"]);
+  $("duels").innerHTML='<div class="hd"><h2>Duels et graphe de majorité</h2>'+tag("39")+'</div><p class="muted">'+n+' votants, '+m+' candidats. Case (ligne x, colonne y) = N(x, y) ; en vert, x bat y.</p><div class="tbl"><table><tr><th></th>'+C.map(function(c){return '<th>'+esc(c)+'</th>'}).join("")+'</tr>'+rows+'</table></div>'+graph(C,beats);
 
-  // Majoritaire simple
-  var s1=tops(P,C), w1=best(C,s1,T);
-  html.push('<section class="card"><h2>Majoritaire simple '+winChip(w1,argmaxAll(C,s1))+'</h2><p>'+fmt(C,s1)+'</p></section>');
-  summary.push(["Majoritaire simple",w1]);
+  // II. Vote majoritaire
+  if(m===2){var x=C[0],y=C[1];add({s:"maj",name:"Règle majoritaire (2 candidats)",d:"10-11",def:"x est choisi si au moins autant de votants préfèrent x à y. Théorème de May : seule règle anonyme, neutre et monotone pour n impair.",w:M[x][y]===M[y][x]?(T.better(x,y)?x:y):(beats(x,y)?x:y),ties:M[x][y]===M[y][x]?[x,y]:null,st:[x+" = "+M[x][y]+", "+y+" = "+M[y][x]]})}
+  add({s:"maj",name:"Gagnant de Condorcet",d:"12-13",def:"Bat chacun des autres candidats en duel à la majorité. Peut ne pas exister (paradoxe de Condorcet).",w:cw||"",st:["Perdant de Condorcet : "+(cl||"aucun")]});
+  var s1=tops(P,C),w1=best(C,s1,T);
+  add({s:"maj",name:"Scrutin majoritaire simple",d:"14",def:"Bulletin uninominal : le plus de voix gagne. Peut élire un perdant de Condorcet.",w:w1,ties:argmaxAll(C,s1),st:[fmt(C,s1)]});
+  if(m>=3){
+    var order=C.slice().sort(function(a,b){return s1[b]-s1[a]||(T.better(a,b)?-1:1)}),st=[],w2;
+    if(2*s1[order[0]]>n){w2=order[0];st.push("1er tour : "+fmt(C,s1)+". "+order[0]+" a plus de la moitié ("+s1[order[0]]+" > "+half(n)+") : élu au 1er tour.")}
+    else{var a=order[0],b=order[1],s2=tops(P,[a,b]);w2=best([a,b],s2,T);
+      st.push("1er tour : "+fmt(C,s1)+". Personne n'a plus de "+half(n)+" voix : "+a+" et "+b+" au second tour.");
+      st.push("2nd tour : "+a+" = "+s2[a]+", "+b+" = "+s2[b]+(s2[a]===s2[b]?" (égalité, départage)":"")+".")}
+    add({s:"maj",name:"Scrutin majoritaire à deux tours",d:"15-29",def:"Majorité absolue au 1er tour, sinon duel des deux premiers. Manipulable, non monotone, n'incite pas à la participation, non séparable.",w:w2,st:st});
+  }
 
-  // Deux tours
-  var order=C.slice().sort(function(a,b){return s1[b]-s1[a]||(T.better(a,b)?-1:1)}), st=[], w2;
-  if(2*s1[order[0]]>n){w2=order[0];st.push("1er tour : "+fmt(C,s1)+". "+order[0]+" a plus de la moitié ("+s1[order[0]]+" > "+half(n)+") : élu au 1er tour.")}
-  else if(m<2){w2=order[0]}
-  else{var a=order[0],b=order[1],s2=tops(P,[a,b]);w2=best([a,b],s2,T);
-    st.push("1er tour : "+fmt(C,s1)+". Personne n'a plus de "+half(n)+" voix : "+a+" et "+b+" au second tour.");
-    st.push("2nd tour : "+a+" = "+s2[a]+", "+b+" = "+s2[b]+(s2[a]===s2[b]?" (égalité, départage)":"")+".")}
-  html.push('<section class="card"><h2>Deux tours '+winChip(w2)+'</h2><ol class="steps">'+st.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol></section>');
-  summary.push(["Deux tours",w2]);
+  // III.1 Sans classement
+  var sv=scoring(P,C,C.map(function(_,i){return i<m-1?1:0})),vetos={};C.forEach(function(c){vetos[c]=n-sv[c]});
+  add({s:"nr",name:"Vote par veto {m−1}",d:"31",def:"Chaque votant vote contre un seul candidat (ici son dernier) ; le moins rejeté gagne.",w:best(C,sv,T),ties:argmaxAll(C,sv),st:["Veto reçus : "+fmt(C,vetos)]});
+  if(m>=3){var s2v=scoring(P,C,C.map(function(_,i){return i<2?1:0}));
+    add({s:"nr",name:"Vote pour deux candidats {2}",d:"31",def:"Chaque votant vote pour exactement deux candidats (ici ses deux premiers).",w:best(C,s2v,T),ties:argmaxAll(C,s2v),st:[fmt(C,s2v)]})}
+  var k=parseInt(apprIn.value,10);if(!(k>=1&&k<=m)){k=Math.ceil(m/2);apprIn.value=k}
+  var sa=scoring(P,C,C.map(function(_,i){return i<k?1:0}));
+  add({s:"nr",name:"Vote par assentiment {1, …, m}",d:"31",def:"Chaque votant approuve autant de candidats qu'il veut (ici ses "+k+" premiers, réglable à gauche). Méthode non rangée la moins manipulable.",w:best(C,sa,T),ties:argmaxAll(C,sa),st:[fmt(C,sa)]});
 
-  // Borda
-  var sb={}; C.forEach(function(c){sb[c]=0}); P.forEach(function(g){g.r.forEach(function(c,i){sb[c]+=g.n*(m-1-i)})});
-  var wb=best(C,sb,T);
-  html.push('<section class="card"><h2>Borda '+winChip(wb,argmaxAll(C,sb))+'</h2><p>'+fmt(C,sb)+'</p><p class="muted">Points '+(m-1)+', '+(m-2)+', …, 0. Somme = '+n+' × '+(m*(m-1)/2)+' = '+(n*m*(m-1)/2)+'.</p></section>');
-  summary.push(["Borda",wb]);
+  // III.2 Score
+  var sb=scoring(P,C,C.map(function(_,i){return m-1-i}));
+  add({s:"sc",name:"Règle de Borda",d:"32",def:"Points "+(m-1)+", "+(m-2)+", …, 0. Monotone, séparable, mais aucune méthode par score n'est Condorcet cohérente (diapo 33).",w:best(C,sb,T),ties:argmaxAll(C,sb),st:[fmt(C,sb),"Somme = "+n+" × "+(m*(m-1)/2)+" = "+(n*m*(m-1)/2)]});
+  var vec=vecIn.value.split(/[\s,;]+/).filter(Boolean).map(Number);
+  var vok=vec.length===m&&vec.every(isFinite)&&vec.every(function(v,i){return i===0||v<=vec[i-1]})&&vec[0]>vec[m-1];
+  if(vok){var sx=scoring(P,C,vec);add({s:"sc",name:"Méthode par score (vecteur libre)",d:"32",def:"Cas général s₀ ≤ … ≤ s_(m−1). Vecteur : "+vec.join(", ")+".",w:best(C,sx,T),ties:argmaxAll(C,sx),st:[fmt(C,sx)]})}
+  else add({s:"sc",name:"Méthode par score (vecteur libre)",d:"32",def:"Cas général s₀ ≤ … ≤ s_(m−1), avec s₀ < s_(m−1).",w:null,st:["Saisis "+m+" valeurs décroissantes dans « Score », par exemple "+C.map(function(_,i){return m-1-i}).join(" ")+"."]});
 
-  // Copeland et Simpson
-  var sc={}, ss={};
+  // III.3 Condorcet
+  var sc={},ss={};
   C.forEach(function(a){sc[a]=0;ss[a]=Infinity;C.forEach(function(b){if(a===b)return;sc[a]+=beats(a,b)?1:(beats(b,a)?-1:0);ss[a]=Math.min(ss[a],M[a][b])})});
-  var wc=best(C,sc,T), ws=best(C,ss,T);
-  html.push('<section class="card"><h2>Copeland '+winChip(wc,argmaxAll(C,sc))+'</h2><p>'+fmt(C,sc)+'</p><p class="muted">+1 par duel gagné, −1 par duel perdu.</p>'+
-    '<h2 style="margin-top:14px">Kramer-Simpson '+winChip(ws,argmaxAll(C,ss))+'</h2><p>'+fmt(C,ss)+'</p><p class="muted">Score = min sur y de N(x, y).</p></section>');
-  summary.push(["Copeland",wc]); summary.push(["Kramer-Simpson",ws]);
-
-  // Kemeny
+  add({s:"cd",name:"Règle de Copeland",d:"35 et 42",def:"+1 par duel gagné, −1 par duel perdu, 0 en cas d'égalité.",w:best(C,sc,T),ties:argmaxAll(C,sc),st:[fmt(C,sc)]});
+  add({s:"cd",name:"Règle de Kramer-Simpson",d:"37 et 42",def:"Score = min sur y de N(x, y) : le candidat qui cause le moins de regrets.",w:best(C,ss,T),ties:argmaxAll(C,ss),st:[fmt(C,ss)]});
+  var sy={},fy=false;C.forEach(function(a){var v=young(a,C,P);if(v===null)fy=true;sy[a]=v});
+  if(fy)add({s:"cd",name:"Règle de Young",d:"42",def:"Le moins de votants à supprimer pour devenir gagnant de Condorcet.",w:null,st:["Profil trop grand pour le calcul exhaustif."]});
+  else{var ny=neg(C,sy),okY=C.some(function(c){return sy[c]!==Infinity});add({s:"cd",name:"Règle de Young",d:"42",def:"Le moins de votants à supprimer pour devenir gagnant de Condorcet.",w:okY?best(C,ny,T):"",ties:okY?argmaxAll(C,ny):null,st:["Votants à retirer : "+fmt(C,sy)]})}
+  var sd={},fd=false;C.forEach(function(a){var v=dodgson(a,C,P,M,n);if(v===null)fd=true;sd[a]=v});
+  if(fd)add({s:"cd",name:"Règle de Dodgson",d:"42",def:"Le moins d'inversions de candidats adjacents (« flips ») pour devenir gagnant de Condorcet.",w:null,st:["Profil trop grand pour le calcul exhaustif."]});
+  else{var nd=neg(C,sd);add({s:"cd",name:"Règle de Dodgson",d:"42",def:"Le moins d'inversions de candidats adjacents (« flips ») pour devenir gagnant de Condorcet (majorité stricte).",w:best(C,nd,T),ties:argmaxAll(C,nd),st:["Inversions : "+fmt(C,sd)]})}
   if(m<=7){
     var ranks=perms(C).map(function(r){var cost=0;for(var i=0;i<r.length;i++)for(var j=i+1;j<r.length;j++)cost+=M[r[j]][r[i]];return{r:r,cost:cost}});
     ranks.sort(function(x,y){return x.cost-y.cost});
-    var bestCost=ranks[0].cost, top=ranks.filter(function(x){return x.cost===bestCost});
-    var firsts=top.map(function(x){return x.r[0]}).filter(function(c,i,a){return a.indexOf(c)===i});
-    var wk=firsts.reduce(function(b,c){return T.better(c,b)?c:b});
-    html.push('<section class="card"><h2>Kemeny '+winChip(wk,firsts)+'</h2><div class="tbl"><table><tr><th>Ordre</th><th>Coût</th></tr>'+
-      ranks.slice(0,6).map(function(x){return '<tr><td class="l mono">'+x.r.join(" > ")+'</td><td'+(x.cost===bestCost?' class="win"':'')+'>'+x.cost+'</td></tr>'}).join("")+'</table></div><p class="muted">Coût = nombre de désaccords votant × paire. Les 6 meilleurs des '+ranks.length+' ordres.</p></section>');
-    summary.push(["Kemeny",wk]);
+    var bc=ranks[0].cost,top=ranks.filter(function(x){return x.cost===bc});
+    var fr=top.map(function(x){return x.r[0]}).filter(function(c,i,a){return a.indexOf(c)===i});
+    add({s:"cd",name:"Règle de Kemeny",d:"42",def:"Ordre le plus proche du profil (somme des paires en désaccord) ; son premier est élu.",w:fr.reduce(function(b,c){return T.better(c,b)?c:b}),ties:fr,st:top.slice(0,3).map(function(x){return "Ordre optimal : "+x.r.join(" > ")+" (coût "+x.cost+")"}).concat(top.length>3?["… "+top.length+" ordres optimaux"]:[])});
   }
+  var ag=readOrder(agendaIn,C),cur=ag[0],tst=[];
+  for(var i=1;i<ag.length;i++){var ch=ag[i],win=beats(cur,ch)?cur:(beats(ch,cur)?ch:(T.better(cur,ch)?cur:ch));
+    tst.push(cur+" contre "+ch+" : "+M[cur][ch]+"-"+M[ch][cur]+" → "+win+(M[cur][ch]===M[ch][cur]?" (égalité, départage)":""));cur=win}
+  add({s:"cd",name:"Comparaisons successives (tournoi)",d:"45-46",def:"Duels dans l'ordre de l'agenda, le gagnant affronte le suivant. Le résultat dépend de l'ordre (change-le à gauche).",w:cur,st:tst});
 
-  // IRV et Coombs
+  // III.4 Tours et transférables
+  function rounds(keep){
+    var Cs=C.slice(),st=[],t=1;
+    for(var q=0;q<keep.length;q++){
+      var s=tops(P,Cs),o=Cs.slice().sort(function(a,b){return s[b]-s[a]||(T.better(a,b)?-1:1)});
+      if(2*s[o[0]]>n){st.push("Tour "+t+" : "+fmt(Cs,s)+". "+o[0]+" a la majorité absolue.");return{w:o[0],st:st}}
+      Cs=o.slice(0,keep[q]);st.push("Tour "+t+" : "+fmt(o,s)+". Qualifiés : "+Cs.join(", ")+".");t++;
+    }
+    var f=tops(P,Cs),w=best(Cs,f,T);st.push("Tour "+t+" : "+fmt(Cs,f)+".");return{w:w,st:st};
+  }
+  if(m>=5){var r3=rounds([4,2]);add({s:"tr",name:"Scrutin majoritaire à trois tours",d:"47",def:"4 candidats au 2e tour, puis 2 au 3e.",w:r3.w,st:r3.st})}
+  else add({s:"tr",name:"Scrutin majoritaire à trois tours",d:"47",def:"4 candidats au 2e tour, puis 2 au 3e.",w:null,st:["Il faut au moins 5 candidats pour que les trois tours aient un sens."]});
   function runoff(kind){
-    var Cs=C.slice(), steps=[], maj=kind==="irv"||$("coombsMaj").checked;
+    var Cs=C.slice(),steps=[],maj=kind==="irv"||$("coombsMaj").checked;
     while(true){
-      var t=tops(P,Cs), b=best(Cs,t,T);
-      if(Cs.length===1){steps.push("Il reste "+b+" : élu.");return{w:b,steps:steps}}
-      if(maj&&2*t[b]>n){steps.push("Premiers choix : "+fmt(Cs,t)+". "+b+" a la majorité stricte : élu.");return{w:b,steps:steps}}
+      var t=tops(P,Cs),b=best(Cs,t,T);
+      if(Cs.length===1){steps.push("Il reste "+b+" : élu.");return{w:b,st:steps}}
+      if(maj&&2*t[b]>n){steps.push("Premiers choix : "+fmt(Cs,t)+". "+b+" a la majorité stricte : élu.");return{w:b,st:steps}}
       if(kind==="irv"){var e=worst(Cs,t,T,false);steps.push("Premiers choix : "+fmt(Cs,t)+". On élimine "+e+" (le moins de voix"+(argTie(Cs,t,t[e])?", départage":"")+").");Cs=Cs.filter(function(c){return c!==e})}
-      else{var l=lasts(P,Cs), e2=worst(Cs,l,T,true);steps.push((maj?"Premiers choix : "+fmt(Cs,t)+". ":"")+"Rejets : "+fmt(Cs,l)+". On élimine "+e2+" (le plus rejeté"+(argTie(Cs,l,l[e2])?", départage":"")+").");Cs=Cs.filter(function(c){return c!==e2})}
+      else{var l=lasts(P,Cs),e2=worst(Cs,l,T,true);steps.push((maj?"Premiers choix : "+fmt(Cs,t)+". ":"")+"Rejets : "+fmt(Cs,l)+". On élimine "+e2+" (le plus rejeté"+(argTie(Cs,l,l[e2])?", départage":"")+").");Cs=Cs.filter(function(c){return c!==e2})}
     }
   }
   function argTie(Cs,s,v){return Cs.filter(function(c){return s[c]===v}).length>1}
-  var irv=runoff("irv"), co=runoff("coombs");
-  html.push('<section class="card"><h2>Vote alternatif (IRV) '+winChip(irv.w)+'</h2><ol class="steps">'+irv.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol></section>');
-  html.push('<section class="card"><h2>Coombs '+winChip(co.w)+'</h2><ol class="steps">'+co.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol></section>');
-  summary.push(["IRV",irv.w]); summary.push(["Coombs",co.w]);
+  var irv=runoff("irv"),co=runoff("coombs");
+  add({s:"tr",name:"Vote alternatif (Instant Runoff, STV)",d:"48-49",def:"À chaque tour, chacun vote pour son préféré encore en course ; on élimine celui qui a le moins de voix.",w:irv.w,st:irv.st});
+  add({s:"tr",name:"Méthode de Coombs",d:"50-51",def:"Comme le vote alternatif, mais on élimine le candidat le plus souvent classé dernier.",w:co.w,st:co.st});
 
-  // Tournoi
-  var ag=agendaIn.value.split(/[\s,>]+/).filter(Boolean);
-  if(ag.length!==m||ag.some(function(c){return C.indexOf(c)<0})||ag.slice().sort().join("")!==C.slice().sort().join("")){ag=C.slice();agendaIn.value=ag.join(" ")}
-  var cur=ag[0], tst=[];
-  for(var i=1;i<ag.length;i++){var ch=ag[i], win=beats(cur,ch)?cur:(beats(ch,cur)?ch:(T.better(cur,ch)?cur:ch));
-    tst.push(cur+" contre "+ch+" : "+M[cur][ch]+"-"+M[ch][cur]+" → "+win+(M[cur][ch]===M[ch][cur]?" (égalité, départage)":""));cur=win}
-  html.push('<section class="card"><h2>Tournoi '+winChip(cur)+'</h2><ol class="steps">'+tst.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol><p class="muted">Change l\'ordre dans le champ « Tournoi » pour voir l\'effet de l\'agenda.</p></section>');
-  summary.push(["Tournoi ("+ag.join("")+")",cur]);
+  // IV
+  var ax=readOrder(axeIn,C),pos=function(c){return ax.indexOf(c)};
+  var sp=P.every(function(g){return g.r.every(function(_,j){var Q=g.r.slice(0,j+1).map(pos);return Math.max.apply(null,Q)-Math.min.apply(null,Q)===j})});
+  var tp=[];P.forEach(function(g){for(var v=0;v<g.n;v++)tp.push(g.r[0])});tp.sort(function(x,y){return pos(x)-pos(y)});
+  var meds=n%2?[tp[(n-1)/2]]:[tp[n/2-1],tp[n/2]];meds=meds.filter(function(c,i,a){return a.indexOf(c)===i});
+  add({s:"iv",name:"Électeur médian",d:"57-58",def:"Sommets rangés sur l'axe "+ax.join(" < ")+" ; on prend celui de l'électeur médian. Donne le gagnant de Condorcet si les préférences sont à pic simple.",w:meds.reduce(function(b,c){return T.better(c,b)?c:b}),ties:meds,st:["Préférences à pic simple sur cet axe : "+(sp?"oui":"non, le théorème ne s'applique pas")]});
+  add({s:"iv",name:"Jugement majoritaire",d:"58",cite:true,def:"Seulement nommé en bas de la diapo 58 (« une autre méthode »), sans définition. Il demande une mention par candidat, pas un classement : pas calculable sur ce profil.",w:null,st:[]});
 
-  html.unshift('<section class="card"><h2>Résumé</h2><div class="tbl"><table class="summary">'+summary.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td></tr>'}).join("")+'</table></div><p class="muted">Ex æquo tranchés par la règle de départage choisie.</p></section>');
+  // Rendu
+  var html=[];
+  html.push('<section class="card"><div class="hd"><h2>Résumé</h2><span class="muted">'+R.length+' méthodes, toutes tirées du diapo</span></div><div class="tbl"><table class="sum">'+R.map(function(r,i){return '<tr><td><a href="#m'+i+'">'+esc(r.name)+'</a></td><td>'+tag(r.d,r.cite)+'</td><td>'+(r.w===null?'<span class="none">–</span>':r.w===""?'<span class="none">aucun</span>':'<b class="mono">'+esc(r.w)+'</b>')+'</td></tr>'}).join("")+'</table></div><p class="muted">Ex æquo tranchés par la règle de départage choisie.</p></section>');
+  SECT.forEach(function(s){
+    var rs=R.filter(function(r){return r.s===s[0]});if(!rs.length)return;
+    html.push('<div class="sec"><h3>'+s[1]+'</h3><span>'+s[2]+'</span></div><div class="cards">'+rs.map(function(r){var i=R.indexOf(r);
+      return '<section class="card" id="m'+i+'"><div class="hd"><h2>'+esc(r.name)+'</h2>'+tag(r.d,r.cite)+'</div><p class="def">'+esc(r.def)+'</p><div class="res"><span class="lbl">Élu</span>'+winChip(r.w,r.ties)+'</div>'+stepsHtml(r.st)+'</section>'}).join("")+'</div>');
+  });
+  var p=pj;
+  html.push('<div class="sec"><h3>V. Théorème du jury de Condorcet</h3><span>diapo 59</span></div><section class="card"><div class="hd"><h2>Probabilité que la majorité ait raison</h2>'+tag("59")+'</div><p class="def">Chaque juré se trompe avec probabilité p, indépendamment des autres. Si p &lt; 1/2, la majorité trouve la bonne réponse avec une probabilité qui tend vers 1 quand n grandit.</p><label for="pj">p = <b id="pv">'+p.toFixed(2)+'</b></label><input type="range" id="pj" min="0.05" max="0.6" step="0.01" value="'+p+'"><div class="jury" id="jury" style="margin-top:8px">'+jury(p)+'</div></section>');
   out.innerHTML=html.join("");
 }
-
+var pj=0.4;
+function jury(p){
+  return [1,3,5,11,21,51,101].map(function(n){var s=0,lf=lfact(n);for(var k=Math.floor(n/2)+1;k<=n;k++)s+=Math.exp(lf-lfact(k)-lfact(n-k)+k*Math.log(1-p)+(n-k)*Math.log(p));s=Math.min(1,s);
+    return '<span>n = '+n+'</span><div class="bar"><i style="width:'+(s*100).toFixed(1)+'%"></i></div><b>'+(s*100).toFixed(1)+' %</b>'}).join("");
+}
 function graph(C,beats){
-  var m=C.length, R=110, cx=150, cy=135, pos={};
+  var m=C.length,R=105,cx=150,cy=130,pos={};
   C.forEach(function(c,i){var a=-Math.PI/2+2*Math.PI*i/m;pos[c]=[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
   var arcs="";
   C.forEach(function(a){C.forEach(function(b){if(a!==b&&beats(a,b)){
     var p=pos[a],q=pos[b],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,r=18;
     arcs+='<line x1="'+(p[0]+ux*r).toFixed(1)+'" y1="'+(p[1]+uy*r).toFixed(1)+'" x2="'+(q[0]-ux*(r+4)).toFixed(1)+'" y2="'+(q[1]-uy*(r+4)).toFixed(1)+'" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#ar)"/>'}})});
   var nodes=C.map(function(c){var p=pos[c];return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="600" font-size="15" fill="var(--ink)">'+esc(c)+'</text>'}).join("");
-  return '<svg viewBox="0 0 300 270" role="img" aria-label="Graphe de majorité"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>'+arcs+nodes+'</svg><p class="muted" style="text-align:center">Graphe de majorité : x → y si x bat y.</p>';
+  return '<svg viewBox="0 0 300 260" role="img" aria-label="Graphe de majorité"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>'+arcs+nodes+'</svg><p class="muted" style="text-align:center">x → y si une majorité stricte préfère x à y.</p>';
 }
 
-sel.addEventListener("change",function(){if(sel.value!=="custom"){src.value=PRESETS[+sel.value][1];agendaIn.value=""}compute()});
+sel.addEventListener("change",function(){if(sel.value!=="custom"){src.value=PRESETS[+sel.value][1];agendaIn.value="";axeIn.value="";apprIn.value="";vecIn.value=""}compute()});
 src.addEventListener("input",function(){sel.value="custom";compute()});
-agendaIn.addEventListener("input",compute);
+[agendaIn,apprIn,vecIn,axeIn].forEach(function(x){x.addEventListener("change",compute)});
 document.querySelectorAll('input[name=tie],#coombsMaj').forEach(function(x){x.addEventListener("change",compute)});
+out.addEventListener("input",function(e){if(e.target.id==="pj"){pj=+e.target.value;$("pv").textContent=pj.toFixed(2);$("jury").innerHTML=jury(pj)}});
 var start=+(new URLSearchParams(location.search).get("p")||14);
 if(!(start>=0&&start<PRESETS.length))start=14;
-sel.value=String(start); src.value=PRESETS[start][1]; compute();
+sel.value=String(start);src.value=PRESETS[start][1];compute();
 })();
 </script>
 <script src="/assets/srs.js" data-atelier defer></script>
