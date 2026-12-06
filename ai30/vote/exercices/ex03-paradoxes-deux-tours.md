@@ -131,12 +131,12 @@ Le deux-tours **n'est pas séparable** (on dit aussi « non cohérent par réuni
 
 <details class="corr"><summary>Tableau à recopier sur la feuille A4</summary>
 
-| Propriété violée | Profil | Avant | Après |
-| --- | --- | --- | --- |
-| Manipulation | 10 bacd, 6 cadb, 5 adbc | b élu | 6 votants mentent (acdb) → a élu |
-| Monotonie | 6 abc, 5 cab, 4 bca, 2 bac | a élu | 2 bac → abc : c élu |
-| Participation | 4 abc, 4 cba, 3 bca | c élu | 2 abc s'abstiennent : b élu |
-| Séparabilité | C1 et C2 ci-dessus | a élu deux fois | réunion : b élu |
-| Condorcet | profil de la manipulation | a gagnant de Condorcet | éliminé au 1er tour |
+| Propriété violée | Ce qu'elle exige | Profil | Avant | Après |
+| --- | --- | --- | --- | --- |
+| Manipulation | Aucun votant ne doit obtenir un meilleur résultat en mentant sur ses préférences | 10 bacd, 6 cadb, 5 adbc | b élu | 6 votants mentent (acdb) → a élu |
+| Monotonie | Faire monter le gagnant dans des bulletins ne doit pas le faire perdre | 6 abc, 5 cab, 4 bca, 2 bac | a élu | 2 bac → abc : c élu |
+| Participation | Venir voter ne doit pas donner un résultat pire que s'abstenir | 4 abc, 4 cba, 3 bca | c élu | 2 abc s'abstiennent : b élu |
+| Séparabilité | Un candidat élu dans deux circonscriptions doit être élu sur leur réunion | C1 et C2 ci-dessus | a élu deux fois | réunion : b élu |
+| Condorcet | S'il existe un gagnant de Condorcet, il doit être élu | profil de la manipulation | a gagnant de Condorcet | éliminé au 1er tour |
 
 </details>
