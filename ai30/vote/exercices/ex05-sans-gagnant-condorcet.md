@@ -67,6 +67,7 @@ Pour la suite, garde la matrice des N(x, y) sous les yeux :
 - Score d'un gagnant de Condorcet : il gagne tous ses duels, donc **m − 1** (ici 3), le maximum possible.
 - Copeland est **Condorcet cohérente** : si x est gagnant de Condorcet, il a m − 1 ; tout autre candidat perd au moins contre x, donc a au plus (m − 2) − 1 = m − 3 < m − 1. x est le seul élu.
 - Lien avec le graphe : le score de Copeland est le degré sortant moins le degré entrant. C'est aussi « le moins de **candidats** à supprimer pour devenir gagnant de Condorcet » (diapo 42) : il suffit de supprimer a pour que b devienne gagnant de Condorcet, et de supprimer b pour c.
+- « Plus petite réparation » du graphe de majorité (question 6) : sans duel nul, un candidat de score s a (m − 1 − s)/2 défaites. Pour en faire un gagnant de Condorcet, il faut **inverser au moins ses arcs entrants**, et cela suffit. Le gagnant de Copeland est donc le candidat qui demande **le moins d'arcs à inverser** : la plus petite modification du graphe qui le rende « Condorcet ». Ici b et c n'ont qu'un arc à inverser (a → b, et b → c), a et d en ont deux. Et si un gagnant de Condorcet existe, il n'a aucun arc à inverser : la réparation est vide, d'où la cohérence de Condorcet.
 
 </details>
 
@@ -99,6 +100,8 @@ On prend le minimum de chaque **ligne** de la matrice :
 - **d** doit battre b et c, c'est-à-dire D > A + B avec D ≤ 3 : supprimer au moins 7 votants. Score 7.
 
 **Young élit a.**
+
+**Piège (vu dans tes notes de TD)** : Young **supprime** des votants, il ne les fait pas changer d'avis. « Pour que b batte a, il faut que 3 votants changent d'avis sur a/b » est un raisonnement de **Dodgson** (3 flips pour b, voir juste en dessous), pas de Young.
 
 </details>
 

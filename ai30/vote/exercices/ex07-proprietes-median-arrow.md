@@ -1,6 +1,6 @@
 # Ex 7 : propriétés, électeur médian, Arrow
 
-La partie « théorie » du CM04 (diapos 10-11, 33, 43, 53 à 60), en exercices : démontrer qu'une règle viole une propriété, reconnaître des préférences à pic simple, appliquer l'électeur médian, citer Arrow et May. On y trouve aussi la question de cours A22 (ChatGPT et l'électeur médian) et l'exercice 3 du TD04.
+La partie « théorie » du CM04 (diapos 10-11, 33, 43, 53 à 60), en exercices : démontrer qu'une règle viole une propriété, reconnaître des préférences à pic simple, appliquer l'électeur médian, citer Arrow et May. On y trouve aussi la question de cours A22 (ChatGPT et l'électeur médian) et l'exercice 3 du TD04 (version 2.1.2).
 
 ## Exercice 7.1 : Borda ne vérifie pas l'IIA (TD04, final A21)
 
@@ -55,15 +55,15 @@ Ce profil est déjà sur ta feuille A4 (exercice 3.1) : un seul profil pour deux
 
 </details>
 
-## Exercice 7.3 : préférences à pic simple (TD04, exercice 3)
+## Exercice 7.3 : préférences à pic simple (TD04 v2.1.2, exercice 3)
 
 | 4 | 2 | 3 | 1 |
 | --- | --- | --- | --- |
-| 1 | 2 | 4 | 3 |
-| 2 | 3 | 5 | 4 |
-| 3 | 4 | 3 | 2 |
-| 4 | 1 | 2 | 5 |
-| 5 | 5 | 1 | 1 |
+| a | b | d | c |
+| b | c | e | d |
+| c | d | c | b |
+| d | a | b | e |
+| e | e | a | a |
 
 1. Montre que les préférences sont à pic simple.
 2. Calcule le résultat de la méthode de l'électeur médian.
@@ -72,18 +72,26 @@ Ce profil est déjà sur ta feuille A4 (exercice 3.1) : un seul profil pour deux
 
 <details class="corr"><summary>Voir la correction</summary>
 
-**1.** On prend l'axe naturel 1 < 2 < 3 < 4 < 5. Pour chaque votant, en partant de son pic, les préférences doivent **décroître de chaque côté**. Test pratique : les k premiers candidats de chaque bulletin doivent former un **intervalle** de l'axe, pour tout k.
+**1.** Il faut d'abord **trouver l'axe**. Astuce de TD : sur un axe, le candidat classé **dernier** par un votant à pic simple est forcément à une **extrémité**. Les derniers sont e, e, a, a : les extrémités sont **a et e**. On essaie l'axe alphabétique **a < b < c < d < e**.
 
-- 1 2 3 4 5 : {1}, {1,2}, {1,2,3}… ✓
-- 2 3 4 1 5 : {2}, {2,3}, {2,3,4}, {1,…,4} ✓
-- 4 5 3 2 1 : {4}, {4,5}, {3,4,5}, {2,…,5} ✓
-- 3 4 2 5 1 : {3}, {3,4}, {2,3,4}, {2,…,5} ✓
+Test pratique : pour tout k, les k premiers candidats de chaque bulletin doivent former un **intervalle** de l'axe (les préférences décroissent de chaque côté du pic).
 
-**2.** Pics (premiers choix) rangés sur l'axe : 1, 1, 1, 1, 2, 2, 3, 4, 4, 4. Il y a 10 votants : le 5e et le 6e pic valent **2**. L'électeur médian a pour pic 2 : **2 est élu**.
+- a b c d e : {a}, {a, b}, {a, b, c}, … ✓
+- b c d a e : {b}, {b, c}, {b, c, d}, {a, …, d} ✓
+- d e c b a : {d}, {d, e}, {c, d, e}, {b, …, e} ✓
+- c d b e a : {c}, {c, d}, {b, c, d}, {b, …, e} ✓
 
-**3.** Duels de 2 : 2/1 : 6-4 (colonnes 2, 3, 4) ; 2/3 : 6-4 (colonnes 1 et 2) ; 2/4 : 6-4 ; 2/5 : 7-3. 2 bat tout le monde : **gagnant de Condorcet**, comme l'annonce le théorème de l'électeur médian.
+Les préférences sont **à pic simple** sur a < b < c < d < e. (Ton dessin de TD : en traçant le rang en fonction de la position sur l'axe, chaque courbe n'a qu'un seul sommet.)
 
-**4.** Non. Un votant dont le pic est à gauche de 2 (pic 1) ne peut, en mentant sur son pic, que déplacer la médiane **vers la droite**, donc l'éloigner de son pic ; même raisonnement à droite. Sur des préférences à pic simple, la méthode de l'électeur médian n'est **pas manipulable** (TD06 : en nombre impair, aucune règle Condorcet cohérente ne l'est).
+**2.** Pics (premiers choix) rangés sur l'axe : a, a, a, a, b, b, c, d, d, d. Il y a 10 votants : le 5e et le 6e pic valent **b**. L'électeur médian a pour pic b : **b est élu**.
+
+**3.** Duels de b : b/a **6-4** (colonnes 2, 3, 4) ; b/c **6-4** (colonnes 1, 2) ; b/d **6-4** (colonnes 1, 2) ; b/e **7-3** (colonnes 1, 2, 4). b bat tout le monde : **gagnant de Condorcet**, comme l'annonce le théorème de l'électeur médian.
+
+**4.** Non. Un votant dont le pic est à gauche de b (pic a) ne peut, en mentant sur son pic, que déplacer la médiane **vers la droite**, donc l'éloigner de lui ; même raisonnement pour les pics à droite (c, d). Un votant dont le pic est b a déjà gagné. La méthode de l'électeur médian n'est **pas manipulable** sur des préférences à pic simple.
+
+Le prix à payer (tes notes de TD) : on **viole l'universalité**, la méthode ne marche que sur les profils à pic simple. C'est une des façons d'échapper au théorème d'Arrow (exercice 7.5).
+
+*Anciennes versions du TD04* : le profil était écrit avec les candidats 1 à 5 (4 : 12345, 2 : 23415, 3 : 45321, 1 : 34251). C'est **le même profil** avec a = 1, b = 2, …, e = 5 : la correction est identique, avec 2 élu.
 
 </details>
 

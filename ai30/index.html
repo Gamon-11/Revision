@@ -19,7 +19,7 @@
   <section class="hero">
     <p class="kicker">AI30 · Final systèmes multi-agents (ex-IA04)</p>
     <h1>Ce qu'il faut réviser pour le final</h1>
-    <p class="lead">Les six annales (P18 à A24) mélangent questions de cours sur les agents, vote, Go et des chapitres pas encore vus (jeux, indices de pouvoir, appariements, croyances). Le vote tombe chaque année depuis A21, et en FISA il a même son exercice réservé : c'est la priorité.</p>
+    <p class="lead">Les six annales (P18 à A24) mélangent questions de cours sur les agents, Go, vote, appariements, indices de pouvoir, théorie des jeux et croyances. Le vote tombe chaque année depuis A21 (et a un exercice réservé en FISA) ; appariements, pouvoir et jeux font ensemble environ 10 points. Seules les croyances restent à ajouter.</p>
   </section>
 
   <div class="layout-uv">
@@ -29,7 +29,8 @@
       <div class="exam">
         <div class="copie status-ok"><div class="n">Bloc 1</div><div class="t">Vote et choix social</div><div class="pts">3–5,5 pts</div><div class="skip">A21 Coombs, A22 électeur médian, A23 Condorcet en Go, A24 référendum (FISA). Section <a href="/ai30/vote">Vote</a>.</div></div>
         <div class="copie status-ok"><div class="n">Bloc 2</div><div class="t">Agents, SMA, Go, REST</div><div class="pts">2–5 pts</div><div class="skip">A21 agent cognitif, A23 Pokémon (Ferber, boucle PDA), P18-P19 REST. Section <a href="/ai30/cours">Questions de cours</a>.</div></div>
-        <div class="copie status-todo"><div class="n">Bloc 3</div><div class="t">Jeux, pouvoir, appariements, croyances</div><div class="pts">≈ 10 pts</div><div class="skip">Chapitres pas encore vus en CM : à ajouter ensuite.</div></div>
+        <div class="copie status-ok"><div class="n">Bloc 3</div><div class="t">Appariements, pouvoir, jeux</div><div class="pts">≈ 10 pts</div><div class="skip">A22 TTC et copropriété, A23 potichats et triumvirat, A24 UV et SARL, Nash chaque année. Sections <a href="/ai30/appariements">Appariements</a>, <a href="/ai30/pouvoir">Pouvoir</a>, <a href="/ai30/jeux">Jeux</a>.</div></div>
+        <div class="copie status-todo"><div class="n">Bloc 4</div><div class="t">Croyances et fusion</div><div class="pts">2–4 pts</div><div class="skip">A21, A22, A24 (FISE) : distance de Hamming, fusion. À ajouter quand le CM sera vu.</div></div>
       </div>
     </section>
 
@@ -45,11 +46,17 @@
           <div class="pdesc">Les quatre paradoxes du deux-tours, Borda viole l'IIA, May, Arrow, électeur médian et pic simple. <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex03-paradoxes-deux-tours.md">Ex 3</a> · <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex07-proprietes-median-arrow.md">Ex 7</a></div></div></li>
         <li><input type="checkbox" id="p-fisa" aria-labelledby="pl-fisa"><div><div class="ptitle" id="pl-fisa"><span class="rank">4</span> Les exercices FISA et « ChatGPT » <span class="badge-hot">FISA</span></div>
           <div class="pdesc">A22 Ex 2b (Condorcet de ChatGPT), A23 Ex 5 (programme Go), A24 Ex 5 (référendum). <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex08-chatgpt-condorcet.md">Ex 8</a> · <a href="/fiche.html?src=%2Fai30%2Fvote%2Fexercices%2Fex09-referendum-a24-fisa.md">Ex 9</a></div></div></li>
-        <li><input type="checkbox" id="p-agents" aria-labelledby="pl-agents"><div><div class="ptitle" id="pl-agents"><span class="rank">5</span> Questions de cours sur les agents et la simulation</div>
+        <li><input type="checkbox" id="p-match" aria-labelledby="pl-match"><div><div class="ptitle" id="pl-match"><span class="rank">5</span> Gale-Shapley et TTC pas à pas <span class="badge-hot">A22 à A24</span></div>
+          <div class="pdesc">Paire critique, stabilité, acceptation différée dans les deux sens, Top Trading Cycles, efficacité. <a href="/fiche.html?src=%2Fai30%2Fappariements%2Fexercices%2Fap02-gale-shapley-cours.md">Ex 2</a> · <a href="/fiche.html?src=%2Fai30%2Fappariements%2Fexercices%2Fap05-responsables-uv-a24.md">A24</a> · <a href="/fiche.html?src=%2Fai30%2Fappariements%2Fexercices%2Fap03-ttc-philosophes-td10.md">TD10</a></div></div></li>
+        <li><input type="checkbox" id="p-pouvoir" aria-labelledby="pl-pouvoir"><div><div class="ptitle" id="pl-pouvoir"><span class="rank">6</span> Banzhaf et Shapley avec treillis et arbre <span class="badge-hot">A22 à A24</span></div>
+          <div class="pdesc">Coalitions gagnantes, contributions marginales, efficacité, joueur nul, veto. <a href="/fiche.html?src=%2Fai30%2Fpouvoir%2Fexercices%2Fip01-exemple-cours.md">Ex 1</a> · <a href="/fiche.html?src=%2Fai30%2Fpouvoir%2Fexercices%2Fip02-traite-de-rome-td10.md">Rome</a> · <a href="/fiche.html?src=%2Fai30%2Fpouvoir%2Fexercices%2Fip04-annales-triumvirat-sarl-copro.md">Annales</a></div></div></li>
+        <li><input type="checkbox" id="p-jeux" aria-labelledby="pl-jeux"><div><div class="ptitle" id="pl-jeux"><span class="rank">7</span> Nash, équilibre parfait, négociation, Vickrey</div>
+          <div class="pdesc">Meilleures réponses, Nash pur et mixte, induction arrière, partage du gâteau, mécanisme sincère. <a href="/fiche.html?src=%2Fai30%2Fjeux%2Fexercices%2Fjx01-jeu-sequentiel-td9.md">TD9</a> · <a href="/fiche.html?src=%2Fai30%2Fjeux%2Fexercices%2Fjx05-nash-annales.md">Annales</a> · <a href="/fiche.html?src=%2Fai30%2Fjeux%2Fexercices%2Fjx02-negociation-couts-fixes.md">Négociation</a></div></div></li>
+        <li><input type="checkbox" id="p-agents" aria-labelledby="pl-agents"><div><div class="ptitle" id="pl-agents"><span class="rank">8</span> Questions de cours sur les agents et la simulation</div>
           <div class="pdesc">Agent, SMA, réactif ou cognitif, environnement, Ferber, boucle perception/délibération/action, boucle de simulation. <a href="/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-agents-sma-simulation.md">Fiche</a></div></div></li>
-        <li><input type="checkbox" id="p-go" aria-labelledby="pl-go"><div><div class="ptitle" id="pl-go"><span class="rank">6</span> Lire du Go concurrent</div>
+        <li><input type="checkbox" id="p-go" aria-labelledby="pl-go"><div><div class="ptitle" id="pl-go"><span class="rank">9</span> Lire du Go concurrent</div>
           <div class="pdesc">Prévoir l'affichage, repérer data race et deadlock, channels, mutex, WaitGroup, context. <a href="/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-go-concurrence.md">Fiche</a></div></div></li>
-        <li><input type="checkbox" id="p-rest" aria-labelledby="pl-rest"><div><div class="ptitle" id="pl-rest"><span class="rank">7</span> REST, JSON et conception d'un SMA communicant</div>
+        <li><input type="checkbox" id="p-rest" aria-labelledby="pl-rest"><div><div class="ptitle" id="pl-rest"><span class="rank">10</span> REST, JSON et conception d'un SMA communicant</div>
           <div class="pdesc">Verbes et codes HTTP, adressage orienté ressources, agents et messages d'un système (P18, P19). <a href="/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-communication-rest-json.md">Fiche</a></div></div></li>
       </ol>
       <p class="skip">Plus au programme : logique modale et JADE (P18, P19). Connecté, une priorité avec atelier prend sur son bord gauche la couleur de ta dernière note, et un badge « à revoir » quand c'est le jour. Les autres gardent une case, gardée dans ton navigateur.</p>
@@ -77,6 +84,16 @@
             <li>Majorité = strictement plus de n/2. <strong>Annoncer le départage.</strong></li>
           </ul>
           <p>Deux-tours : ni monotone, ni participation, ni séparable, manipulable, pas Condorcet (mais jamais le perdant de Condorcet).</p>
+        </div>
+        <div class="panel">
+          <h3>Appariements, pouvoir, jeux</h3>
+          <ul class="tight">
+            <li><strong>Paire critique</strong> (a, b) : b ≻<sub>a</sub> partenaire de a <em>et</em> a ≻<sub>b</sub> partenaire de b</li>
+            <li>Gale-Shapley : stable, meilleur pour les <em>proposants</em> ; TTC : efficace, on pointe vers le <em>propriétaire</em></li>
+            <li>Shapley : moyenne sur les n! ordres, somme = v(N) ; Banzhaf : moyenne sur 2<sup>n−1</sup> coalitions, pas efficace</li>
+            <li>Escompte : A obtient (1 − (−δ)<sup>N</sup>)/(1 + δ) → 1/(1 + δ)</li>
+            <li>Vickrey : payer la 2<sup>e</sup> offre rend la vérité dominante</li>
+          </ul>
         </div>
         <div class="panel">
           <h3>Go : pièges</h3>

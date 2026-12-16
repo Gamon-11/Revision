@@ -148,9 +148,9 @@ window.SITE = {
       code: "AI30",
       nom: "Systèmes multi-agents",
       examen: "Final AI30 (ex-IA04)",
-      resume: "Agents et SMA, Go et concurrence, communication REST/JSON, simulation, théorie du choix social et vote.",
+      resume: "Agents et SMA, Go et concurrence, communication REST/JSON, simulation, vote, appariements, indices de pouvoir, jeux et négociation.",
       couleur: "#1f8a5b",
-      prochaine: "Théorie des jeux, indices de pouvoir, appariements, croyances : à ajouter quand ils seront vus en cours.",
+      prochaine: "Croyances (fusion et révision, distance de Hamming) : à ajouter quand elles seront vues en cours.",
 
       sections: [
         {
@@ -192,6 +192,15 @@ window.SITE = {
               resume: "Les définitions et théorèmes du CM04 à réciter ; les calculs sont dans la section Vote.",
               items: [
                 { type: "fiche", titre: "Choix social et vote", resume: "SWF et SCF, relations d'ordre, Condorcet, méthodes par score, assentiment, May, Arrow, électeur médian, jury de Condorcet.", src: "/ai30/cours/fiches/qc-choix-social.md", tags: ["CM04", "théorèmes"] }
+              ]
+            },
+            {
+              titre: "5 · Appariements, pouvoir, jeux",
+              resume: "Les définitions, théorèmes et démonstrations des chapitres suivants, chacun avec ses questions de cours corrigées. Les calculs sont dans les sections dédiées.",
+              items: [
+                { type: "fiche", titre: "Appariements et allocation", resume: "Appariement parfait et stable, paire critique, Gale-Shapley (terminaison, stabilité, optimalité), TTC, Parcoursup.", src: "/ai30/appariements/exercices/memo-appariements.md", tags: ["Ch8", "Gale-Shapley", "TTC"] },
+                { type: "fiche", titre: "Indices de pouvoir", resume: "Jeu coopératif, coalitions gagnantes, Banzhaf et Shapley, treillis et arbre, efficacité, joueur nul.", src: "/ai30/pouvoir/exercices/memo-pouvoir.md", tags: ["TD10", "Shapley", "Banzhaf"] },
+                { type: "fiche", titre: "Jeux, négociation, enchères", resume: "Nash pur et mixte, induction arrière et équilibre parfait, Rubinstein (coûts fixes, escompte), Vickrey.", src: "/ai30/jeux/exercices/memo-jeux.md", tags: ["TD9", "Nash", "Vickrey"] }
               ]
             }
           ]
@@ -241,6 +250,116 @@ window.SITE = {
                 { type: "exercice", titre: "Ex 7 : propriétés, électeur médian, Arrow", resume: "Borda viole l'IIA, deux-tours non Condorcet (A21), pic simple (TD04), ChatGPT et l'électeur médian (A22), May, Arrow, jury.", src: "/ai30/vote/exercices/ex07-proprietes-median-arrow.md", tags: ["A22", "Arrow", "pic simple"] },
                 { type: "exercice", titre: "Ex 8 : ChatGPT et Condorcet (A22 FISA, A23)", resume: "Trouver les erreurs d'un raisonnement de ChatGPT, puis d'un programme Go ; version corrigée testée.", src: "/ai30/vote/exercices/ex08-chatgpt-condorcet.md", tags: ["FISA", "A23", "Go"] },
                 { type: "exercice", titre: "Ex 9 : gouvernance par référendum (A24 FISA)", resume: "Abstention, suite de référendums pour ruiner tout le monde, pouvoir de l'agenda.", src: "/ai30/vote/exercices/ex09-referendum-a24-fisa.md", tags: ["FISA", "A24"] }
+              ]
+            },
+            {
+              titre: "5 · TD04 (version 2.1.2)",
+              resume: "Les exercices du TD04 qui ne sont pas déjà dans les exemples du cours : l'exercice 2 est l'Ex 5, l'exercice 3 est l'Ex 7.3.",
+              items: [
+                { type: "exercice", titre: "Ex 10 : Borda, scoring et STV", resume: "Exercice 1 du TD04 : Borda, vecteurs ⟨20, 21, 22, 23⟩ et ⟨1, 2, 4, 8⟩, STV ; ton erreur de calcul corrigée et le contrôle de la somme.", src: "/ai30/vote/exercices/ex10-td4-methodes-simples.md", tags: ["TD04", "Borda", "STV"] },
+                { type: "exercice", titre: "Ex 11 : relations, scores et ordre lexicographique", resume: "Exercice 4 du TD04 (final A21) : du score au graphe, de la relation au score, préordre lexicographique démontré.", src: "/ai30/vote/exercices/ex11-td4-relations-preordres.md", tags: ["TD04", "A21", "démonstration"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "appariements",
+          titre: "Appariements et allocation",
+          recherche: "Chercher (ex. Gale-Shapley, TTC, A24, paire critique)…",
+          resume: "Le chapitre 8 (mariages stables et acceptation différée) avec tes annotations, Top Trading Cycles du TD10, et les trois exercices d'annales A22, A23 et A24.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : définitions, algorithmes, démonstrations et pièges sur une page.",
+              items: [
+                { type: "fiche", titre: "Mémo : appariements et allocation", resume: "Appariement parfait, stable, paire critique ; dynamique libre, Gale-Shapley, TTC ; les 6 propriétés à démontrer ; questions de cours.", src: "/ai30/appariements/exercices/memo-appariements.md", tags: ["mémo", "feuille A4"] }
+              ]
+            },
+            {
+              titre: "1 · Mariages stables (chapitre 8)",
+              resume: "Les exemples des diapos 4, 8 et 16, que tu as annotés en cours.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : paires critiques et dynamique libre", resume: "Diapo 4 pas à pas (3 échanges), puis un exemple où la dynamique libre tourne en rond.", src: "/ai30/appariements/exercices/ap01-dynamique-libre.md", tags: ["Ch8", "stabilité"] },
+                { type: "exercice", titre: "Ex 2 : acceptation différée dans les deux sens", resume: "Diapos 8 et 16 : lettres puis chiffres proposants, les deux seuls appariements stables, qui y gagne.", src: "/ai30/appariements/exercices/ap02-gale-shapley-cours.md", tags: ["Ch8", "Gale-Shapley"] }
+              ]
+            },
+            {
+              titre: "2 · Top Trading Cycles (TD10)",
+              resume: "Marché simple : chacun possède un bien et échange en cycles.",
+              items: [
+                { type: "exercice", titre: "Ex 3 : les desserts des philosophes", resume: "TTC sur 7 agents en 2 étapes, puis la preuve que le bien-être utilitariste augmente (27 → 35 → 46).", src: "/ai30/appariements/exercices/ap03-ttc-philosophes-td10.md", tags: ["TD10", "TTC"] }
+              ]
+            },
+            {
+              titre: "3 · Annales",
+              resume: "Un exercice d'appariement ou d'allocation tombe à chaque final depuis A22.",
+              items: [
+                { type: "exercice", titre: "Ex 4 : potichats (A23)", resume: "Appariement non parfait, définition de la stabilité, la paire critique (Charlie, Azraël).", src: "/ai30/appariements/exercices/ap04-potichats-a23.md", tags: ["A23", "stabilité"] },
+                { type: "exercice", titre: "Ex 5 : responsables d'UV (A24)", resume: "TTC puis Gale-Shapley sur les mêmes données, un seul appariement stable, efficacité contre stabilité.", src: "/ai30/appariements/exercices/ap05-responsables-uv-a24.md", tags: ["A24", "TTC", "Gale-Shapley"] },
+                { type: "exercice", titre: "Ex 6 : allocation et graphe d'envie (A22)", resume: "Efficacité de Pareto, graphe E_σ et ses cycles, TTC en 3 étapes, préférences idiosyncratiques.", src: "/ai30/appariements/exercices/ap06-allocation-a22.md", tags: ["A22", "TTC", "Pareto"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "pouvoir",
+          titre: "Indices de pouvoir",
+          recherche: "Chercher (ex. Shapley, Rome, SARL, joueur nul)…",
+          resume: "Jeux coopératifs, valeurs de Banzhaf et de Shapley : l'exemple du cours, le traité de Rome du TD10 et les exercices des finals A22, A23 et A24.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : formules, treillis et arbre, propriétés à démontrer.",
+              items: [
+                { type: "fiche", titre: "Mémo : jeux coopératifs et indices de pouvoir", resume: "Fonction caractéristique, coalitions gagnantes, veto, joueur nul, Banzhaf, Shapley, efficacité, pièges ; questions de cours.", src: "/ai30/pouvoir/exercices/memo-pouvoir.md", tags: ["mémo", "feuille A4"] }
+              ]
+            },
+            {
+              titre: "1 · Cours et TD10",
+              resume: "La méthode complète sur l'exemple que tu as recopié, puis le traité de Rome.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : l'exemple du cours (A, B, C)", resume: "Treillis et Banzhaf (4,5 ; 4 ; 3,5), arbre et Shapley (23/6, 20/6, 17/6), efficacité.", src: "/ai30/pouvoir/exercices/ip01-exemple-cours.md", tags: ["cours", "treillis", "arbre"] },
+                { type: "exercice", titre: "Ex 2 : le traité de Rome", resume: "Jeu [12 ; 4, 4, 4, 2, 2, 1] : Shapley 7/30 et 3/20, Banzhaf 5/16 et 3/16, le Luxembourg joueur nul.", src: "/ai30/pouvoir/exercices/ip02-traite-de-rome-td10.md", tags: ["TD10", "Shapley", "Banzhaf"] },
+                { type: "exercice", titre: "Ex 3 : qui a le pouvoir dans l'assemblée ?", resume: "L'exemple NFP, SC, RN, LR, OM, NI de ton cours : trois blocs à égalité, trois groupes sans aucun pouvoir.", src: "/ai30/pouvoir/exercices/ip03-assemblee-nationale.md", tags: ["cours", "joueur nul"] }
+              ]
+            },
+            {
+              titre: "2 · Annales",
+              resume: "Trois exercices de même structure : coalitions gagnantes, treillis, arbre, discussion.",
+              items: [
+                { type: "exercice", titre: "Ex 4 : triumvirat, SARL, copropriété", resume: "A23 (majorité à 3), A24 (2, 2, 4 parts), A22 (double majorité) : veto sans dictature, poids ≠ pouvoir.", src: "/ai30/pouvoir/exercices/ip04-annales-triumvirat-sarl-copro.md", tags: ["A22", "A23", "A24"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "jeux",
+          titre: "Jeux, négociation, enchères",
+          recherche: "Chercher (ex. Nash, Rubinstein, Vickrey, A23)…",
+          resume: "Le TD9 en entier (jeu séquentiel, négociation à coûts fixes et à escompte, Vickrey) et tous les exercices de théorie des jeux des annales A21 à A24.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : Nash, induction arrière, formules de négociation, enchères.",
+              items: [
+                { type: "fiche", titre: "Mémo : jeux, négociation, enchères", resume: "Meilleure réponse, Nash pur et mixte, équilibre parfait, Rubinstein (coûts fixes, escompte), types d'enchères, pièges.", src: "/ai30/jeux/exercices/memo-jeux.md", tags: ["mémo", "feuille A4"] }
+              ]
+            },
+            {
+              titre: "1 · TD9",
+              resume: "Les trois exercices du TD9, avec tes déroulés de cours.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : jeu séquentiel, Nash et équilibre parfait", resume: "Stratégies, bimatrice 4 × 4, trois Nash, un seul SPE (3, 8) ; le jeu séquentiel du final A22.", src: "/ai30/jeux/exercices/jx01-jeu-sequentiel-td9.md", tags: ["TD9", "A22", "SPE"] },
+                { type: "exercice", titre: "Ex 2 : négociation à coûts fixes", resume: "1, 2, 3 tours et la formule pour N tours (le plus patient gagne) ; la prime de 100 € du final A23.", src: "/ai30/jeux/exercices/jx02-negociation-couts-fixes.md", tags: ["TD9", "A23", "Rubinstein"] },
+                { type: "exercice", titre: "Ex 3 : négociation avec escompte", resume: "1, 2, 3 tours, conjecture (1 − (−δ)^N)/(1 + δ) prouvée par récurrence, limite 1/(1 + δ).", src: "/ai30/jeux/exercices/jx03-negociation-escompte.md", tags: ["TD9", "récurrence"] },
+                { type: "exercice", titre: "Ex 4 : Vickrey et mécanismes sincères", resume: "Preuve que Vickrey est sincère, la pièce truquée (A24), le mécanisme de Posner (A21).", src: "/ai30/jeux/exercices/jx04-vickrey-sincerite.md", tags: ["TD9", "A21", "A24"] }
+              ]
+            },
+            {
+              titre: "2 · Annales : jeux sous forme normale",
+              resume: "Les points faciles : meilleures réponses, Nash pur et mixte.",
+              items: [
+                { type: "exercice", titre: "Ex 5 : équilibres de Nash des annales", resume: "Bimatrice sans Nash pur (A22), fureur de vivre (A23), fidélité (A24), marchands de glace (A22).", src: "/ai30/jeux/exercices/jx05-nash-annales.md", tags: ["A22", "A23", "A24"] }
               ]
             }
           ]

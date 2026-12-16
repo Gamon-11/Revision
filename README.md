@@ -38,6 +38,9 @@ revision.html               tableau de révision espacée (FSRS), façon Anki
 assets/srs.js               Supabase + FSRS, et bloc « note la difficulté » en bas des ateliers
 supabase/migration.sql      tables et règles de sécurité à lancer dans Supabase
 supabase/MISE-EN-PLACE.md   les réglages Supabase à faire une fois
+ai30/appariements/exercices/*.md  mariages stables, Gale-Shapley, TTC (Ch8, TD10, annales)
+ai30/pouvoir/exercices/*.md       indices de pouvoir, Banzhaf, Shapley (TD10, annales)
+ai30/jeux/exercices/*.md          Nash, équilibre parfait, négociation, Vickrey (TD9, annales)
 ai09/metaheuristique/       section Métaheuristique
   index.html                page de la section (générée depuis data.js)
   ateliers/*.html           ateliers interactifs autonomes

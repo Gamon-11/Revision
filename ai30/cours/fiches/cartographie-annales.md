@@ -46,12 +46,15 @@ Le barème compte **0,5 point de présentation**, et l'énoncé insiste : « L'�
 2. **Les questions de cours sur les agents** (définition, cognitif ou réactif, environnement, Ferber, boucle perception/délibération/action) reviennent en P18, P19, A21, A23. Fiche [Agents, SMA et simulation](/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-agents-sma-simulation.md).
 3. **Go** apparaît dans un exercice d'analyse de code (A23) : lire un programme, prévoir son exécution, corriger. Fiche [Go et concurrence](/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-go-concurrence.md).
 4. **REST et conception d'un SMA communicant** (P18, P19) : décrire les agents, les messages, l'API. Fiche [Communication](/fiche.html?src=%2Fai30%2Fcours%2Ffiches%2Fqc-communication-rest-json.md).
-5. Les chapitres **pas encore faits en cours** (théorie des jeux, indices de pouvoir, appariements et TTC, croyances et fusion, négociation) pèsent environ la moitié des points de A22 à A24. Ils seront à ajouter ici quand les CM seront vus. La logique modale et JADE ne sont plus au programme.
+5. **Appariements, indices de pouvoir, théorie des jeux et négociation** pèsent environ la moitié des points de A22 à A24, et chacun tombe presque à chaque final : sections [Appariements](/ai30/appariements), [Indices de pouvoir](/ai30/pouvoir) et [Jeux, négociation, enchères](/ai30/jeux). Seules les **croyances et la fusion** (A21, A22, A24 FISE) restent à ajouter. La logique modale et JADE ne sont plus au programme.
 
 ## Ordre de révision proposé
 
-1. Vote : exercices 3, 4, 5 et 6 (calculs), puis 7 à 9 (propriétés, ChatGPT, FISA).
+1. Vote : exercices 3, 4, 5, 6 et 10 (calculs), puis 7, 8, 9 et 11 (propriétés, ChatGPT, FISA, relations).
 2. Questions de cours sur les agents et la simulation (récitation).
 3. Go : prévoir l'affichage d'un programme concurrent, data race, deadlock, channels.
 4. REST/JSON et conception d'un SMA.
-5. Les chapitres suivants dès qu'ils sont vus en cours.
+5. Appariements : Gale-Shapley et TTC pas à pas, stabilité (Ex 2, 4, 5 et 6).
+6. Indices de pouvoir : treillis, arbre, Banzhaf et Shapley (Ex 1, 2 et 4).
+7. Jeux : Nash pur et mixte, induction arrière, négociation, Vickrey (Ex 1 à 5).
+8. Croyances et fusion dès qu'elles sont vues en cours.
