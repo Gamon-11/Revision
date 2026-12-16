@@ -11,6 +11,17 @@
 
 Le script peut être relancé sans danger : il ne supprime aucune donnée.
 
+## 1 bis. Devenir admin
+
+Après avoir créé ton propre compte sur le site, lance dans SQL Editor (avec ton email) :
+
+```sql
+update public.profiles set est_admin = true, statut = 'accepte'
+  where id = (select id from auth.users where email = 'ton.email@exemple.fr');
+```
+
+Ensuite, la page `/admin` liste les demandes d'inscription : Accepter, Refuser, Supprimer, Rendre admin.
+
 ## 2. Régler la connexion
 
 Menu **Authentication** :

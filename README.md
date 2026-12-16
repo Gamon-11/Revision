@@ -32,6 +32,8 @@ ai30/cours/fiches/*.md      questions de cours avec réponses
 ai30/vote/exercices/*.md    exemples du CM04 vote et annales corrigés
 ai30/vote/ateliers/         calculateur de vote interactif
 connexion.html              connexion / inscription (email + mot de passe + pseudo)
+admin.html                  gestion des comptes : accepter / refuser les inscriptions (admins seulement)
+assets/garde.js             connexion obligatoire : en haut du <head> de chaque page
 revision.html               tableau de révision espacée (FSRS), façon Anki
 assets/srs.js               Supabase + FSRS, et bloc « note la difficulté » en bas des ateliers
 supabase/migration.sql      tables et règles de sécurité à lancer dans Supabase
@@ -46,6 +48,7 @@ ai09/metaheuristique/       section Métaheuristique
 
 - **Atelier** : déposer le `.html` dans `ai09/<section>/ateliers/`, puis ajouter dans `assets/data.js`
   `{ type: "atelier", titre: "…", resume: "…", href: "/ai09/<section>/ateliers/mon-atelier.html", tags: ["…"] }`.
+  Ajouter juste après `<head>` : `<script src="/assets/garde.js"></script>` (connexion obligatoire).
   Ajouter juste avant `</body>` : `<script src="/assets/srs.js" data-atelier defer></script>` (bloc de notation).
   L'atelier apparaît tout seul dans le tableau de révision comme « nouveau ».
 - **Fiche ou corrigé** : déposer le `.md` dans `ai09/<section>/fiches/`, puis ajouter
@@ -74,3 +77,11 @@ intervalles en jours) calcule la date de la prochaine révision. `/revision` lis
 
 Les données sont dans Supabase ; chacun ne voit que les siennes (règles RLS). Mise en place :
 voir `supabase/MISE-EN-PLACE.md`. Les bibliothèques sont copiées dans `assets/vendor` (pas de CDN).
+
+## Connexion obligatoire et validation des comptes
+
+Tout le site demande d'être connecté (sauf `/connexion`). Un nouveau compte est « en attente » : il ne voit
+rien tant qu'un admin ne l'a pas accepté sur `/admin` (lien « Admin » en haut à droite pour les admins).
+Le contrôle des pages se fait dans le navigateur (site statique) : il cache les pages, mais un fichier `.md`
+ou `.html` reste téléchargeable par qui connaît son adresse exacte. La progression et la liste des comptes,
+elles, sont protégées par la base (RLS et fonctions `admin_*`).

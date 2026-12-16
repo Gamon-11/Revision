@@ -51,6 +51,7 @@
       '<nav class="crumbs" aria-label="Fil d\'Ariane">' + c + '</nav><span class="spacer"></span>' +
       (pseudo ? '<a class="user-link" id="rv-user" href="/revision" title="Mon tableau de révision">' + esc(pseudo) + "</a>"
               : '<a class="user-link" id="rv-user" href="/connexion">Connexion</a>') +
+      (pseudo && store("rv-admin") === "1" ? '<a class="user-link" href="/admin" title="Gérer les comptes">Admin</a>' : "") +
       '<button class="icon-btn" id="theme" type="button" aria-label="Changer de thème"></button></div>';
     var b = document.getElementById("theme");
     function paint() { b.textContent = currentTheme() === "dark" ? "☀" : "☾"; }
@@ -427,6 +428,7 @@
   else if (page === "fiche") renderFiche();
   else if (page === "revision") header([["Mes révisions", ""]]);
   else if (page === "connexion") header([["Connexion", ""]]);
+  else if (page === "admin") header([["Admin", ""]]);
   else header([]);
   footer();
 })();

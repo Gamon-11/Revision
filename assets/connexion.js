@@ -5,11 +5,19 @@
   var box = document.getElementById("auth");
   var titre = document.getElementById("titre");
   var qs = new URLSearchParams(location.search);
-  var next = qs.get("next") || "/revision";
-  if (!/^\/(?!\/)/.test(next)) next = "/revision"; // seulement une page de ce site
+  var next = qs.get("next") || "/";
+  if (!/^\/(?!\/)/.test(next)) next = "/"; // seulement une page de ce site
   var recovery = /type=recovery/.test(location.hash) || qs.get("mode") === "reset";
 
   function go() { location.href = next; }
+
+  // après connexion : on n'entre que si un admin a accepté le compte
+  function entrer(user) {
+    return RV.getProfile(user).then(function (p) {
+      if (p.statut === "accepte") return go();
+      connected(user, p);
+    });
+  }
 
   function field(name, lbl, type, extra, hint) {
     return '<label>' + lbl + (hint ? " <small>" + hint + "</small>" : "") +
@@ -51,7 +59,7 @@
         if (mode === "login") {
           return sb.auth.signInWithPassword({ email: v.email, password: v.password }).then(function (r) {
             if (r.error) throw r.error;
-            return RV.getProfile(r.data.user).catch(function () {}).then(go);
+            return entrer(r.data.user);
           });
         }
         if (mode === "signup") {
@@ -60,9 +68,9 @@
             options: { data: { pseudo: v.pseudo }, emailRedirectTo: location.origin + "/connexion?next=" + encodeURIComponent(next) }
           }).then(function (r) {
             if (r.error) throw r.error;
-            if (r.data.session) return RV.getProfile(r.data.user).catch(function () {}).then(go);
+            if (r.data.session) return entrer(r.data.user);
             // confirmation d'email activée dans Supabase
-            show("ok", "Compte créé. Ouvre le mail de confirmation envoyé à <strong>" + esc(v.email) + "</strong> puis clique sur le lien (pense aux spams).");
+            show("ok", "Compte créé. Ouvre le mail de confirmation envoyé à <strong>" + esc(v.email) + "</strong> puis clique sur le lien (pense aux spams). Un admin devra ensuite valider ton compte.");
           });
         }
         if (mode === "forgot") {
@@ -87,6 +95,22 @@
 
   function connected(user, profile) {
     titre.textContent = "Bonjour " + profile.pseudo;
+    if (profile.statut !== "accepte") {
+      var refuse = profile.statut === "refuse";
+      box.innerHTML = '<div class="form"><p style="margin:0">' + (refuse
+        ? "Ta demande d'accès pour <strong>" + esc(user.email) + "</strong> a été refusée."
+        : "Ton compte <strong>" + esc(user.email) + "</strong> est créé. Il attend la validation d'un admin : tu pourras entrer dès qu'il sera accepté.") +
+        "</p>" + (refuse ? "" : '<button type="button" class="btn" id="recheck">Vérifier à nouveau</button>') +
+        '<button type="button" class="btn ghost" id="out">Se déconnecter</button><div class="msg" aria-live="polite"></div></div>';
+      var rc = document.getElementById("recheck");
+      if (rc) rc.onclick = function () {
+        rc.disabled = true;
+        entrer(user).catch(function (e) { box.querySelector(".msg").className = "msg err"; box.querySelector(".msg").textContent = RV.errText(e); })
+          .then(function () { var m = box.querySelector(".msg"); if (m && !m.textContent) m.textContent = "Toujours en attente."; rc.disabled = false; });
+      };
+      document.getElementById("out").onclick = function () { RV.signOut().then(function () { form("login"); }); };
+      return;
+    }
     box.innerHTML = '<div class="form"><p style="margin:0">Tu es connecté·e avec <strong>' + esc(user.email) + "</strong>.</p>" +
       '<a class="btn" style="text-align:center;text-decoration:none" href="' + esc(next) + '">Continuer →</a>' +
       '<button type="button" class="btn ghost" id="out">Se déconnecter</button></div>';

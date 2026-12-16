@@ -9,6 +9,15 @@
  */
 (function () {
   "use strict";
+  // déjà chargé (par assets/garde.js ou app.js) : ne pas créer un second client Supabase
+  if (window.RV && window.RV.client) {
+    var me = document.currentScript;
+    if (me && me.hasAttribute("data-atelier")) {
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { window.RV.mountRating(); });
+      else window.RV.mountRating();
+    }
+    return;
+  }
 
   /* ---------- configuration ---------- */
   var SUPABASE_URL = "https://ujyiqesrsugidqmqlrwb.supabase.co";
@@ -77,8 +86,12 @@
     });
   }
 
-  function cachePseudo(p) {
-    try { if (p) localStorage.setItem("rv-pseudo", p); else localStorage.removeItem("rv-pseudo"); } catch (e) {}
+  function cachePseudo(p, profil) {
+    try {
+      if (p) localStorage.setItem("rv-pseudo", p); else localStorage.removeItem("rv-pseudo");
+      if (profil && profil.statut) localStorage.setItem("rv-statut", profil.statut); else if (!p) localStorage.removeItem("rv-statut");
+      if (profil && profil.est_admin) localStorage.setItem("rv-admin", "1"); else if (!p || profil) localStorage.removeItem("rv-admin");
+    } catch (e) {}
     var a = document.getElementById("rv-user");
     if (a) {
       a.textContent = p || "Connexion";
@@ -88,19 +101,19 @@
 
   function getProfile(user) {
     return client().then(function (sb) {
-      return sb.from("profiles").select("pseudo, nouveaux_par_jour").eq("id", user.id).maybeSingle().then(function (r) {
+      return sb.from("profiles").select("pseudo, nouveaux_par_jour, statut, est_admin").eq("id", user.id).maybeSingle().then(function (r) {
         if (r.error) throw r.error;
         var p = r.data;
         if (!p) {
           // le profil est normalement créé à l'inscription ; filet de sécurité
           var pseudo = (user.user_metadata && user.user_metadata.pseudo) || (user.email || "").split("@")[0];
-          return sb.from("profiles").insert({ id: user.id, pseudo: pseudo }).select("pseudo, nouveaux_par_jour").single().then(function (r2) {
+          return sb.from("profiles").insert({ id: user.id, pseudo: pseudo }).select("pseudo, nouveaux_par_jour, statut, est_admin").single().then(function (r2) {
             if (r2.error) throw r2.error;
-            cachePseudo(r2.data.pseudo);
+            cachePseudo(r2.data.pseudo, r2.data);
             return r2.data;
           });
         }
-        cachePseudo(p.pseudo);
+        cachePseudo(p.pseudo, p);
         return p;
       });
     });
@@ -108,9 +121,9 @@
 
   function updateProfile(user, fields) {
     return client().then(function (sb) {
-      return sb.from("profiles").update(fields).eq("id", user.id).select("pseudo, nouveaux_par_jour").single().then(function (r) {
+      return sb.from("profiles").update(fields).eq("id", user.id).select("pseudo, nouveaux_par_jour, statut, est_admin").single().then(function (r) {
         if (r.error) throw r.error;
-        cachePseudo(r.data.pseudo);
+        cachePseudo(r.data.pseudo, r.data);
         return r.data;
       });
     });
@@ -240,6 +253,8 @@
     if (/rate limit|too many/i.test(m)) return "Trop de tentatives, réessaie dans quelques minutes.";
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Pas de connexion au serveur. Vérifie ta connexion internet.";
     if (/relation .* does not exist|schema cache/i.test(m)) return "La base n'est pas prête (le script SQL n'a pas été lancé dans Supabase).";
+    if (/Réservé aux admins/i.test(m)) return "Cette page est réservée aux admins.";
+    if (/column .*(statut|est_admin).* does not exist/i.test(m)) return "La base n'est pas à jour : relance supabase/migration.sql dans Supabase.";
     if (/permission denied|row-level security/i.test(m)) return "Accès refusé par la base (droits ou règles RLS manquants).";
     return m;
   }
