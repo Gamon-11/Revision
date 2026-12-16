@@ -2,6 +2,8 @@
 
 Les trois petits profils du CM04 (diapos 12, 13, 39 et 40). Ils servent à tout le reste : savoir faire les duels un par un, dessiner le graphe de majorité et reconnaître un cycle. Lis l'énoncé, réponds sur papier, puis ouvre la correction.
 
+**Pourquoi on saute de la diapo 13 à la diapo 39 ?** C'est le cours qui fait ce saut. Il définit le gagnant de Condorcet aux diapos 12-13, puis s'en sert comme critère pour juger les autres méthodes : majoritaire simple et à deux tours (diapos 14-29, exercices 2 et 3), méthodes sans classement et par score (diapos 30-34, exercice 4). Il ne revient aux duels qu'aux diapos 35-46 (Copeland, Simpson), et c'est là qu'il introduit le graphe de majorité (diapo 39) et redessine le paradoxe (diapo 40 = même profil que la diapo 13). Cet exercice regroupe ces diapos parce que c'est le même calcul : les duels un par un.
+
 ## Méthode à appliquer partout
 
 Pour chaque paire {x, y}, on compte **N(x, y)** = nombre de votants qui classent x avant y. On ne regarde que l'ordre relatif de x et y dans chaque bulletin : les autres candidats ne comptent pas.
@@ -37,7 +39,7 @@ Graphe : a → b, a → c, c → b.
 
 </details>
 
-## Exercice 1.2 : aucun gagnant (diapo 13)
+## Exercice 1.2 : aucun gagnant (diapos 13 et 40)
 
 | ≥1 | ≥2 | ≥3 |
 | --- | --- | --- |
