@@ -1,0 +1,8 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/connexion", "destination": "/connexion.html" },
+    { "source": "/revision", "destination": "/revision.html" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
+}

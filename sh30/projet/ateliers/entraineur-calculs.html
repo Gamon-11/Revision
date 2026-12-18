@@ -1,0 +1,196 @@
+<!doctype html><html lang="fr"><head>
+<script src="/assets/garde.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entraîneur de calculs · SH30</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>try{var t=localStorage.getItem("rv-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  --bg:#f5f7fa; --paper:#ffffff; --ink:#16202c; --muted:#5b6878; --line:#d6dde6;
+  --accent:#b45309; --accent-soft:#fdf0e1; --ok:#1f8a5b; --ok-soft:#e2f4ec; --no:#c23b3b; --no-soft:#fbe6e6;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --paper:#151c25; --ink:#e6edf5; --muted:#97a5b6; --line:#2a3644;
+  --accent:#f0a95b; --accent-soft:#3a2a17; --ok:#4fd29a; --ok-soft:#15302a; --no:#ff7b7b; --no-soft:#3a1f22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --paper:#151c25; --ink:#e6edf5; --muted:#97a5b6; --line:#2a3644;
+  --accent:#f0a95b; --accent-soft:#3a2a17; --ok:#4fd29a; --ok-soft:#15302a; --no:#ff7b7b; --no-soft:#3a1f22; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;overflow-x:clip}
+.rv-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px max(16px,env(safe-area-inset-left,0px));font:500 13px/1.4 var(--font-body);background:var(--paper);border-bottom:1px solid var(--line);color:var(--muted)}
+.rv-bar a{color:var(--accent);text-decoration:none;font-weight:600}
+.rv-bar a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 48px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--font-display);font-size:1.7rem;margin:0}
+header p{margin:4px 0 0;color:var(--muted);max-width:78ch}
+.main{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card h2{font-family:var(--font-display);font-size:1.1rem;margin:0 0 6px;line-height:1.25}
+.types{display:flex;flex-direction:column;gap:6px}
+.types button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:.9rem}
+.types button:hover{border-color:var(--accent)}
+.types button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.types .sc{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
+.score{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.score b{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;font:600 .74rem/1.2 var(--font-body);padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.enonce p{margin:6px 0}
+.tbl{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:.8rem}
+td.l,th.l{text-align:left}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
+.field label{display:block;font-size:.84rem;color:var(--muted);margin-bottom:4px}
+.field input{width:100%;font:inherit;font-size:16px;font-family:var(--font-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field.ok input{border-color:var(--ok);background:var(--ok-soft)}
+.field.no input{border-color:var(--no);background:var(--no-soft)}
+.field .fb{font-size:.8rem;margin-top:3px;min-height:1em}
+.field.ok .fb{color:var(--ok)} .field.no .fb{color:var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:600 .9rem var(--font-body);padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.sol{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.sol ol{margin:6px 0;padding-left:20px}
+.sol li{margin:3px 0}
+.mono{font-family:var(--font-mono);font-size:.88em}
+.hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+a{color:var(--accent)}
+</style></head><body>
+<nav class="rv-bar" aria-label="Fil d'Ariane"><a href="/sh30/projet">← Projet d'investissement</a><span><a href="/">Révisions</a> / <a href="/sh30">SH30</a></span></nav>
+<main class="wrap">
+  <header>
+    <h1>Entraîneur de calculs</h1>
+    <p>Un énoncé tiré au hasard à chaque clic, sur les huit calculs qui reviennent dans toutes les annales : FRNG, dividendes, CAF, seuil de rentabilité, tableau d'emprunt, ΔBFR en jours, plan de financement et VAN. Réponds en k€ (une décimale suffit), vérifie, puis lis la correction pas à pas.</p>
+  </header>
+  <div class="main">
+    <aside class="card">
+      <h2>Type de calcul</h2>
+      <div class="types" id="types" role="toolbar" aria-label="Choisir le calcul"></div>
+      <p class="score" id="score"></p>
+      <p class="hint">Tolérance : 1 % (ou 0,5 k€). Les scores restent dans ton navigateur.</p>
+    </aside>
+    <section class="card" aria-live="polite">
+      <div><span class="tag" id="kind"></span></div>
+      <div class="enonce" id="enonce"></div>
+      <form id="form" autocomplete="off">
+        <div class="fields" id="fields"></div>
+        <div class="row">
+          <button class="btn" type="submit">Vérifier</button>
+          <button class="btn ghost" type="button" id="show">Voir la correction</button>
+          <button class="btn ghost" type="button" id="next">Nouvel énoncé</button>
+        </div>
+      </form>
+      <div class="sol" id="sol" hidden></div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+function ri(a,b,step){step=step||1;var n=Math.floor((b-a)/step)+1;return a+step*Math.floor(Math.random()*n);}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function f(x,d){if(d==null)d=Number.isInteger(x)?0:1;return x.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function r1(x){return Math.round(x*10)/10;}
+function tbl(head,rows){return '<div class="tbl"><table><tr>'+head.map(function(h,i){return '<th'+(i?'':' class="l"')+'>'+h+'</th>';}).join("")+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i?'':' class="l"')+'>'+c+'</td>';}).join("")+'</tr>';}).join("")+'</table></div>';}
+
+var GEN={
+frng:{nom:"FRNG et ΔFRNG",make:function(){
+  var kp=ri(800,2000,10),prov=ri(0,60,5),ap=ri(400,1500,10),emp=ri(200,900,10),da=pick([0,0,50,100]),es=ri(1500,3500,10);
+  var frng=kp+prov+ap+emp+da-es; var prev=frng-ri(-150,250,5);
+  return {enonce:'<p>Extraits du bilan de fin N (k€). Immobilisations <b>brutes</b> : '+f(es)+'. Calcule le FRNG, puis ΔFRNG sachant que le FRNG de N-1 était de '+f(prev)+'.</p>'+
+    tbl(["Passif et colonne A&P","k€"],[["Capitaux propres",f(kp)],["Provisions",f(prov)],["A&P (colonne de l'actif)",f(ap)],["Emprunts",f(emp)],["Dettes envers les associés",f(da)]]),
+    champs:[["FRNG N",frng],["ΔFRNG",frng-prev]],
+    sol:'<ol><li>RS = '+[kp,prov,ap,emp,da].map(f).join(" + ")+' = <b>'+f(kp+prov+ap+emp+da)+'</b> (les A&P passent dans les ressources stables).</li><li>FRNG = RS − ES = '+f(kp+prov+ap+emp+da)+' − '+f(es)+' = <b>'+f(frng)+'</b>.</li><li>ΔFRNG = '+f(frng)+' − '+f(prev)+' = <b>'+f(frng-prev)+'</b> : '+(frng>prev?'la structure financière se renforce.':'les ressources stables reculent face aux immobilisations.')+'</li></ol>'};}},
+div:{nom:"Dividendes versés",make:function(){
+  var rn=ri(100,900,5),res0=ri(200,1500,10),mise=ri(0,rn-40,5);
+  return {enonce:'<p>Bilan N-1 : réserves '+f(res0)+', résultat '+f(rn)+'. Bilan N : réserves '+f(res0+mise)+'. Pas de report à nouveau. Quel dividende a été versé en N ?</p>',
+    champs:[["Dividendes versés en N",rn-mise]],
+    sol:'<ol><li>Hausse des réserves = '+f(res0+mise)+' − '+f(res0)+' = '+f(mise)+'.</li><li>Dividendes = résultat N-1 − hausse des réserves = '+f(rn)+' − '+f(mise)+' = <b>'+f(rn-mise)+'</b>.</li><li>Ils vont en <b>emplois</b> du T1 de N.</li></ol>'};}},
+caf:{nom:"CAF ascendante",make:function(){
+  var rn=ri(50,600,5),de=ri(80,400,5),dx=pick([0,0,5,10,15]),rp=pick([0,2,5,10]),vc=ri(0,60,5),pc=ri(0,80,5),qp=pick([0,0,5,10,20]);
+  var caf=rn+de+dx-rp+vc-pc-qp;
+  return {enonce:'<p>Extraits du compte de résultat N (k€). Calcule la CAF par la méthode ascendante.</p>'+
+    tbl(["Poste","k€"],[["Résultat net",f(rn)],["Dotations d'exploitation",f(de)],["Dotations exceptionnelles",f(dx)],["Reprises sur provisions",f(rp)],["VCEAC (675)",f(vc)],["PCEA (775)",f(pc)],["Quote-part de subvention virée (777)",f(qp)]]),
+    champs:[["CAF",caf],["Plus ou moins-value de cession",pc-vc]],
+    sol:'<ol><li>CAF = '+f(rn)+' + '+f(de)+' + '+f(dx)+' − '+f(rp)+' + '+f(vc)+' − '+f(pc)+' − '+f(qp)+' = <b>'+f(caf)+'</b>.</li><li>On ajoute ce qui est calculé en charge (dotations, VCEAC) et on retire ce qui est calculé en produit (reprises, quote-part) ainsi que le prix de cession, qui va dans les « cessions » du T1.</li><li>Plus-value = PCEA − VCEAC = '+f(pc)+' − '+f(vc)+' = <b>'+f(pc-vc)+'</b>.</li></ol>'};}},
+sr:{nom:"Seuil de rentabilité",make:function(){
+  var ca=ri(400,3000,50),k=pick([0.2,0.3,0.35,0.4,0.45,0.5,0.6]),T=1-k,cf=Math.round(ca*T*ri(45,95)/100/5)*5;
+  var sr=cf/T,pm=sr/ca*360;
+  return {enonce:'<p>CA prévu : '+f(ca)+' k€. Charges variables : '+f(Math.round(k*100))+' % du CA. Charges fixes (personnel, dotations, intérêts) : '+f(cf)+' k€. Calcule le taux de MSCV (en %), le seuil de rentabilité, le point mort en jours (CA régulier, 360 jours) et le résultat avant impôt.</p>',
+    champs:[["Taux de MSCV (%)",Math.round(T*100)],["Seuil de rentabilité",r1(sr)],["Point mort (jours)",r1(pm)],["RCAI",r1(ca*T-cf)]],
+    sol:'<ol><li>T = 1 − k = <b>'+f(Math.round(T*100))+' %</b>.</li><li>SR = CF / T = '+f(cf)+' / '+f(T,2)+' = <b>'+f(r1(sr))+'</b>.</li><li>Point mort = SR / CA × 360 = <b>'+f(r1(pm))+' jours</b>, soit environ '+f(r1(pm/30))+' mois après le 1er janvier.</li><li>RCAI = MSCV − CF = '+f(r1(ca*T))+' − '+f(cf)+' = <b>'+f(r1(ca*T-cf))+'</b>. Marge de sécurité : '+f(r1(ca-sr))+'.</li></ol>'};}},
+emp:{nom:"Tableau d'emprunt",make:function(){
+  var n=pick([4,5,8,10]),E=ri(2,40)*n*10,t=pick([2,2.5,3,3.5,4,5]),y=ri(2,Math.min(n,4));
+  var R=E/n,crd=E-R*(y-1),i=crd*t/100;
+  var rows=[];for(var a=1;a<=y;a++){var c=E-R*(a-1);rows.push([String(a),f(c),f(r1(c*t/100)),f(R),f(r1(c*t/100+R)),f(c-R)]);}
+  return {enonce:'<p>Emprunt de '+f(E)+' k€ sur '+n+' ans, amortissements constants, taux '+f(t)+' %. Pour l\'<b>année '+y+'</b>, donne le capital restant dû en début d\'année, l\'intérêt et l\'annuité.</p>',
+    champs:[["Capital début année "+y,crd],["Intérêt année "+y,r1(i)],["Annuité année "+y,r1(i+R)]],
+    sol:tbl(["Année","Capital début","Intérêt","Remboursement","Annuité","Capital fin"],rows)+'<p>Remboursement constant = '+f(E)+' / '+n+' = '+f(R)+'. Intérêt = capital début × '+f(t)+' %. L\'intérêt va au compte de résultat, le remboursement au plan de financement.</p>'};}},
+bfr:{nom:"ΔBFR en jours",make:function(){
+  var j=pick([30,36,45,60,72,90]),c1=ri(5,40)*100,c2=c1+ri(2,20)*100,c0=pick([0,ri(2,c1/100)*100]);
+  return {enonce:'<p>Le BFR représente '+j+' jours de CA (360 jours par an). Le CA passe de '+f(c0)+' (année précédente) à '+f(c1)+' puis '+f(c2)+'. Donne le ΔBFR des deux années.</p>',
+    champs:[["ΔBFR année 1",r1((c1-c0)*j/360)],["ΔBFR année 2",r1((c2-c1)*j/360)]],
+    sol:'<ol><li>ΔBFR = ΔCA × '+j+' / 360 = ΔCA × '+f(j/360*100,1)+' %.</li><li>Année 1 : ('+f(c1)+' − '+f(c0)+') × '+j+' / 360 = <b>'+f(r1((c1-c0)*j/360))+'</b>.</li><li>Année 2 : ('+f(c2)+' − '+f(c1)+') × '+j+' / 360 = <b>'+f(r1((c2-c1)*j/360))+'</b> (sur la <b>variation</b> du CA, pas sur le CA total).</li></ol>'};}},
+plan:{nom:"Plan de financement",make:function(){
+  var I=ri(10,40)*50,cap=ri(2,10)*50,sub=pick([0,50,100,150]),E=Math.max(100,Math.round((I-cap-sub)/100)*100+pick([-100,0,100])),n=pick([4,5]),rem=E/n;
+  var bfr=[ri(2,8)*10,ri(1,6)*10,ri(1,6)*10],caf=[ri(4,12)*25,ri(6,16)*25,ri(8,20)*25],dv=[0,ri(0,4)*10,ri(1,6)*10];
+  var emp=[I+bfr[0],rem+bfr[1],rem+bfr[2]+dv[1],rem+dv[2]],res=[cap+sub+E,caf[0],caf[1],caf[2]],cum=[],c=0;
+  for(var k=0;k<4;k++){c+=res[k]-emp[k];cum.push(c);}
+  return {enonce:'<p>Projet (k€) : investissement '+f(I)+' en t0, financé par capital '+f(cap)+', subvention '+f(sub)+' et emprunt '+f(E)+' remboursé '+f(rem)+' par an dès N+1. ΔBFR placés en t0, N+1, N+2 : '+bfr.map(f).join(", ")+'. CAF N+1 à N+3 : '+caf.map(f).join(", ")+'. Dividendes en N+2 et N+3 : '+f(dv[1])+' et '+f(dv[2])+'. Calcule la ΔTN cumulée en t0 et à la fin de N+3.</p>',
+    champs:[["ΔTN cumulée t0",cum[0]],["ΔTN cumulée N+3",cum[3]]],
+    sol:tbl(["","t0","N+1","N+2","N+3"],[["Total emplois"].concat(emp.map(f)),["Total ressources"].concat(res.map(f)),["ΔTN annuelle"].concat(res.map(function(r,i){return f(r-emp[i]);})),["<b>ΔTN cumulée</b>"].concat(cum.map(function(x){return "<b>"+f(x)+"</b>";}))])+'<p>'+(Math.min.apply(null,cum)<0?'La trésorerie cumulée passe sous zéro : le plan ne tient pas. Propose un apport, un emprunt plus élevé, du crédit-bail ou moins de dividendes.':'La trésorerie cumulée reste positive chaque année : le plan tient.')+'</p>'};}},
+van:{nom:"VAN",make:function(){
+  var I=ri(4,20)*50,i=pick([5,6,8,10,12]),c=[ri(2,10)*25,ri(3,12)*25,ri(3,14)*25];
+  var act=c.map(function(x,t){return x/Math.pow(1+i/100,t+1);}),van=-I+act.reduce(function(a,b){return a+b;},0);
+  return {enonce:'<p>Investissement '+f(I)+' k€. CAF des années 1 à 3 : '+c.map(f).join(", ")+'. Taux d\'actualisation '+f(i)+' %. Calcule la VAN.</p>',
+    champs:[["VAN",r1(van)]],
+    sol:'<ol>'+c.map(function(x,t){return '<li>Année '+(t+1)+' : '+f(x)+' / (1 + '+f(i/100,2)+')<sup>'+(t+1)+'</sup> = '+f(r1(act[t]))+'</li>';}).join("")+'<li>VAN = − '+f(I)+' + '+act.map(function(a){return f(r1(a));}).join(" + ")+' = <b>'+f(r1(van))+'</b> : '+(van>0?'le projet crée de la valeur à ce taux.':'pas rentable sur 3 ans (l\'horizon est peut-être trop court).')+'</li></ol>'};}}
+};
+var ORDER=["frng","div","caf","sr","emp","bfr","plan","van"];
+var KEY="rv-sh30-entraineur",scores={};
+try{scores=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){scores={};}
+var type="hasard",cur=null,curType=null,answered=false;
+var $=function(id){return document.getElementById(id);};
+function drawTypes(){
+  var opts=[["hasard","Au hasard"]].concat(ORDER.map(function(k){return [k,GEN[k].nom];}));
+  $("types").innerHTML=opts.map(function(o){var s=scores[o[0]];return '<button type="button" data-t="'+o[0]+'" aria-pressed="'+(o[0]===type)+'"><span>'+o[1]+'</span><span class="sc">'+(s?s.ok+"/"+s.n:"")+'</span></button>';}).join("");
+  var ok=0,n=0;ORDER.forEach(function(k){if(scores[k]){ok+=scores[k].ok;n+=scores[k].n;}});
+  $("score").innerHTML=n?'Réussis : <b>'+ok+' / '+n+'</b>':'Aucun énoncé fait pour l\'instant.';
+}
+function newQ(){
+  curType=type==="hasard"?pick(ORDER):type;cur=GEN[curType].make();answered=false;
+  $("kind").textContent=GEN[curType].nom;$("enonce").innerHTML=cur.enonce;
+  $("fields").innerHTML=cur.champs.map(function(c,i){return '<div class="field" id="fd'+i+'"><label for="in'+i+'">'+c[0]+'</label><input id="in'+i+'" inputmode="decimal"><div class="fb"></div></div>';}).join("");
+  $("sol").hidden=true;$("sol").innerHTML="";
+}
+function parse(v){v=String(v).replace(/\s/g,"").replace(",",".").replace("%","");return v===""?NaN:Number(v);}
+function check(e){
+  e.preventDefault();var all=true;
+  cur.champs.forEach(function(c,i){
+    var v=parse($("in"+i).value),tol=Math.max(0.5,Math.abs(c[1])*0.01),ok=!isNaN(v)&&Math.abs(v-c[1])<=tol;
+    var fd=$("fd"+i);fd.className="field "+(ok?"ok":"no");fd.querySelector(".fb").textContent=ok?"Juste":(isNaN(v)?"À remplir":"Pas tout à fait");
+    if(!ok)all=false;
+  });
+  if(!answered){answered=true;var s=scores[curType]||{ok:0,n:0};s.n++;if(all)s.ok++;scores[curType]=s;try{localStorage.setItem(KEY,JSON.stringify(scores));}catch(e2){}drawTypes();}
+  if(all)showSol();
+}
+function showSol(){
+  $("sol").innerHTML='<b>Correction</b>'+cur.sol+'<p class="hint">Réponses : '+cur.champs.map(function(c){return c[0]+" = "+f(c[1]);}).join(" · ")+'</p>';$("sol").hidden=false;
+}
+$("types").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;type=b.dataset.t;drawTypes();newQ();});
+$("form").addEventListener("submit",check);
+$("show").addEventListener("click",function(){if(!answered){answered=true;var s=scores[curType]||{ok:0,n:0};s.n++;scores[curType]=s;try{localStorage.setItem(KEY,JSON.stringify(scores));}catch(e){}drawTypes();}showSol();});
+$("next").addEventListener("click",newQ);
+drawTypes();newQ();
+})();
+</script>
+<script src="/assets/srs.js" data-atelier defer></script>
+</body></html>

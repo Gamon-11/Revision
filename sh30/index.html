@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script src="/assets/garde.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SH30 · Révisions</title>
+<meta name="description" content="Ce qu'il faut réviser pour le final SH30 (gestion financière) et les sections de révision.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem("rv-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="uv" data-uv="sh30">
+<header id="top" class="top"></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">SH30 · Entreprise et projet : organisations économiques et financières</p>
+    <h1>Ce qu'il faut réviser pour le final</h1>
+    <p class="lead">Le final suit toujours le même modèle : une entreprise réelle, ses comptes de résultat et bilans N-1 et N avec leurs annexes, puis un projet d'investissement. La partie 1 analyse l'année N, la partie 2 chiffre et finance le projet. Ce sont les mêmes calculs chaque année : il faut les faire vite, citer ses sources et garder du temps pour rédiger.</p>
+  </section>
+
+  <div class="layout-uv">
+    <section class="panel" aria-labelledby="t-format">
+      <h3 id="t-format">Format de l'épreuve</h3>
+      <p>2 h (C. Divry), <strong>une fiche A4 préparée à partir des notes de cours et de TD</strong> et le PCG autorisés. Le final compte pour 60 % de l'UV. Il est « recommandé d'annoter les annexes et de préciser dans les applications numériques la provenance des informations utilisées » : c'est noté.</p>
+      <div class="exam">
+        <div class="copie status-ok"><div class="n">Partie 1</div><div class="t">Analyse financière de l'année N</div><div class="pts">30 pts (A22)</div><div class="skip">Bilan et acteurs, FRNG, CAF et ses composantes, T1, T2, synthèse « en position de force pour investir ? ». Section <a href="/sh30/analyse">Analyse</a>.</div></div>
+        <div class="copie status-ok"><div class="n">Partie 2</div><div class="t">Ingénierie financière du projet</div><div class="pts">10 pts (A22)</div><div class="skip">Charges fixes, SIG et compte de résultat différentiel, seuil, emprunt, crédit-bail, ΔBFR en jours, plan de financement, VAN. Section <a href="/sh30/projet">Projet</a>.</div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-prio">
+      <h2 class="section-title" id="t-prio">Priorités, dans l'ordre <span class="count" id="progress-label"></span></h2>
+      <div class="progress" aria-hidden="true"><span></span></div>
+      <ol class="prio">
+        <li><input type="checkbox" id="p-frng" aria-labelledby="pl-frng"><div><div class="ptitle" id="pl-frng"><span class="rank">1</span> Bilan fonctionnel, FRNG, BFR, TN <span class="badge-hot">chaque année</span></div>
+          <div class="pdesc">Actif en brut, A&P dans les ressources stables, FRNG = BFR + TN. <a href="/fiche.html?src=%2Fsh30%2Fanalyse%2Fexercices%2Fan01-bilan-fonctionnel-frng.md">Ex 1</a> · <a href="/fiche.html?src=%2Fsh30%2Fanalyse%2Fexercices%2Fmemo-analyse.md">Mémo</a> · <a href="/sh30/projet/ateliers/entraineur-calculs.html">Entraîneur</a></div></div></li>
+        <li><input type="checkbox" id="p-caf" aria-labelledby="pl-caf"><div><div class="ptitle" id="pl-caf"><span class="rank">2</span> CAF ascendante et ses composantes <span class="badge-hot">chaque année</span></div>
+          <div class="pdesc">Dotations, reprises, VCEAC, PCEA, quote-part de subvention : calculer et expliquer chaque mot. <a href="/fiche.html?src=%2Fsh30%2Fanalyse%2Fexercices%2Fan02-sig-caf.md">Ex 2</a></div></div></li>
+        <li><input type="checkbox" id="p-t1" aria-labelledby="pl-t1"><div><div class="ptitle" id="pl-t1"><span class="rank">3</span> Tableau de financement T1 <span class="badge-hot">6 points</span></div>
+          <div class="pdesc">Dividendes par les réserves, acquisitions sans les immos en cours virées, contrôle par ΔFRNG, pourcentages par acteur. <a href="/fiche.html?src=%2Fsh30%2Fanalyse%2Fexercices%2Fan03-tableau-financement-t1.md">Ex 3</a></div></div></li>
+        <li><input type="checkbox" id="p-plan" aria-labelledby="pl-plan"><div><div class="ptitle" id="pl-plan"><span class="rank">4</span> Plan de financement du projet <span class="badge-hot">chaque année</span></div>
+          <div class="pdesc">CAF, ΔBFR sur la variation du CA, dividendes décalés, ΔTN cumulée ≥ 0. <a href="/fiche.html?src=%2Fsh30%2Fprojet%2Fexercices%2Fpr04-bfr-plan-financement.md">Ex 4</a> · <a href="/fiche.html?src=%2Fsh30%2Fprojet%2Fexercices%2Fpr06-lbo-a22-partie2.md">A22</a></div></div></li>
+        <li><input type="checkbox" id="p-crd" aria-labelledby="pl-crd"><div><div class="ptitle" id="pl-crd"><span class="rank">5</span> Compte de résultat différentiel et seuil de rentabilité</div>
+          <div class="pdesc">Les quatre familles de charges fixes, MSCV, SR = CF / T, point mort en jours. <a href="/fiche.html?src=%2Fsh30%2Fprojet%2Fexercices%2Fpr01-cr-differentiel-seuil.md">Ex 1</a> · <a href="/fiche.html?src=%2Fsh30%2Fprojet%2Fexercices%2Fpr02-tableau-emprunt.md">Emprunt</a></div></div></li>
+        <li><input type="checkbox" id="p-synth" aria-labelledby="pl-synth"><div><div class="ptitle" id="pl-synth"><span class="rank">6</span> Les synthèses rédigées <span class="badge-hot">5 + 4 points</span></div>
+          <div class="pdesc">Forces, vigilances, verdict ; diversité des financements, engagements, avis. <a href="/fiche.html?src=%2Fsh30%2Fanalyse%2Fexercices%2Fan05-ratios-synthese.md">Synthèse N</a> · <a href="/fiche.html?src=%2Fsh30%2Fanalyse%2Fexercices%2Fan06-lbo-a22-partie1.md">A22 partie 1</a></div></div></li>
+        <li><input type="checkbox" id="p-cb" aria-labelledby="pl-cb"><div><div class="ptitle" id="pl-cb"><span class="rank">7</span> Crédit-bail, VAN et variantes</div>
+          <div class="pdesc">Où apparaît le crédit-bail, retraitement du bilan, VAN sur 3 ou 5 ans, pièges classiques. <a href="/fiche.html?src=%2Fsh30%2Fprojet%2Fexercices%2Fpr03-credit-bail.md">Crédit-bail</a> · <a href="/fiche.html?src=%2Fsh30%2Fprojet%2Fexercices%2Fpr05-van.md">VAN</a> · <a href="/fiche.html?src=%2Fsh30%2Fprojet%2Fexercices%2Fpr07-pieges-variantes.md">Pièges</a></div></div></li>
+        <li><input type="checkbox" id="p-qc" aria-labelledby="pl-qc"><div><div class="ptitle" id="pl-qc"><span class="rank">8</span> Questions de cours et budget de trésorerie</div>
+          <div class="pdesc">Les « expliquez la notion de… » en trois lignes, HT ou TTC, TVA à décaisser. <a href="/fiche.html?src=%2Fsh30%2Fanalyse%2Fexercices%2Fan07-questions-de-cours.md">Questions</a> · <a href="/fiche.html?src=%2Fsh30%2Fanalyse%2Fexercices%2Fan08-budget-tresorerie-tva.md">Budget</a></div></div></li>
+      </ol>
+      <p class="skip">Le fil rouge Atelier Cyclo (exercices 1 à 5 de chaque section) reproduit la structure d'un sujet : fais-le dans l'ordre, puis l'annale A22 en conditions réelles (2 h). Connecté, une priorité avec atelier prend sur son bord gauche la couleur de ta dernière note. Les autres gardent une case, gardée dans ton navigateur.</p>
+    </section>
+
+    <section aria-labelledby="t-cheat">
+      <h2 class="section-title" id="t-cheat">Antisèche</h2>
+      <div class="cheats">
+        <div class="panel">
+          <h3>Bilan fonctionnel</h3>
+          <ul class="tight">
+            <li><strong>FRNG</strong> = RS − ES = (KP + provisions + A&P + emprunts + dettes associés) − immos <strong>brutes</strong></li>
+            <li><strong>BFR</strong> = actif circulant − dettes circulantes ; <strong>TN</strong> = dispo − découverts</li>
+            <li>FRNG = BFR + TN, donc ΔFRNG = ΔBFR + ΔTN</li>
+            <li>Dividendes N = résultat N-1 − Δréserves</li>
+            <li>Taux d'emprunt ≈ intérêts / (emprunt N-1 + nouvel emprunt)</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>CAF et T1</h3>
+          <ul class="tight">
+            <li><strong>CAF</strong> = RN + dotations − reprises + VCEAC − PCEA − QP subvention</li>
+            <li>T1 emplois : dividendes, acquisitions (A5 − immos en cours virées), remboursements</li>
+            <li>T1 ressources : CAF, cessions (PCEA), capital + subvention <em>reçue</em>, nouvel emprunt</li>
+            <li>ΔFRNG = ressources − emplois : <strong>contrôle obligatoire</strong></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Projet</h3>
+          <ul class="tight">
+            <li>CA − CV = MSCV ; − CF (décaissables, dotations, intérêts) = RCAI ; − IS = RN</li>
+            <li><strong>SR</strong> = CF / T ; point mort = SR / CA × 360</li>
+            <li>Intérêt = capital restant dû × taux → compte de résultat ; remboursement → plan</li>
+            <li><strong>ΔBFR</strong> = ΔCA × jours / 360</li>
+            <li>CAF projet = RN + dotations</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Plan de financement et VAN</h3>
+          <ul class="tight">
+            <li>t0 : acquisitions + 1er ΔBFR face à capital, subvention, emprunt, associés</li>
+            <li>Dividendes = résultat de l'année d'avant, rien en N+1</li>
+            <li>ΔTN cumulée ≥ 0 chaque année, sinon proposer une correction</li>
+            <li>Crédit-bail : loyer dans la CAF, rien d'autre dans le plan</li>
+            <li><strong>VAN</strong> = − I₀ + Σ CAF<sub>t</sub> / (1 + i)<sup>t</sup></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-sec">
+      <h2 class="section-title" id="t-sec">Sections <span class="count" id="sections-count"></span></h2>
+      <div class="grid" id="sections"></div>
+    </section>
+  </div>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="/assets/data.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

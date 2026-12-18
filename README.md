@@ -15,9 +15,9 @@ Les fiches sont chargées avec `fetch`, donc il faut un petit serveur (ouvrir `i
 
 ```bash
 npx serve .
-# ou
-python3 -m http.server 8000
 ```
+
+`serve.json` désactive les « clean URLs » de `serve` (sa redirection de `/fiche.html?src=…` vers `/fiche` perd le `?src=` et affiche « Cette fiche n'existe pas ») et sert `/connexion`, `/revision`, `/admin`. Vercel l'ignore et garde `vercel.json`. Évite `python3 -m http.server` : il ne connaît pas `/connexion` (404).
 
 ## Organisation
 
@@ -41,6 +41,10 @@ supabase/MISE-EN-PLACE.md   les réglages Supabase à faire une fois
 ai30/appariements/exercices/*.md  mariages stables, Gale-Shapley, TTC (Ch8, TD10, annales)
 ai30/pouvoir/exercices/*.md       indices de pouvoir, Banzhaf, Shapley (TD10, annales)
 ai30/jeux/exercices/*.md          Nash, équilibre parfait, négociation, Vickrey (TD9, annales)
+sh30/index.html             page de l'UV SH30 (gestion financière) : format du final, priorités, antisèche
+sh30/analyse/exercices/*.md partie 1 : bilan fonctionnel, FRNG, CAF, T1, T2, synthèse (fil rouge Atelier Cyclo, A22)
+sh30/projet/exercices/*.md  partie 2 : CR différentiel, seuil, emprunt, crédit-bail, plan de financement, VAN, A22
+sh30/projet/ateliers/       entraîneur de calculs (énoncés aléatoires corrigés)
 ai09/metaheuristique/       section Métaheuristique
   index.html                page de la section (générée depuis data.js)
   ateliers/*.html           ateliers interactifs autonomes

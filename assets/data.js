@@ -365,6 +365,94 @@ window.SITE = {
           ]
         }
       ]
+    },
+    {
+      id: "sh30",
+      code: "SH30",
+      nom: "Gestion financière",
+      examen: "Final SH30 (2 h, fiche A4)",
+      resume: "Entreprise et projet : bilan fonctionnel, FRNG, BFR, CAF, tableaux de financement, puis compte de résultat différentiel, seuil de rentabilité, emprunt, crédit-bail et plan de financement d'un projet d'investissement.",
+      couleur: "#b45309",
+
+      sections: [
+        {
+          id: "analyse",
+          titre: "Analyse de l'année N",
+          recherche: "Chercher (ex. FRNG, CAF, T1, A22)…",
+          resume: "La partie 1 du final (30 points sur 40 en A22) : caractériser le bilan, FRNG, BFR et trésorerie, CAF, tableaux de financement T1 et T2, ratios et synthèse. Fil rouge Atelier Cyclo, puis l'annale A22 corrigée.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : toutes les formules de la partie 1 et l'ordre dans lequel attaquer le sujet.",
+              items: [
+                { type: "fiche", titre: "Mémo : analyser l'année N", resume: "Classes du PCG et acteurs, relations par cœur, bilan fonctionnel, FRNG, BFR, TN, CAF, T1, T2, plan de la synthèse. À recopier sur la fiche A4.", src: "/sh30/analyse/exercices/memo-analyse.md", tags: ["mémo", "fiche A4"] },
+                { type: "atelier", titre: "Entraîneur de calculs", resume: "Un énoncé tiré au hasard à chaque clic : FRNG, dividendes, CAF, seuil de rentabilité, tableau d'emprunt, ΔBFR en jours, plan de financement, VAN. Correction pas à pas et score.", href: "/sh30/projet/ateliers/entraineur-calculs.html", tags: ["interactif", "drill"] }
+              ]
+            },
+            {
+              titre: "1 · Fil rouge Atelier Cyclo",
+              resume: "Un même jeu de comptes traité comme un sujet de final, dans l'ordre des questions : chaque exercice réutilise les résultats du précédent.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : bilan fonctionnel, FRNG, BFR, TN", resume: "Caractériser le bilan, passer en brut, FRNG 640 → 800, vérifier FRNG = BFR + TN, graphique et commentaire.", src: "/sh30/analyse/exercices/an01-bilan-fonctionnel-frng.md", tags: ["FRNG", "BFR", "bilan"] },
+                { type: "exercice", titre: "Ex 2 : SIG et CAF par les deux méthodes", resume: "Production, VA, EBE, CAF ascendante et descendante (405), dotations, reprises, VCEAC, PCEA, quote-part de subvention, partage de la VA.", src: "/sh30/analyse/exercices/an02-sig-caf.md", tags: ["CAF", "SIG", "EBE"] },
+                { type: "exercice", titre: "Ex 3 : tableau de financement T1", resume: "Dividendes par les réserves, piège de l'immobilisation en cours virée, subvention reçue, contrôle ΔFRNG = 160, commentaire par acteur.", src: "/sh30/analyse/exercices/an03-tableau-financement-t1.md", tags: ["T1", "piège"] },
+                { type: "exercice", titre: "Ex 4 : T2, BFR et délais de paiement", resume: "Besoins et dégagements poste par poste, ΔBFR + ΔTN = ΔFRNG, délais clients et fournisseurs en TTC, BFR en jours de CA.", src: "/sh30/analyse/exercices/an04-t2-bfr-delais.md", tags: ["T2", "délais", "TVA"] },
+                { type: "exercice", titre: "Ex 5 : ratios et synthèse rédigée", resume: "RS / ES, endettement / CAF, vétusté, taux d'intérêt, liquidité, puis la synthèse modèle « en position de force pour investir ? ».", src: "/sh30/analyse/exercices/an05-ratios-synthese.md", tags: ["ratios", "synthèse"] }
+              ]
+            },
+            {
+              titre: "2 · Annale",
+              resume: "Le final A22 (LBO, boules de pétanque), partie 1, question par question.",
+              items: [
+                { type: "corrige", titre: "A22 partie 1 : LBO", resume: "Les huit questions avec le corrigé officiel, les sources à citer et les pourcentages qui manquent au corrigé (T1, synthèse).", src: "/sh30/analyse/exercices/an06-lbo-a22-partie1.md", tags: ["A22", "annale"] }
+              ]
+            },
+            {
+              titre: "3 · Questions de cours et chapitres 1-2",
+              resume: "Les notions à expliquer en trois lignes, et le budget de trésorerie du début du cours.",
+              items: [
+                { type: "exercice", titre: "Ex 7 : questions de cours", resume: "17 questions qui reviennent : actif net, intérêt ou remboursement, amortissements et investissement, CAF, subvention, bilan fonctionnel ou de liquidité, EBE, projet.", src: "/sh30/analyse/exercices/an07-questions-de-cours.md", tags: ["cours", "rédaction"] },
+                { type: "exercice", titre: "Ex 8 : budget de trésorerie et TVA", resume: "Encaissements et décaissements TTC sur trois mois, TVA à décaisser, budget résumé en 5 lignes, ce qui reste au bilan.", src: "/sh30/analyse/exercices/an08-budget-tresorerie-tva.md", tags: ["chap. 1-2", "TVA"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "projet",
+          titre: "Projet d'investissement",
+          recherche: "Chercher (ex. seuil, crédit-bail, VAN, A22)…",
+          resume: "La partie 2 du final (10 points en A22) : compte de résultat différentiel, seuil de rentabilité, tableau d'emprunt, crédit-bail, ΔBFR en jours, plan de financement et VAN. Fil rouge le projet vélo cargo d'Atelier Cyclo, puis l'annale A22.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : les étapes du projet dans l'ordre et l'outil pour t'entraîner sur des énoncés aléatoires.",
+              items: [
+                { type: "fiche", titre: "Mémo : le projet d'investissement", resume: "Dotations, tableau d'emprunt, compte de résultat différentiel, seuil, CAF et ΔBFR, plan de financement, crédit-bail, VAN, plan de la synthèse.", src: "/sh30/projet/exercices/memo-projet.md", tags: ["mémo", "fiche A4"] },
+                { type: "atelier", titre: "Entraîneur de calculs", resume: "Un énoncé tiré au hasard à chaque clic : FRNG, dividendes, CAF, seuil de rentabilité, tableau d'emprunt, ΔBFR en jours, plan de financement, VAN. Correction pas à pas et score.", href: "/sh30/projet/ateliers/entraineur-calculs.html", tags: ["interactif", "drill"] }
+              ]
+            },
+            {
+              titre: "1 · Fil rouge : le projet vélo cargo",
+              resume: "Le projet d'Atelier Cyclo chiffré étape par étape, comme dans un sujet : rentabilité, puis financement, puis valeur.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : compte de résultat différentiel et seuil", resume: "L'entreprise E du cours (SR 375 000 €), puis le projet sur 3 ans : quatre familles de charges fixes, SR, point mort, seuil en vélos.", src: "/sh30/projet/exercices/pr01-cr-differentiel-seuil.md", tags: ["seuil", "MSCV"] },
+                { type: "exercice", titre: "Ex 2 : tableau d'emprunt et prorata", resume: "LBO 3 000 à 3 %, Cyclo 500 à 4 %, où va chaque montant, emprunt versé en juillet, dotation au prorata, taux estimé.", src: "/sh30/projet/exercices/pr02-tableau-emprunt.md", tags: ["emprunt", "intérêts"] },
+                { type: "exercice", titre: "Ex 3 : acheter ou crédit-bail ?", resume: "Effet sur le résultat, la CAF et la trésorerie, coût total, retraitement du bilan et du compte de résultat, avantages et limites.", src: "/sh30/projet/exercices/pr03-credit-bail.md", tags: ["crédit-bail", "retraitement"] },
+                { type: "exercice", titre: "Ex 4 : ΔBFR en jours et plan de financement", resume: "CAF, ΔBFR à 72 jours, plan de t0 à N+3 qui ne tient pas en t0, deux corrections chiffrées, commentaire modèle.", src: "/sh30/projet/exercices/pr04-bfr-plan-financement.md", tags: ["plan", "ΔBFR"] },
+                { type: "exercice", titre: "Ex 5 : VAN", resume: "Deux projets à 10 % et 20 %, délai de récupération, VAN du projet vélo cargo sur 3 et 5 ans, TRI en bonus.", src: "/sh30/projet/exercices/pr05-van.md", tags: ["VAN", "actualisation"] }
+              ]
+            },
+            {
+              titre: "2 · Annale et variantes",
+              resume: "Le projet LBO du final A22, puis les pièges qui changent un calcul.",
+              items: [
+                { type: "corrige", titre: "A22 partie 2 : projet LBO", resume: "Charges fixes, SIG et compte de résultat différentiel, plan de financement de t0 à N+4, commentaire et avis complétés (seuil, pourcentages).", src: "/sh30/projet/exercices/pr06-lbo-a22-partie2.md", tags: ["A22", "annale"] },
+                { type: "exercice", titre: "Ex 7 : pièges et variantes", resume: "Quote-part de subvention, premier établissement, mise au rebut, CIR, taux de marge qui s'améliore, RCAI négatif, dividendes, compte courant.", src: "/sh30/projet/exercices/pr07-pieges-variantes.md", tags: ["pièges", "veille du final"] }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 };
