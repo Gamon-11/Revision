@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script src="/assets/garde.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI11 · Révisions</title>
+<meta name="description" content="Ce qu'il faut réviser pour le final AI11 (ingénierie des connaissances, Web sémantique) et les sections de révision.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem("rv-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="uv" data-uv="ai11">
+<header id="top" class="top"></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">AI11 · Ingénierie des connaissances et Web sémantique</p>
+    <h1>Ce qu'il faut réviser pour le final</h1>
+    <p class="lead">Depuis A23, le final a toujours la même forme : des questions de cours, puis trois exercices qui suivent la pile du Web sémantique (un texte à mettre en triplets RDF, des propriétés et contraintes OWL, des requêtes SPARQL et des règles SWRL), souvent sur le même scénario. Pour ce final, le cours de plongements de graphes et de RAG s'ajoute. Ce sont des exercices de méthode : on les réussit en appliquant les mêmes réflexes, sans rien inventer.</p>
+  </section>
+
+  <div class="layout-uv">
+    <section class="panel" aria-labelledby="t-format">
+      <h3 id="t-format">Format de l'épreuve</h3>
+      <p>2 h, <strong>deux copies séparées</strong> (partie 1 d'un côté, parties 2 à 4 de l'autre). Les annales disent « documents interdits », mais une <strong>fiche recto verso</strong> est autorisée cette année : vérifie l'annonce sur Moodle. <a href="/ai11/fiche/ai11-fiche-recto-verso.pdf">Télécharger la fiche recto verso (PDF)</a>.</p>
+      <div class="exam">
+        <div class="copie status-ok"><div class="n">Copie 1</div><div class="t">Partie 1 · Cours</div><div class="pts">8 pts (A23)</div><div class="skip">Gestion des connaissances, ontologies, Web sémantique. Section <a href="/ai11/cours">Cours</a>.</div></div>
+        <div class="copie status-ok"><div class="n">Copie 2</div><div class="t">Parties 2 à 4 · Exercices</div><div class="pts">3,5 + 4,5 + 4 pts (A23)</div><div class="skip">RDF/RDFS, OWL, SPARQL/SWRL ; plongements et RAG en plus. Sections <a href="/ai11/rdf">RDF</a>, <a href="/ai11/owl">OWL</a>, <a href="/ai11/sparql">SPARQL</a>, <a href="/ai11/plongements">Plongements</a>.</div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-prio">
+      <h2 class="section-title" id="t-prio">Priorités, dans l'ordre <span class="count" id="progress-label"></span></h2>
+      <div class="progress" aria-hidden="true"><span></span></div>
+      <ol class="prio">
+        <li><input type="checkbox" id="p-sparql" aria-labelledby="pl-sparql"><div><div class="ptitle" id="pl-sparql"><span class="rank">1</span> Requêtes SPARQL et règles SWRL <span class="badge-hot">jusqu'à 8 pts</span></div>
+          <div class="pdesc">Dessiner le chemin, un triplet par arc, OPTIONAL, UNION, FILTER NOT EXISTS, COUNT. Règles sûres, sans négation. <a href="/fiche.html?src=%2Fai11%2Fsparql%2Fexercices%2Fmemo-sparql-swrl.md">Mémo</a> · <a href="/fiche.html?src=%2Fai11%2Fsparql%2Fexercices%2Fsp04-visites-ndp-a24.md">A24</a> · <a href="/fiche.html?src=%2Fai11%2Fsparql%2Fexercices%2Fsp06-regles-swrl.md">SWRL</a> · <a href="/fiche.html?src=%2Fai11%2Fsparql%2Fexercices%2Fsp01-requetes-td7.md">TD</a></div></div></li>
+        <li><input type="checkbox" id="p-cours" aria-labelledby="pl-cours"><div><div class="ptitle" id="pl-cours"><span class="rank">2</span> Questions de cours <span class="badge-hot">partie 1, 5 à 10 pts</span></div>
+          <div class="pdesc">Pyramide DIKW (5 sujets sur 6), SECI, RDF/RDFS/OWL, capitalisation, ontologie. <a href="/fiche.html?src=%2Fai11%2Fcours%2Ffiches%2Fqc-gestion-connaissances.md">Gestion des connaissances</a> · <a href="/fiche.html?src=%2Fai11%2Fcours%2Ffiches%2Fqc-representation-ontologies.md">Ontologies</a> · <a href="/fiche.html?src=%2Fai11%2Fcours%2Ffiches%2Fqc-web-semantique.md">Web sémantique</a></div></div></li>
+        <li><input type="checkbox" id="p-rdf" aria-labelledby="pl-rdf"><div><div class="ptitle" id="pl-rdf"><span class="rank">3</span> Texte → triplets → graphe <span class="badge-hot">chaque année</span></div>
+          <div class="pdesc">Ne rien inventer, nœud blanc, réification, typage des littéraux. <a href="/fiche.html?src=%2Fai11%2Frdf%2Fexercices%2Fmemo-rdf-rdfs.md">Mémo</a> · <a href="/fiche.html?src=%2Fai11%2Frdf%2Fexercices%2Frd01-texte-vers-triplets.md">Ex 1</a> · <a href="/fiche.html?src=%2Fai11%2Frdf%2Fexercices%2Frd06-notre-dame-a24.md">A24</a></div></div></li>
+        <li><input type="checkbox" id="p-rdfs" aria-labelledby="pl-rdfs"><div><div class="ptitle" id="pl-rdfs"><span class="rank">4</span> Inférences RDFS et RDF/XML</div>
+          <div class="pdesc">Les 4 règles (domain, range, subClassOf, subPropertyOf) et lire un fichier. <a href="/fiche.html?src=%2Fai11%2Frdf%2Fexercices%2Frd04-inferences-rdfs.md">Inférences</a> · <a href="/fiche.html?src=%2Fai11%2Frdf%2Fexercices%2Frd03-lire-rdf-xml.md">RDF/XML</a></div></div></li>
+        <li><input type="checkbox" id="p-owl" aria-labelledby="pl-owl"><div><div class="ptitle" id="pl-owl"><span class="rank">5</span> OWL : caractéristiques, restrictions, Manchester</div>
+          <div class="pdesc">Transitive, symétrique, fonctionnelle, inverse ; some / only / min / exactly ; SubClassOf ou EquivalentTo. <a href="/fiche.html?src=%2Fai11%2Fowl%2Fexercices%2Fmemo-owl.md">Mémo</a> · <a href="/fiche.html?src=%2Fai11%2Fowl%2Fexercices%2Fow02-caracteristiques-proprietes.md">Propriétés</a> · <a href="/fiche.html?src=%2Fai11%2Fowl%2Fexercices%2Fow03-manchester-contraintes.md">Manchester</a> · <a href="/fiche.html?src=%2Fai11%2Fowl%2Fexercices%2Fow01-lire-restrictions.md">Lire</a></div></div></li>
+        <li><input type="checkbox" id="p-kge" aria-labelledby="pl-kge"><div><div class="ptitle" id="pl-kge"><span class="rank">6</span> Plongements et RAG <span class="badge-hot">annoncé</span></div>
+          <div class="pdesc">TransE, DistMult, MR / MRR / Hits@k, cosinus, pré ou post-filtrage, abstention. <a href="/fiche.html?src=%2Fai11%2Fplongements%2Fexercices%2Fmemo-plongements-rag.md">Mémo</a> · <a href="/fiche.html?src=%2Fai11%2Fplongements%2Fexercices%2Fpg03-rag-contraint.md">TD8</a> · <a href="/fiche.html?src=%2Fai11%2Fplongements%2Fexercices%2Fpg04-entrainement.md">Entraînement</a></div></div></li>
+        <li><input type="checkbox" id="p-blanc" aria-labelledby="pl-blanc"><div><div class="ptitle" id="pl-blanc"><span class="rank">7</span> Examen blanc en 2 h</div>
+          <div class="pdesc">Les cinq parties, avec barème et corrigé. <a href="/fiche.html?src=%2Fai11%2Fcours%2Ffiches%2Fexamen-blanc.md">Examen blanc</a> · <a href="/fiche.html?src=%2Fai11%2Fcours%2Ffiches%2Fcartographie-annales.md">Cartographie des annales</a></div></div></li>
+      </ol>
+      <p class="skip">Fais d'abord les mémos, puis les exercices dans l'ordre de chaque section, puis l'examen blanc en conditions réelles avec ta fiche. Les cases cochées sont gardées dans ton navigateur.</p>
+    </section>
+
+    <section aria-labelledby="t-cheat">
+      <h2 class="section-title" id="t-cheat">Antisèche</h2>
+      <div class="cheats">
+        <div class="panel">
+          <h3>RDF / RDFS</h3>
+          <ul class="tight">
+            <li>Triplet = sujet (ressource) · prédicat (propriété) · objet (ressource ou littéral)</li>
+            <li>Un littéral n'est <strong>jamais sujet</strong> ; ellipse = ressource, rectangle = littéral</li>
+            <li>Réification : <code>_:x rdf:subject / rdf:predicate / rdf:object</code></li>
+            <li>Inférences : domain, range, subClassOf, subPropertyOf (+ transitivité)</li>
+            <li>domain et range <strong>ajoutent des types</strong>, ils ne vérifient rien</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>OWL</h3>
+          <ul class="tight">
+            <li><code>some</code> = au moins un ; <code>only</code> = tous (et peut-être aucun)</li>
+            <li>SubClassOf = nécessaire ; EquivalentTo = nécessaire et suffisante (classement)</li>
+            <li>Fonctionnelle : 2 valeurs → elles sont <strong>la même</strong> (pas de nom unique)</li>
+            <li>Monde ouvert : ce qui n'est pas dit n'est pas faux</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>SPARQL / SWRL</h3>
+          <ul class="tight">
+            <li>Toujours les <strong>PREFIX</strong> ; un point après chaque triplet</li>
+            <li>« s'il existe » → OPTIONAL ; « ou » → UNION ; « pas » → FILTER NOT EXISTS</li>
+            <li>COUNT avec GROUP BY ; oui/non → ASK</li>
+            <li>SWRL : <code>A(?x) ^ p(?x, ?y) -> B(?y)</code>, variables de la tête liées dans le corps</li>
+            <li>Pas de NOT ni de « ou » en SWRL : le dire et proposer une alternative</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Plongements et RAG</h3>
+          <ul class="tight">
+            <li>TransE : f = − ‖h + r − t‖ ; L1 = Σ |·|</li>
+            <li>DistMult : f = Σ hᵢ rᵢ tᵢ, symétrique → ComplEx</li>
+            <li>MR moyenne des rangs ; MRR moyenne des 1/rang ; Hits@k</li>
+            <li>cos = q·d / (‖q‖‖d‖) ; pré-filtrage = violation 0</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-sec">
+      <h2 class="section-title" id="t-sec">Sections <span class="count" id="sections-count"></span></h2>
+      <div class="grid" id="sections"></div>
+    </section>
+  </div>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="/assets/data.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

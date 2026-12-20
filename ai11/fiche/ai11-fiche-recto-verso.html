@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AI11 · Fiche recto verso</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "DejaVu Sans Condensed", "Liberation Sans Narrow", "Arial Narrow", sans-serif; font-size: 7.5pt; line-height: 1.2; color: #111; }
+.page { width: 210mm; height: 297mm; padding: 5mm 5.5mm 4mm; overflow: hidden; page-break-after: always; position: relative; }
+.page:last-child { page-break-after: auto; }
+.cols { column-count: 3; column-gap: 3.2mm; column-rule: 0.3pt solid #bbb; height: 280mm; column-fill: auto; }
+h1 { font-size: 9pt; margin: 0 0 1.2mm; padding: 0.6mm 1.5mm; background: #111; color: #fff; display: flex; justify-content: space-between; }
+h1 span { font-weight: normal; font-size: 7pt; }
+h2 { font-size: 7.4pt; margin: 1.4mm 0 0.6mm; padding: 0.3mm 1mm; background: #e4dcf5; border-left: 2pt solid #6d28d9; break-after: avoid; }
+h3 { font-size: 6.8pt; margin: 1mm 0 0.3mm; color: #4c1d95; break-after: avoid; }
+p { margin: 0.4mm 0; }
+ul { margin: 0.3mm 0 0.6mm; padding-left: 3mm; }
+li { margin: 0.15mm 0; }
+code, pre, .m { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 6.6pt; }
+pre { margin: 0.5mm 0; padding: 0.7mm 1mm; background: #f3f3f3; border: 0.3pt solid #ccc; white-space: pre-wrap; break-inside: avoid; line-height: 1.15; }
+table { border-collapse: collapse; width: 100%; margin: 0.5mm 0 0.8mm; break-inside: avoid; }
+th, td { border: 0.3pt solid #aaa; padding: 0.25mm 0.6mm; vertical-align: top; text-align: left; }
+th { background: #eee; font-weight: bold; }
+.warn { background: #fff2cc; border-left: 1.6pt solid #d97706; padding: 0.5mm 1mm; margin: 0.6mm 0; break-inside: avoid; }
+.box { border: 0.4pt solid #6d28d9; padding: 0.6mm 1mm; margin: 0.6mm 0; break-inside: avoid; }
+b, strong { font-weight: bold; }
+.k { color: #6d28d9; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<!-- ======================= RECTO ======================= -->
+<div class="page">
+<h1>AI11 · Fiche recto verso <span>RECTO : vocabulaire · RDF · RDF/XML · RDFS · méthode</span></h1>
+<div class="cols">
+
+<h2>1 · Vocabulaire (fiche de Maxime)</h2>
+<ul>
+<li><b>Classe</b> : catégorie qui regroupe des éléments ayant des caractéristiques communes (Voiture). Une classe ≠ un individu.</li>
+<li><b>Propriété</b> : caractéristique ou relation qui décrit une classe ou un individu (vitesse, couleur, propriétaire).</li>
+<li><b>Instance / individu</b> : élément concret qui appartient à une classe (Clio de Marc).</li>
+<li><b>Signature</b> d'une propriété = (domaine, co-domaine) ; co-domaine = classe ou type de données (xsd:int, xsd:string, xsd:date…).</li>
+<li><b>Littéral</b> : valeur brute (texte, nombre, date), sans URI, ne peut pas avoir de propriétés : <b>jamais sujet</b>. Typé : <code>"25"^^xsd:integer</code>, <code>"2025-01-09T14:00:00"^^xsd:dateTime</code> ; langue : <code>"Lillois"@fr</code>.</li>
+<li><b>URI</b> : identifiant unique d'une ressource ; URL = URI qui donne aussi l'adresse d'accès.</li>
+<li><b>RDF</b> : décrit les <b>données</b> (triplets, graphe). <b>RDFS</b> : décrit le <b>vocabulaire</b> (classes, propriétés, hiérarchies, domain, range). <b>OWL</b> : ontologies expressives (restrictions, cardinalités, caractéristiques).</li>
+<li><b>TBox</b> = vocabulaire (classes, propriétés, axiomes : Enseignant ⊑ Personne). <b>ABox</b> = assertions sur les individus (Marie : Enseignant).</li>
+</ul>
+
+<h2>2 · Texte → triplets</h2>
+<ul>
+<li>Un triplet = <b>sujet</b> (ressource ou nœud blanc) · <b>prédicat</b> (propriété, URI) · <b>objet</b> (ressource, nœud blanc ou littéral).</li>
+<li><b>Ne jamais inventer</b> un fait absent du texte. En RDF pur : <b>pas de subClassOf</b>, on décrit les faits.</li>
+<li>Chaque individu nommé → <code>rdf:type</code> vers sa classe. Chaque valeur → littéral typé.</li>
+<li>Une chose non nommée (« un billet », « une adresse ») → <b>nœud blanc</b> <code>_:b</code>.</li>
+<li>Relation à qualifier (date, lieu, heure d'une participation, croyance, source) → nœud intermédiaire ou <b>réification</b>.</li>
+<li>Plusieurs valeurs = plusieurs triplets (Jean maîtriseLangue FR, Jean maîtriseLangue EN).</li>
+<li>Conventions : classes en Majuscule, propriétés en camelCase (aDate, connaîtLangue), individus Prénom_Nom.</li>
+</ul>
+<h3>Réification (forme du TD)</h3>
+<pre>_:x rdf:type      rdf:Statement .
+_:x rdf:subject   ex:Marc .
+_:x rdf:predicate ex:possède .
+_:x rdf:object    ex:Clio .
+ex:Anne ex:affirme _:x .      # qui dit quoi</pre>
+<p>Le triplet réifié <b>n'est pas affirmé</b> ; on peut décrire la déclaration (date, source, auteur).</p>
+<h3>Graphe RDF</h3>
+<ul>
+<li>Ellipse = ressource (URI) ; <b>rectangle = littéral</b> ; nœud vide = nœud blanc ; arc orienté étiqueté par le prédicat.</li>
+<li>Un nœud par ressource, même si elle apparaît dans plusieurs triplets.</li>
+</ul>
+
+<h2>3 · RDF/XML : squelette</h2>
+<pre>&lt;?xml version="1.0"?&gt;
+&lt;rdf:RDF
+ xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+ xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+ xmlns:owl="http://www.w3.org/2002/07/owl#"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+ xmlns:foaf="http://xmlns.com/foaf/0.1/"
+ xmlns:dc="http://purl.org/dc/elements/1.1/"
+ xmlns="http://www.exemple.org/onto#"
+ xml:base="http://www.exemple.org/onto"&gt;
+
+ &lt;rdfs:Class rdf:ID="Personne"/&gt;
+ &lt;rdfs:Class rdf:ID="Etudiant"&gt;
+   &lt;rdfs:subClassOf rdf:resource="#Personne"/&gt;
+ &lt;/rdfs:Class&gt;
+ &lt;rdf:Property rdf:ID="inscrit"&gt;
+   &lt;rdfs:domain rdf:resource="#Etudiant"/&gt;
+   &lt;rdfs:range rdf:resource="#UV"/&gt;
+ &lt;/rdf:Property&gt;
+ &lt;rdf:Property rdf:ID="age"&gt;
+   &lt;rdfs:range rdf:resource="&amp;xsd;integer"/&gt;
+ &lt;/rdf:Property&gt;
+
+ &lt;Etudiant rdf:ID="Marie"&gt;       &lt;!-- = rdf:type --&gt;
+   &lt;inscrit rdf:resource="#AI11"/&gt;
+   &lt;age rdf:datatype="&amp;xsd;integer"&gt;21&lt;/age&gt;
+   &lt;foaf:name xml:lang="fr"&gt;Marie&lt;/foaf:name&gt;
+ &lt;/Etudiant&gt;
+&lt;/rdf:RDF&gt;</pre>
+<table>
+<tr><th>Attribut</th><th>Rôle</th></tr>
+<tr><td><code>rdf:ID="X"</code></td><td><b>crée</b> base#X (une fois par fichier)</td></tr>
+<tr><td><code>rdf:about="URI"</code></td><td>désigne / décrit une ressource (URI complète ou #X)</td></tr>
+<tr><td><code>rdf:resource="URI"</code></td><td>objet = ressource (balise vide <code>/&gt;</code>)</td></tr>
+<tr><td><code>rdf:datatype</code></td><td>objet = littéral typé</td></tr>
+<tr><td><code>rdf:parseType="Resource"</code></td><td>objet = nœud blanc décrit dedans</td></tr>
+<tr><td><code>rdf:parseType="Collection"</code></td><td>liste fermée (unionOf, oneOf…)</td></tr>
+<tr><td><code>rdf:nodeID="b1"</code></td><td>nœud blanc réutilisable</td></tr>
+</table>
+<div class="warn">Lire un fichier : <code>&lt;Description rdf:about=A&gt;&lt;p rdf:resource=B/&gt;</code> → triplet (A, p, B). Une balise typée <code>&lt;Etudiant rdf:ID="Marie"&gt;</code> = (Marie, rdf:type, Etudiant). Repérer les erreurs : <code>owl:subClassOf</code> n'existe pas (rdfs:subClassOf), espace dans l'URI, préfixe dans un attribut, <code>xsd:String</code> (minuscule : string), littéral en sujet.</div>
+
+<h3>Conteneurs</h3>
+<ul>
+<li><code>rdf:Bag</code> non ordonné · <code>rdf:Seq</code> ordonné · <code>rdf:Alt</code> alternatives ; éléments <code>rdf:_1, rdf:_2</code> (ou <code>rdf:li</code>).</li>
+<li><code>rdf:List</code> fermée : <code>rdf:first</code> / <code>rdf:rest</code> / <code>rdf:nil</code>. OWLList (TD) : <code>hasContents</code>, <code>hasNext</code>, <code>isFollowedBy</code>, EmptyList.</li>
+</ul>
+
+<h2>4 · RDFS : les 4 règles d'inférence</h2>
+<table>
+<tr><th>Si</th><th>et</th><th>alors</th></tr>
+<tr><td>C1 subClassOf C2</td><td>x type C1</td><td>x type C2</td></tr>
+<tr><td>P1 subPropertyOf P2</td><td>x P1 y</td><td>x P2 y</td></tr>
+<tr><td>P domain C</td><td>x P y</td><td>x type C</td></tr>
+<tr><td>P range C</td><td>x P y</td><td>y type C (si ressource)</td></tr>
+</table>
+<p>+ transitivité de subClassOf et subPropertyOf. Méthode : individus un par un → domain, range, subPropertyOf → remonter les types par subClassOf → recommencer. <b>Numéroter</b>, noter la règle, ne pas recopier les déclarés.</p>
+<div class="warn"><b>domain/range ne vérifient rien</b> : ils <b>ajoutent</b> des types (nbDeRoues domain Vehicule + Man241 nbDeRoues 4 → Man241 est un Vehicule !). Plusieurs domain = <b>intersection</b>. Pas d'inférence de range sur un littéral (pas de type à un littéral). RDFS ne détecte <b>aucune contradiction</b> (pas de négation ni de disjonction).</div>
+<h3>Vocabulaire RDFS</h3>
+<p><code>rdfs:Class, rdfs:Resource, rdfs:Literal, rdf:Property, rdfs:subClassOf, rdfs:subPropertyOf, rdfs:domain, rdfs:range, rdfs:label, rdfs:comment, rdfs:seeAlso, rdfs:isDefinedBy</code>.</p>
+<p><b>Limites de RDFS → OWL</b> : pas de cardinalité, pas de disjonction de classes, pas de négation, pas d'union/intersection, pas de caractéristiques de propriétés (transitive, symétrique, inverse), pas d'équivalence, domain/range globaux (pas locaux à une classe).</p>
+
+<h2>5 · Modéliser classes et propriétés</h2>
+<ul>
+<li>Noms communs → classes ; verbes → ObjectProperty ; valeurs (âge, date, nom) → DatatypeProperty.</li>
+<li>Pour chaque propriété : <b>signature</b> (domain → range). Range littéral = type xsd.</li>
+<li>« Les X sont des Y » → X subClassOf Y. « Il existe deux types distincts de sucre » → deux sous-classes + <b>disjointWith</b> (OWL).</li>
+<li>Nommer ce qui est utilisé dans les requêtes demandées après (ex. coque / garniture).</li>
+<li>Vérifier l'énoncé : « au moins 15 triplets », « précisez les URI » (préfixes + URI de base).</li>
+</ul>
+
+<h2>6 · Copie : réflexes</h2>
+<ul>
+<li>Deux copies : partie 1 seule ; parties 2 à 4 ensemble.</li>
+<li>Tableau Sujet | Prédicat | Objet ; préfixes déclarés une fois en tête.</li>
+<li>Une erreur dans l'énoncé ou le corrigé ? La <b>signaler</b> et corriger (ça rapporte).</li>
+<li>Questions de cours : définition + auteur + exemple, en 3-5 lignes.</li>
+</ul>
+
+<h2>7 · Cours : mots-clés et auteurs</h2>
+<ul>
+<li><b>Pyramide</b> (Ackoff 1989) : Données (brut) → Information (contexte, sens) → Connaissance (intégrée, permet d'agir) → Sagesse (juger, pourquoi). Exemple à chaque niveau.</li>
+<li><b>Tacite / explicite</b> (Polanyi : « nous savons plus que nous ne pouvons dire »).</li>
+<li><b>SECI</b> (Nonaka & Takeuchi 1995) : Socialisation T→T, Externalisation T→E, Combinaison E→E, Internalisation E→T ; spirale individu → organisation.</li>
+<li><b>KM</b> : cycle (Alavi & Leidner) acquisition/création → stockage/organisation → diffusion → application. Capitaliser (Grundstein) : repérer, préserver, valoriser, actualiser les connaissances cruciales.</li>
+<li><b>Mémoire d'entreprise</b> : représentation explicite et persistante des connaissances d'une organisation ; types : métier, projet, organisationnelle, individuelle (ex. base de retours d'expérience, wiki projet).</li>
+<li><b>Ontologie</b> (Gruber 1993) : spécification explicite d'une conceptualisation (Borst : partagée, formelle). Composants : concepts, relations, axiomes, instances. Construction (Uschold & Gruninger) : but et portée, capture, codage, intégration de l'existant, évaluation, documentation.</li>
+<li><b>Base de connaissances</b> = ontologie (TBox) + faits (ABox) ; <b>SBC</b> = base + moteur d'inférence.</li>
+<li><b>Linked Data</b> (Berners-Lee 2006) : 1 URI pour nommer, 2 URI HTTP déréférençables, 3 infos utiles en RDF/SPARQL, 4 liens vers d'autres URI ; + 5 étoiles (lier à d'autres jeux, <code>owl:sameAs</code>, DBpedia).</li>
+<li><b>Pile</b> : URI/Unicode → XML → RDF → RDFS → OWL / SPARQL / RIF-SWRL → logique, preuve, confiance.</li>
+<li><b>Vocabulaire contrôlé</b> : liste de termes normalisés (thésaurus SKOS : prefLabel, broader, narrower ; Dublin Core, FOAF, schema.org).</li>
+</ul>
+
+</div>
+</div>
+
+<!-- ======================= VERSO ======================= -->
+<div class="page">
+<h1>AI11 · Fiche recto verso <span>VERSO : OWL · SPARQL · SWRL · plongements et RAG</span></h1>
+<div class="cols">
+
+<h2>8 · OWL : les constructeurs</h2>
+<table>
+<tr><th>Manchester</th><th>DL</th><th>Sens</th></tr>
+<tr><td>p some C</td><td>∃p.C</td><td>au moins une valeur dans C</td></tr>
+<tr><td>p only C</td><td>∀p.C</td><td>toutes les valeurs dans C (aucune possible !)</td></tr>
+<tr><td>p value a</td><td>∃p.{a}</td><td>a parmi les valeurs (hasValue)</td></tr>
+<tr><td>p min n C</td><td>≥n p.C</td><td>au moins n</td></tr>
+<tr><td>p max n C</td><td>≤n p.C</td><td>au plus n</td></tr>
+<tr><td>p exactly n C</td><td>=n p.C</td><td>exactement n</td></tr>
+<tr><td>C and D</td><td>C ⊓ D</td><td>intersectionOf</td></tr>
+<tr><td>C or D</td><td>C ⊔ D</td><td>unionOf</td></tr>
+<tr><td>not C</td><td>¬C</td><td>complementOf</td></tr>
+<tr><td>{a, b}</td><td>{a,b}</td><td>oneOf (énumération)</td></tr>
+<tr><td>SubClassOf: D</td><td>C ⊑ D</td><td>condition <b>nécessaire</b></td></tr>
+<tr><td>EquivalentTo: D</td><td>C ≡ D</td><td>nécessaire <b>et suffisante</b> → classement auto</td></tr>
+<tr><td>DisjointWith: D</td><td>C ⊓ D ⊑ ⊥</td><td>aucun individu commun</td></tr>
+</table>
+<pre>Class: ndp:VisiteGuidée
+    SubClassOf: ndp:organisePar exactly 1 ndp:Guide
+Class: ndp:Guide
+    SubClassOf: ndp:maîtriseLangue some ndp:Langue
+    DisjointWith: ndp:Touriste</pre>
+<p class="warn"><b>Sens de lecture</b> : <code>Class: Y SubClassOf: p some Z</code> = « tout Y a au moins un p vers Z ». Sujet = la classe <b>domaine</b> de p (pas l'inverse : « VisiteGuidée organise exactly 1 Guide » est faux si organise va de Guide vers Visite → utiliser <code>inverse organise</code>).</p>
+<h3>Restriction en RDF/XML</h3>
+<pre>&lt;owl:Class rdf:about="#Macaron"&gt;
+ &lt;rdfs:subClassOf&gt;
+  &lt;owl:Restriction&gt;
+   &lt;owl:onProperty rdf:resource="#a_une_coque"/&gt;
+   &lt;owl:qualifiedCardinality rdf:datatype=
+     "&amp;xsd;nonNegativeInteger"&gt;2&lt;/owl:qualifiedCardinality&gt;
+   &lt;owl:onClass rdf:resource="#Coque"/&gt;
+  &lt;/owl:Restriction&gt;
+ &lt;/rdfs:subClassOf&gt;
+&lt;/owl:Class&gt;</pre>
+<p>Autres : <code>owl:someValuesFrom, allValuesFrom, hasValue, minCardinality, maxCardinality, cardinality</code> ; <code>owl:intersectionOf / unionOf rdf:parseType="Collection"</code> ; <code>owl:equivalentClass, owl:disjointWith, owl:complementOf, owl:inverseOf, owl:sameAs, owl:differentFrom, owl:AllDifferent</code>.</p>
+<p><b>Lire une restriction</b> : « Les &lt;classe&gt; sont exactement les &lt;…&gt; qui ont au moins un &lt;p&gt; vers &lt;C&gt; » (≡) ou « Tout &lt;classe&gt; a … » (⊑). Ne pas oublier les <b>conséquences</b> (classement, héritage, intersection).</p>
+
+<h2>9 · Caractéristiques des propriétés</h2>
+<table>
+<tr><th>Type</th><th>Test</th><th>Exemple</th></tr>
+<tr><td>Transitive</td><td>a p b, b p c ⇒ a p c</td><td>situéDans, ancêtreDe, collègueDe (même agence)</td></tr>
+<tr><td>Symétrique</td><td>a p b ⇒ b p a</td><td>connaît, mariéÀ, frèreSoeurDe</td></tr>
+<tr><td>Asymétrique</td><td>a p b ⇒ non b p a</td><td>pèreDe</td></tr>
+<tr><td>Fonctionnelle</td><td>au plus 1 valeur par sujet</td><td>aMère, dateNaissance</td></tr>
+<tr><td>Inv. fonctionnelle</td><td>au plus 1 sujet par valeur</td><td>numSécu, email, identifiantVisite</td></tr>
+<tr><td>Réflexive / irréflexive</td><td>a p a toujours / jamais</td><td>connaîtSoiMême / parentDe</td></tr>
+</table>
+<ul>
+<li>Fonctionnelle avec 2 valeurs b, c ⇒ le raisonneur conclut <b>b sameAs c</b> (pas d'erreur), sauf si b et c sont déclarés <code>differentFrom</code> → incohérence.</li>
+<li>DatatypeProperty : fonctionnelle OK ; inverse fonctionnelle interdite en OWL 2 DL → <code>HasKey</code>.</li>
+<li>Transitive : pas de cardinalité dessus (DL). inverseOf : est elle-même symétrique (inverse de l'inverse).</li>
+<li>Justifier chaque choix par une phrase du texte.</li>
+</ul>
+
+<h2>10 · Monde ouvert, pas de nom unique</h2>
+<ul>
+<li><b>OWA</b> : ce qui n'est pas dit n'est pas faux, juste inconnu. <code>max 4</code> avec 5 membres déclarés ⇒ deux sont <b>les mêmes</b> (pas d'incohérence).</li>
+<li><code>only</code> ne classe rien sans fermeture : il faut dire qu'il n'y a pas d'autres valeurs.</li>
+<li><b>Pas d'UNA</b> : deux noms peuvent désigner le même individu (sameAs) ; AllDifferent pour l'interdire.</li>
+<li>SPARQL, lui, raisonne sur le graphe tel quel : absence ⇒ false (monde fermé de fait).</li>
+<li>Raisonneurs : HermiT, Pellet, FaCT++ : cohérence, classification, réalisation (types des individus).</li>
+<li>Profils OWL 2 : EL (grosses TBox), QL (requêtes, BD), RL (règles) ; OWL Full / DL / Lite (OWL 1).</li>
+</ul>
+
+<h2>11 · SPARQL</h2>
+<pre>PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX ex:  &lt;http://www.exemple.org/onto#&gt;
+SELECT DISTINCT ?nom ?age
+WHERE {
+  ?p a ex:Etudiant ;          # ; = même sujet
+     ex:nom ?nom .
+  OPTIONAL { ?p ex:age ?age }
+  FILTER (?age &gt;= 18)
+}
+ORDER BY DESC(?age)  LIMIT 10</pre>
+<table>
+<tr><th>Énoncé</th><th>SPARQL</th></tr>
+<tr><td>« s'il existe / si disponible »</td><td>OPTIONAL { }</td></tr>
+<tr><td>« ou »</td><td>{ } UNION { } · <code>p1|p2</code> · FILTER(?x IN (a, b))</td></tr>
+<tr><td>« pas, aucun, non »</td><td>FILTER NOT EXISTS { } · MINUS { }</td></tr>
+<tr><td>« et » (même sujet)</td><td>deux triplets sur le même ?x</td></tr>
+<tr><td>« combien »</td><td>SELECT (COUNT(DISTINCT ?x) AS ?n) + GROUP BY</td></tr>
+<tr><td>« oui / non ? »</td><td>ASK { }</td></tr>
+<tr><td>sous-classes indirectes</td><td>rdfs:subClassOf* (0 pas) / + (≥1)</td></tr>
+<tr><td>texte</td><td>FILTER regex(?l, "motif", "i") · lang(?d)="fr" · str()</td></tr>
+<tr><td>date</td><td>year(?d)=2023 · ?d &gt;= "2023-01-01"^^xsd:date</td></tr>
+<tr><td>agrégats</td><td>COUNT SUM AVG MIN MAX · HAVING (COUNT(?x) &gt; 2)</td></tr>
+<tr><td>construire</td><td>CONSTRUCT { … } WHERE { … } · DESCRIBE</td></tr>
+</table>
+<div class="warn"><b>Pièges</b> : PREFIX manquant ou faux (<code>htp://</code>) ; littéral non typé ≠ typé (<code>"21"</code> ≠ <code>"21"^^xsd:int</code> → <code>str()</code>) ; parenthèses dans un nom préfixé → IRI complète <code>&lt;…Nord_(département)&gt;</code> ; « is P of » (DBpedia) ⇒ la ressource est <b>objet</b> <code>?x P dbr:Lille</code> ; variable du SELECT hors agrégat ⇒ GROUP BY ; dbp: ≠ dbo:.</div>
+<p><b>Sens informel d'une requête</b> : nommer chaque variable (?x un macaron, ?l un ingrédient…), lire triplet par triplet, une phrase, puis signaler les limites (subClassOf direct seulement, propriété absente, résultat vide).</p>
+<p><b>Méthode</b> : dessiner le chemin dans le graphe → un triplet par arc → variables pour l'inconnu → SELECT ce qu'on demande.</p>
+
+<h2>12 · SWRL</h2>
+<pre>Personne(?p) ^ aÂge(?p, ?a) ^ swrlb:greaterThanOrEqual(?a, 18)
+    -&gt; Adulte(?p)
+aParent(?x, ?y) ^ aFrère(?y, ?z) -&gt; aOncle(?x, ?z)
+MatchJoué(?m) ^ ButsVisiteuse(?m, ?b) ^ swrlb:multiply(?s, ?b, 2)
+    -&gt; scoreFinalVisiteuse(?m, ?s)</pre>
+<ul>
+<li>Atomes : <code>C(?x)</code>, <code>p(?x, ?y)</code>, <code>sameAs</code>, <code>differentFrom</code>, constantes permises.</li>
+<li>Builtins : greaterThan, lessThan(OrEqual), equal, notEqual, add, subtract, <b>multiply(résultat, a, b)</b>, stringConcat.</li>
+<li><b>Sûreté</b> : toute variable de la tête apparaît dans le corps. Pas de création d'individu.</li>
+<li><b>Pas de NOT, pas de « ou »</b> dans le corps (« ou » ⇒ deux règles). Monotone, monde ouvert.</li>
+<li>Impossible (« n'est pas », « aucun », « tous les prérequis ») ⇒ <b>le dire</b> + alternative : classe positive, complément OWL + disjonction, ou SPARQL FILTER NOT EXISTS.</li>
+</ul>
+
+<h2>13 · Plongements de graphes (KGE)</h2>
+<ul>
+<li>Matrice d'adjacence n×n (creuse, perd la relation) vs liste de triplets (taille = nb de faits) vs plongements (vecteurs, prédiction de liens).</li>
+<li><b>TransE</b> : h + r ≈ t, f = −‖h + r − t‖. <b>L1</b> = Σ|xᵢ|, L2 = √Σxᵢ². Score 0 = parfait. Méthode : p = h + r, puis p − t, norme, classer par distance croissante.</li>
+<li>TransE et <b>symétrie</b> : a+r=b et b+r=a ⇒ 2r = 0 ⇒ r = 0, a = b. Échoue aussi sur 1-N, N-1, N-N.</li>
+<li><b>DistMult</b> : f = Σ hᵢ rᵢ tᵢ, plus grand = mieux ; <b>symétrique</b> (f(h,r,t) = f(t,r,h)) ⇒ pas pour pèreDe.</li>
+<li><b>ComplEx</b> : f = Re(Σ hᵢ rᵢ conj(tᵢ)), complexes, gère l'antisymétrie. Ex : h=1+i, r=i, t=1 ⇒ −1 ; inverse ⇒ +1.</li>
+</ul>
+<table>
+<tr><th>Métrique</th><th>Calcul</th><th>Mieux</th></tr>
+<tr><td>Rang</td><td>position de la bonne réponse</td><td>1</td></tr>
+<tr><td>MR</td><td>moyenne des rangs</td><td>bas</td></tr>
+<tr><td>MRR</td><td>moyenne des 1/rang</td><td>haut (≤1)</td></tr>
+<tr><td>Hits@k</td><td>part des requêtes avec rang ≤ k</td><td>haut</td></tr>
+</table>
+<p>Ex. rangs 3, 1, 5 : MR = 3 ; MRR = (1/3 + 1 + 1/5)/3 = 23/45 ≈ 0,511 ; Hits@3 = 2/3. Dénominateur commun d'abord.</p>
+
+<h2>14 · RAG</h2>
+<ul>
+<li>Question → encodeur → q → top-k fragments par <b>cosinus</b> → LLM. cos = q·d / (‖q‖‖d‖) ; vecteurs normalisés ⇒ q₁d₁ + q₂d₂.</li>
+<li>Limites : similarité de sujet ≠ <b>licéité</b> (prérequis, déjà validé) ; même question ⇒ même contexte ; hallucination ; un meilleur encodeur ne règle rien (la contrainte est dans le graphe).</li>
+<li><b>Post-filtrage</b> : top-k puis retirer les non admissibles (k petit ⇒ peut rester vide). <b>Pré-filtrage</b> : SPARQL d'abord, puis cosinus ⇒ violation 0.</li>
+<li><b>Taux de violation</b> = fragments transmis non admissibles / fragments transmis. Bon MRR peut cacher forte violation.</li>
+<li>Fait absent : OWL ⇒ <b>inconnu</b> ; ASK ⇒ <b>false</b> ; LLM ⇒ risque de oui ⇒ le système doit <b>s'abstenir</b>. Monde fermé seulement si l'énoncé dit les données complètes.</li>
+<li>Annotation manquante : KGE (appris sur les triplets présents) peut échouer ; le texte du fragment peut la retrouver. Graphe = contraintes, texte = info absente du graphe.</li>
+</ul>
+<pre>SELECT ?uv WHERE {                 # « tous les prérequis validés »
+  ?uv a ex:Cours .
+  FILTER NOT EXISTS { ?e ex:aValide ?uv }
+  FILTER NOT EXISTS { ?uv ex:aPourPrerequis+ ?p .
+                      FILTER NOT EXISTS { ?e ex:aValide ?p } } }</pre>
+
+</div>
+</div>
+
+</body>
+</html>

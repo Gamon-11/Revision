@@ -484,6 +484,189 @@ window.SITE = {
           ]
         }
       ]
+    },
+    {
+      id: "ai11",
+      code: "AI11",
+      nom: "Ingénierie des connaissances et Web sémantique",
+      examen: "Final AI11 (2 h, fiche recto verso)",
+      resume: "Gestion des connaissances, ontologies, RDF et RDFS, OWL, SPARQL et SWRL, plongements de graphes et RAG. Annales A18 à A24 corrigées et une fiche recto verso à imprimer.",
+      couleur: "#7c3aed",
+
+      sections: [
+        {
+          id: "cours",
+          titre: "Questions de cours",
+          recherche: "Chercher (ex. SECI, DIKW, Gruber, Linked Data)…",
+          resume: "La partie 1 du final (7 à 10 points) : gestion des connaissances, représentation et ontologies, Web sémantique. Réponses calibrées sur le barème, puis un examen blanc complet.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : ce qui tombe à chaque annale, le barème et l'ordre de révision.",
+              items: [
+                { type: "fiche", titre: "Cartographie des annales", resume: "A18 à A24 : format, parties, points, questions qui reviennent (DIKW 5/6, SECI 4/6, RDF-RDFS-OWL-SPARQL 4/6) et ce qui est attendu en 2027 (plongements et RAG).", src: "/ai11/cours/fiches/cartographie-annales.md", tags: ["annales", "priorités"] }
+              ]
+            },
+            {
+              titre: "1 · Les questions de cours",
+              resume: "Chaque question tombée, avec la réponse attendue en quelques lignes et l'auteur à citer.",
+              items: [
+                { type: "fiche", titre: "Gestion des connaissances", resume: "Pyramide DIKW, Polanyi, tacite et explicite, SECI et Ba, KM et ses enjeux, cycle d'Alavi, capitalisation (Grundstein), mémoire d'entreprise, 2e génération.", src: "/ai11/cours/fiches/qc-gestion-connaissances.md", tags: ["CM00", "DIKW", "SECI"] },
+                { type: "fiche", titre: "Représentation, SBC et ontologies", resume: "Représenter (syntaxe + sémantique), base de connaissances TBox / ABox, SBC et modèle conceptuel, ontologie (Gruber), types, Uschold et Gruninger, rôle dans une mémoire.", src: "/ai11/cours/fiches/qc-representation-ontologies.md", tags: ["CM01", "CM02", "Gruber"] },
+                { type: "fiche", titre: "Web sémantique", resume: "Web de documents et de données, pile du W3C, URI et URL, RDF / RDFS / OWL / SPARQL comparés, Linked Data, vocabulaire contrôlé, annotation, DBpedia, monde ouvert.", src: "/ai11/cours/fiches/qc-web-semantique.md", tags: ["CM03", "CM04", "Linked Data"] }
+              ]
+            },
+            {
+              titre: "2 · Entraînement complet",
+              resume: "Un sujet au format A23-A24, plongements compris, à faire en 2 h avant d'ouvrir le corrigé.",
+              items: [
+                { type: "exercice", titre: "Examen blanc (2 h)", resume: "Quatre parties comme en A24, plus un exercice de plongements : cours, RDF/RDFS, OWL, SPARQL/SWRL, TransE et MRR. Barème et corrigé détaillé.", src: "/ai11/cours/fiches/examen-blanc.md", tags: ["examen blanc", "2 h"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "rdf",
+          titre: "RDF et RDFS",
+          recherche: "Chercher (ex. triplet, réification, domain, A23)…",
+          resume: "La partie 2 du final (2 à 4 points) : passer d'un texte aux triplets et au graphe, écrire et lire du RDF/XML, nœud blanc et réification, inférences RDFS, classes et signatures.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : la méthode pour chaque type de question et les pièges qui coûtent des points.",
+              items: [
+                { type: "fiche", titre: "Mémo RDF et RDFS", resume: "Règles du triplet, conventions du graphe, squelette RDF/XML, rdf:ID ou rdf:about, littéraux typés, nœud blanc, réification, les quatre règles RDFS, pièges.", src: "/ai11/rdf/exercices/memo-rdf-rdfs.md", tags: ["mémo", "méthode"] }
+              ]
+            },
+            {
+              titre: "1 · Modéliser en RDF",
+              resume: "Du texte aux triplets puis au graphe, sans inventer de triplets.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : du texte aux triplets", resume: "Pierre et Marie (TD3), L'Homme de deux mondes (A21), Marie et Anne (A23) : triplets, littéraux typés, « des étudiants » en nœud blanc, graphe.", src: "/ai11/rdf/exercices/rd01-texte-vers-triplets.md", tags: ["TD3", "A21", "A23"] },
+                { type: "exercice", titre: "Ex 2 : nœud blanc et réification", resume: "La voiture rouge, « Jean croit que Pascale veut le voir », l'emprunt à la bibliothèque : quand utiliser un nœud blanc, quand réifier, et en RDF/XML.", src: "/ai11/rdf/exercices/rd02-noeud-blanc-reification.md", tags: ["TD3", "réification"] },
+                { type: "exercice", titre: "Ex 3 : classes, propriétés et signatures", resume: "Le concours (TD3), les JO 2024 (TD4), le macaron (A22) : classes, instances, propriétés, domaine et co-domaine, listes ordonnées.", src: "/ai11/rdf/exercices/rd05-modeliser-classes-proprietes.md", tags: ["TD3", "TD4", "A22"] }
+              ]
+            },
+            {
+              titre: "2 · Lire du RDF/XML et inférer",
+              resume: "Retrouver les triplets d'un fichier, puis ceux que RDFS permet de déduire.",
+              items: [
+                { type: "exercice", titre: "Ex 4 : lire un fichier RDF/XML", resume: "Les 10 triplets de l'exercice Tuteur / Stagiaire (TD3), rdf:ID, xml:base, parseType, puis les erreurs volontaires à repérer.", src: "/ai11/rdf/exercices/rd03-lire-rdf-xml.md", tags: ["TD3", "RDF/XML"] },
+                { type: "exercice", titre: "Ex 5 : inférences RDFS", resume: "Les 7 triplets de A21, les déductions de A23, et quatre mini-cas sur domain, range, subClassOf, subPropertyOf et leurs pièges.", src: "/ai11/rdf/exercices/rd04-inferences-rdfs.md", tags: ["A21", "A23", "inférence"] }
+              ]
+            },
+            {
+              titre: "3 · Annale",
+              resume: "La visite de Notre-Dame (A24), parties 2, triplets et RDFS, avec ce qui ne va pas dans le corrigé officiel.",
+              items: [
+                { type: "corrige", titre: "A24 partie 2 : Notre-Dame en RDF / RDFS", resume: "15 triplets et URI, graphe, classes et propriétés RDFS à compléter. Pourquoi le domaine « Touriste » de reserve fait d'Alice une touriste.", src: "/ai11/rdf/exercices/rd06-notre-dame-a24.md", tags: ["A24", "annale"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "owl",
+          titre: "OWL",
+          recherche: "Chercher (ex. someValuesFrom, fonctionnelle, Manchester)…",
+          resume: "La partie 3 du final (2 à 5 points) : lire des déclarations OWL, classer des propriétés, écrire des contraintes en syntaxe de Manchester, sérialiser une ontologie en RDF/XML, comprendre le raisonneur.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : chaque constructeur en XML, en Manchester et en français.",
+              items: [
+                { type: "fiche", titre: "Mémo OWL", resume: "Restriction en RDF/XML, some / only / value / exactly, union et intersection, sous-classe ou équivalence, caractéristiques de propriétés, monde ouvert, pas de nom unique.", src: "/ai11/owl/exercices/memo-owl.md", tags: ["mémo", "Manchester"] }
+              ]
+            },
+            {
+              titre: "1 · Lire et classer",
+              resume: "Les deux exercices qui tombent depuis A18 : « que représente ce code » et le tableau des propriétés.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : que représentent ces classes ?", resume: "A18 (père, ville), A19 et A21 (WWW, XXX, YYY, ZZZ), A23 (situéEnRégion, MontagneFrançaise, frère, Enseignant, ÉquipeFootball) avec les erreurs du sujet.", src: "/ai11/owl/exercices/ow01-lire-restrictions.md", tags: ["A18", "A19", "A21", "A23"] },
+                { type: "exercice", titre: "Ex 2 : transitive, symétrique, fonctionnelle ?", resume: "Le tableau de A23 (ami, envoyé-à, inverseOf, nombre, localisé-à), les propriétés de A24 corrigées, et un test en trois questions pour chaque type.", src: "/ai11/owl/exercices/ow02-caracteristiques-proprietes.md", tags: ["A23", "A24", "propriétés"] }
+              ]
+            },
+            {
+              titre: "2 · Écrire de l'OWL",
+              resume: "Contraintes en Manchester, puis une ontologie complète en RDF/XML.",
+              items: [
+                { type: "exercice", titre: "Ex 3 : contraintes en syntaxe de Manchester", resume: "A24 partie 3 refaite (le sens de organise, foaf:Person), puis 8 phrases à traduire avec some, only, exactly, min, max, value, DisjointWith.", src: "/ai11/owl/exercices/ow03-manchester-contraintes.md", tags: ["A24", "Manchester"] },
+                { type: "corrige", titre: "A22 question 1 : l'ontologie Macaron", resume: "Classes, propriétés, signatures, sérialisation OWL en RDF/XML (deux coques exactement, une garniture, domaine en union), graphe complété.", src: "/ai11/owl/exercices/ow04-macaron-a22.md", tags: ["A22", "RDF/XML"] }
+              ]
+            },
+            {
+              titre: "3 · Raisonner",
+              resume: "Ce que HermiT déduit, ce qui le rend incohérent, et pourquoi il ne dit rien quand on s'y attend.",
+              items: [
+                { type: "exercice", titre: "Ex 5 : la ligue de football et le raisonneur", resume: "TD6 : classes, signatures, tableau des restrictions, Code fonctionnelle, triplets d'une restriction et nœud blanc, deux équipes visiteuses, le domaine de Code qui fait d'un match une journée.", src: "/ai11/owl/exercices/ow05-ligue-raisonneur.md", tags: ["TD6", "HermiT", "monde ouvert"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "sparql",
+          titre: "SPARQL et SWRL",
+          recherche: "Chercher (ex. OPTIONAL, NOT EXISTS, COUNT, swrlb)…",
+          resume: "La partie 4 du final (4 à 8 points, chaque année depuis A21) : écrire une requête à partir d'un fichier OWL, l'expliquer, la compléter, et traduire une phrase en règle SWRL.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : le squelette d'une requête, chaque mot-clé, la syntaxe SWRL et ce qu'elle ne sait pas faire.",
+              items: [
+                { type: "fiche", titre: "Mémo SPARQL et SWRL", resume: "PREFIX, motifs, « ; » et « a », OPTIONAL, UNION, FILTER, NOT EXISTS, regex, COUNT et GROUP BY, chemins *, ASK, puis SWRL : atomes, builtins swrlb, règles sûres, pas de négation.", src: "/ai11/sparql/exercices/memo-sparql-swrl.md", tags: ["mémo", "méthode"] }
+              ]
+            },
+            {
+              titre: "1 · S'entraîner",
+              resume: "Les requêtes du TD7, puis des règles SWRL à écrire et à corriger.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : requêtes du TD7 (UTC, Ballon d'Or, Ligue)", resume: "Classes, propriétés, inscrits à une UV, COUNT, GROUP BY, subClassOf*, liste OWLList, équipes des matchs joués et à venir, corrections du corrigé officiel.", src: "/ai11/sparql/exercices/sp01-requetes-td7.md", tags: ["TD7", "COUNT", "OPTIONAL"] },
+                { type: "exercice", titre: "Ex 2 : règles SWRL", resume: "Professeur, concurrent, score doublé (corrigé), oncle, majeur, et trois règles impossibles à écrire en SWRL : savoir pourquoi et quoi faire à la place.", src: "/ai11/sparql/exercices/sp06-regles-swrl.md", tags: ["TD7", "SWRL", "swrlb"] }
+              ]
+            },
+            {
+              titre: "2 · Annales",
+              resume: "Les quatre sujets SPARQL depuis A21, du plus récent au plus ancien.",
+              items: [
+                { type: "corrige", titre: "A24 partie 4 : les visites de Notre-Dame", resume: "Participants, anglophones, visite non guidée, puis les trois règles SWRL : deux sont fausses dans le corrigé officiel, voici pourquoi et la bonne version.", src: "/ai11/sparql/exercices/sp04-visites-ndp-a24.md", tags: ["A24", "SWRL", "annale"] },
+                { type: "corrige", titre: "A23 partie 4 : articles et auteurs (FOAF)", resume: "Assertions de l'ontologie, graphe, titres des articles de Jean, année en OPTIONAL, auteur d'un titre, et les fautes du fichier OWL.", src: "/ai11/sparql/exercices/sp03-articles-foaf-a23.md", tags: ["A23", "FOAF", "annale"] },
+                { type: "corrige", titre: "A22 question 2 : les macarons", resume: "Sens informel de la requête, graphe de requête, poids en OPTIONAL, colorants et arômes du macaron à la vanille, parties du macaron au café, volume d'un arôme.", src: "/ai11/sparql/exercices/sp02-macaron-a22.md", tags: ["A22", "annale"] },
+                { type: "corrige", titre: "A21 partie 1 : DBpedia et la ville de Lille", resume: "Les six requêtes sur fr.dbpedia.org : informations générales, personnalités non sportives, ASK capitale, lieux, villes du Nord, COUNT des organisations.", src: "/ai11/sparql/exercices/sp05-dbpedia-lille-a21.md", tags: ["A21", "DBpedia", "ASK"] }
+              ]
+            }
+          ]
+        },
+        {
+          id: "plongements",
+          titre: "Plongements et RAG",
+          recherche: "Chercher (ex. TransE, MRR, pré-filtrage)…",
+          resume: "Le TD8, au programme du final 2027 d'après les notes de TD : représenter un graphe, TransE, DistMult et ComplEx, MR, MRR et Hits@k, RAG contraint par le graphe, monde ouvert ou fermé.",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : toutes les formules et la méthode de calcul, sans rien d'autre.",
+              items: [
+                { type: "fiche", titre: "Mémo plongements et RAG", resume: "Matrice d'adjacence ou triplets, TransE et distance L1, DistMult, ComplEx, rang, MR, MRR, Hits@k, taux de violation, post- et pré-filtrage, réponses OWL, ASK, LLM.", src: "/ai11/plongements/exercices/memo-plongements-rag.md", tags: ["mémo", "formules"] }
+              ]
+            },
+            {
+              titre: "1 · Le TD8 corrigé",
+              resume: "Les cinq exercices du TD8 dans l'ordre, chaque calcul détaillé.",
+              items: [
+                { type: "exercice", titre: "Ex 1 : représentations et TransE", resume: "Graphe orienté, matrice d'adjacence, liste de triplets, pourquoi Wikidata n'est pas une matrice, Alice habite Paris ou Lyon, TransE et la symétrie.", src: "/ai11/plongements/exercices/pg01-representations-transe.md", tags: ["TD8", "TransE"] },
+                { type: "exercice", titre: "Ex 2 : DistMult et métriques", resume: "Score DistMult d'Alice et Bob, pourquoi il est symétrique, ComplEx, rang de Bananes, MR = 3 et MRR = 23/45.", src: "/ai11/plongements/exercices/pg02-distmult-metriques.md", tags: ["TD8", "DistMult", "MRR"] },
+                { type: "exercice", titre: "Ex 3 : RAG contraint par le graphe", resume: "Cosinus et top 3, UV admissibles d'Alice et Bob, Hits@k, MRR, taux de violation, requête SPARQL d'admissibilité, post- ou pré-filtrage, Marie à l'UTC, KGE ou texte.", src: "/ai11/plongements/exercices/pg03-rag-contraint.md", tags: ["TD8", "RAG", "SPARQL"] }
+              ]
+            },
+            {
+              titre: "2 · Nouveaux chiffres",
+              resume: "Les mêmes questions avec d'autres valeurs, pour vérifier que la méthode est acquise.",
+              items: [
+                { type: "exercice", titre: "Ex 4 : entraînement chiffré", resume: "Six petits calculs inédits : TransE en L1 et L2, DistMult, classement, MRR et Hits@3, cosinus et taux de violation, pré-filtrage.", src: "/ai11/plongements/exercices/pg04-entrainement.md", tags: ["drill", "calculs"] }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 };
