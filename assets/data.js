@@ -135,13 +135,44 @@ window.SITE = {
               ]
             }
           ]
+        },
+        {
+          id: "pl",
+          titre: "PL / PLNE (modélisation)",
+          resume: "Copie 2 : modéliser en programmation linéaire. Méthode du prof (variables, objectif, contraintes, domaine), exercices du poly corrigés et exercices des finaux A16 à A25.",
+          recherche: "Chercher (ex. min max, bin packing, A18)…",
+          groupes: [
+            {
+              titre: "Vue d'ensemble",
+              resume: "Commence ici : les 4 étapes, comment choisir min ou max, et les astuces de linéarisation.",
+              items: [
+                { type: "fiche", titre: "Méthode PL : modéliser comme le prof", resume: "Format de la copie 2 (30 min, question générale + spécifique), les 4 étapes en couleur, min ou max, min max, valeur absolue, big-M, forme standard, classiques.", src: "/ai09/pl/fiches/methode-pl.md", tags: ["méthode", "par cœur"] }
+              ]
+            },
+            {
+              titre: "1 · Exercices du poly",
+              resume: "Chapitre 1 (forme standard, allocation de ressources, planification) et chapitre 2 (flots, ordonnancement, exercices supplémentaires).",
+              items: [
+                { type: "exercice", titre: "Chapitre 1 : forme standard et premiers modèles", resume: "Production A/B, forme standard, problème non borné, |x|, linéaire par morceaux, alliage, pièces, heures sup (et si c < b ?).", src: "/ai09/pl/exercices/ch1-exercices.md", tags: ["forme standard", "heures sup"] },
+                { type: "exercice", titre: "Chapitre 2 : questions du cours", resume: "Centre de gravité, flot max de coût min, plus court chemin, papiers peints Tapisall, retard total et nombre de retards.", src: "/ai09/pl/exercices/ch2-cours.md", tags: ["flots", "big-M"] },
+                { type: "exercice", titre: "Exercices supplémentaires (§2.4)", resume: "Cafétéria, fonderie, wagons (min max), disquettes (bin packing), caméras, barges, colis, transport combiné. Tes corrections au propre.", src: "/ai09/pl/exercices/ch2-additionnels.md", tags: ["min max", "bin packing"] }
+              ]
+            },
+            {
+              titre: "2 · Exercices des finaux",
+              resume: "Tombés en copie 2, corrigés pas à pas avec les solutions numériques vérifiées au solveur.",
+              items: [
+                { type: "exercice", titre: "Affectation, partition, couverture (A25, A23, P19)", resume: "Affectation employés / tâches, partition équitable, couverture à 2 éléments, bin packing et sac à dos, ensemble intersectant.", src: "/ai09/pl/exercices/annales-affectation-couverture.md", tags: ["A25", "A23", "P19"] },
+                { type: "exercice", titre: "Planification et ordonnancement (A18, A16, A21)", resume: "Rotation d'ingénieurs + heures sup moins chères (la question spécifique du prof), location d'avions, 3 tâches avec disjonction.", src: "/ai09/pl/exercices/annales-planification-ordonnancement.md", tags: ["A18", "A16", "A21"] }
+              ]
+            }
+          ]
         }
         /*
          * Prochaine section : copier le bloc ci-dessus, changer id / titre / resume,
          * puis ajouter la page dans tools/pages.py (ou copier /ai09/ppc/index.html).
          */
-      ],
-      prochaine: "PLNE, à ajouter quand elle sera vue en cours."
+      ]
     },
     {
       id: "ai30",
