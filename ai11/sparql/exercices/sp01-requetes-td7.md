@@ -1,6 +1,6 @@
 # Ex 1 : requêtes du TD7 (UTC, Ballon d'Or, Ligue)
 
-Le TD SPARQL / SWRL (TD6 sur Moodle, TD7 dans le document). Corrigé officiel repris, avec les corrections nécessaires et les notes de Maxime. Écris chaque requête sur papier avant d'ouvrir.
+Le TD SPARQL / SWRL (TD6 sur Moodle, TD7 dans le document). Corrigé officiel repris, avec les corrections nécessaires et les notes de TD. Écris chaque requête sur papier avant d'ouvrir.
 
 Préfixes communs : `rdf:`, `rdfs:`, `owl:`, `xsd:` (voir le mémo).
 
@@ -76,7 +76,7 @@ Personne(?x) ^ enseigne(?x, ?y) ^ UV(?y) -> Professeur(?x)
 Remarques :
 - Le corrigé écrit chaque triplet en entier, `;` donne la même chose en plus court.
 - `COUNT(DISTINCT …)` évite de compter deux fois un étudiant s'il y a plusieurs chemins.
-- Dans l'ontologie du TD, la classe Personne n'existe pas (le schéma de Maxime a Étudiant et Professeur « is-a » Personne) : sans elle, `Personne(?x)` ne correspond à rien. Dans ce fichier, la règle s'écrirait `enseigne(?x, ?y) ^ UV(?y) -> Professeur(?x)`.
+- Dans l'ontologie du TD, la classe Personne n'existe pas (le schéma des notes de TD a Étudiant et Professeur « is-a » Personne) : sans elle, `Personne(?x)` ne correspond à rien. Dans ce fichier, la règle s'écrirait `enseigne(?x, ?y) ^ UV(?y) -> Professeur(?x)`.
 
 </details>
 
@@ -200,6 +200,6 @@ SELECT ?match ?buts WHERE {
 
 Corrections du corrigé officiel :
 - 4 : il prend tous les `ligue:Match`, donc aussi les matchs joués (un MatchJoué est un Match). « À venir » exige d'**exclure** les matchs joués : `FILTER NOT EXISTS`. Il utilise aussi `ligue:ÉquipeHôte`, qui n'existe pas dans le fichier : c'est `ligue:EquipeVisiteuse`.
-- 5 : le OPTIONAL de Maxime et du corrigé garde les matchs dont le score n'est pas saisi ; si l'on veut le **total** : `SELECT (SUM(?buts) AS ?total)` sans OPTIONAL.
+- 5 : le OPTIONAL des notes de TD et du corrigé garde les matchs dont le score n'est pas saisi ; si l'on veut le **total** : `SELECT (SUM(?buts) AS ?total)` sans OPTIONAL.
 
 </details>

@@ -7,7 +7,7 @@
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: "DejaVu Sans Condensed", "Liberation Sans Narrow", "Arial Narrow", sans-serif; font-size: 7.5pt; line-height: 1.2; color: #111; }
+body { font-family: Carlito, Calibri, "DejaVu Sans Condensed", "Liberation Sans Narrow", "Arial Narrow", sans-serif; font-size: 7.6pt; line-height: 1.17; color: #111; }
 .page { width: 210mm; height: 297mm; padding: 5mm 5.5mm 4mm; overflow: hidden; page-break-after: always; position: relative; }
 .page:last-child { page-break-after: auto; }
 .cols { column-count: 3; column-gap: 3.2mm; column-rule: 0.3pt solid #bbb; height: 280mm; column-fill: auto; }
@@ -19,8 +19,8 @@ p { margin: 0.4mm 0; }
 ul { margin: 0.3mm 0 0.6mm; padding-left: 3mm; }
 li { margin: 0.15mm 0; }
 code, pre, .m { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 6.6pt; }
-pre { margin: 0.5mm 0; padding: 0.7mm 1mm; background: #f3f3f3; border: 0.3pt solid #ccc; white-space: pre-wrap; break-inside: avoid; line-height: 1.15; }
-table { border-collapse: collapse; width: 100%; margin: 0.5mm 0 0.8mm; break-inside: avoid; }
+pre { margin: 0.5mm 0; padding: 0.7mm 1mm; background: #f3f3f3; border: 0.3pt solid #ccc; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: auto; line-height: 1.15; }
+table { border-collapse: collapse; width: 100%; margin: 0.5mm 0 0.8mm; break-inside: auto; }
 th, td { border: 0.3pt solid #aaa; padding: 0.25mm 0.6mm; vertical-align: top; text-align: left; }
 th { background: #eee; font-weight: bold; }
 .warn { background: #fff2cc; border-left: 1.6pt solid #d97706; padding: 0.5mm 1mm; margin: 0.6mm 0; break-inside: avoid; }
@@ -36,16 +36,16 @@ b, strong { font-weight: bold; }
 <h1>AI11 · Fiche recto verso <span>RECTO : vocabulaire · RDF · RDF/XML · RDFS · méthode</span></h1>
 <div class="cols">
 
-<h2>1 · Vocabulaire (fiche de Maxime)</h2>
+<h2>1 · Vocabulaire</h2>
 <ul>
 <li><b>Classe</b> : catégorie qui regroupe des éléments ayant des caractéristiques communes (Voiture). Une classe ≠ un individu.</li>
 <li><b>Propriété</b> : caractéristique ou relation qui décrit une classe ou un individu (vitesse, couleur, propriétaire).</li>
-<li><b>Instance / individu</b> : élément concret qui appartient à une classe (Clio de Marc).</li>
+<li><b>Instance / individu</b> : élément concret qui appartient à une classe (la voiture v1 de e1).</li>
 <li><b>Signature</b> d'une propriété = (domaine, co-domaine) ; co-domaine = classe ou type de données (xsd:int, xsd:string, xsd:date…).</li>
 <li><b>Littéral</b> : valeur brute (texte, nombre, date), sans URI, ne peut pas avoir de propriétés : <b>jamais sujet</b>. Typé : <code>"25"^^xsd:integer</code>, <code>"2025-01-09T14:00:00"^^xsd:dateTime</code> ; langue : <code>"Lillois"@fr</code>.</li>
 <li><b>URI</b> : identifiant unique d'une ressource ; URL = URI qui donne aussi l'adresse d'accès.</li>
 <li><b>RDF</b> : décrit les <b>données</b> (triplets, graphe). <b>RDFS</b> : décrit le <b>vocabulaire</b> (classes, propriétés, hiérarchies, domain, range). <b>OWL</b> : ontologies expressives (restrictions, cardinalités, caractéristiques).</li>
-<li><b>TBox</b> = vocabulaire (classes, propriétés, axiomes : Enseignant ⊑ Personne). <b>ABox</b> = assertions sur les individus (Marie : Enseignant).</li>
+<li><b>TBox</b> = vocabulaire (classes, propriétés, axiomes : Enseignant ⊑ Personne). <b>ABox</b> = assertions sur les individus (e2 : Enseignant).</li>
 </ul>
 
 <h2>2 · Texte → triplets</h2>
@@ -55,15 +55,15 @@ b, strong { font-weight: bold; }
 <li>Chaque individu nommé → <code>rdf:type</code> vers sa classe. Chaque valeur → littéral typé.</li>
 <li>Une chose non nommée (« un billet », « une adresse ») → <b>nœud blanc</b> <code>_:b</code>.</li>
 <li>Relation à qualifier (date, lieu, heure d'une participation, croyance, source) → nœud intermédiaire ou <b>réification</b>.</li>
-<li>Plusieurs valeurs = plusieurs triplets (Jean maîtriseLangue FR, Jean maîtriseLangue EN).</li>
+<li>Plusieurs valeurs = plusieurs triplets (g1 maîtriseLangue FR, g1 maîtriseLangue EN).</li>
 <li>Conventions : classes en Majuscule, propriétés en camelCase (aDate, connaîtLangue), individus Prénom_Nom.</li>
 </ul>
 <h3>Réification (forme du TD)</h3>
 <pre>_:x rdf:type      rdf:Statement .
-_:x rdf:subject   ex:Marc .
+_:x rdf:subject   ex:e1 .  
 _:x rdf:predicate ex:possède .
-_:x rdf:object    ex:Clio .
-ex:Anne ex:affirme _:x .      # qui dit quoi</pre>
+_:x rdf:object    ex:v1 .  
+ex:e3 ex:affirme   _:x .      # qui dit quoi</pre>
 <p>Le triplet réifié <b>n'est pas affirmé</b> ; on peut décrire la déclaration (date, source, auteur).</p>
 <h3>Graphe RDF</h3>
 <ul>
@@ -95,10 +95,10 @@ ex:Anne ex:affirme _:x .      # qui dit quoi</pre>
    &lt;rdfs:range rdf:resource="&amp;xsd;integer"/&gt;
  &lt;/rdf:Property&gt;
 
- &lt;Etudiant rdf:ID="Marie"&gt;       &lt;!-- = rdf:type --&gt;
+ &lt;Etudiant rdf:ID="e2"&gt;          &lt;!-- = rdf:type --&gt;
    &lt;inscrit rdf:resource="#AI11"/&gt;
    &lt;age rdf:datatype="&amp;xsd;integer"&gt;21&lt;/age&gt;
-   &lt;foaf:name xml:lang="fr"&gt;Marie&lt;/foaf:name&gt;
+   &lt;foaf:name xml:lang="fr"&gt;Etudiante 2&lt;/foaf:name&gt;
  &lt;/Etudiant&gt;
 &lt;/rdf:RDF&gt;</pre>
 <table>
@@ -111,7 +111,7 @@ ex:Anne ex:affirme _:x .      # qui dit quoi</pre>
 <tr><td><code>rdf:parseType="Collection"</code></td><td>liste fermée (unionOf, oneOf…)</td></tr>
 <tr><td><code>rdf:nodeID="b1"</code></td><td>nœud blanc réutilisable</td></tr>
 </table>
-<div class="warn">Lire un fichier : <code>&lt;Description rdf:about=A&gt;&lt;p rdf:resource=B/&gt;</code> → triplet (A, p, B). Une balise typée <code>&lt;Etudiant rdf:ID="Marie"&gt;</code> = (Marie, rdf:type, Etudiant). Repérer les erreurs : <code>owl:subClassOf</code> n'existe pas (rdfs:subClassOf), espace dans l'URI, préfixe dans un attribut, <code>xsd:String</code> (minuscule : string), littéral en sujet.</div>
+<div class="warn">Lire un fichier : <code>&lt;Description rdf:about=A&gt;&lt;p rdf:resource=B/&gt;</code> → triplet (A, p, B). Une balise typée <code>&lt;Etudiant rdf:ID="e2"&gt;</code> = (e2, rdf:type, Etudiant). Repérer les erreurs : <code>owl:subClassOf</code> n'existe pas (rdfs:subClassOf), espace dans l'URI, préfixe dans un attribut, <code>xsd:String</code> (minuscule : string), littéral en sujet.</div>
 
 <h3>Conteneurs</h3>
 <ul>
@@ -164,6 +164,20 @@ ex:Anne ex:affirme _:x .      # qui dit quoi</pre>
 <li><b>Vocabulaire contrôlé</b> : liste de termes normalisés (thésaurus SKOS : prefLabel, broader, narrower ; Dublin Core, FOAF, schema.org).</li>
 </ul>
 
+
+<h2>7b · Cours : compléments tirés des annales (A18 → A24)</h2>
+<table><tr><th>Niveau DIKW</th><th>Exemple (température)</th></tr>
+<tr><td>Donnée : fait brut</td><td>« 39,2 »</td></tr>
+<tr><td>Information : Qui ? Quoi ? Où ? Quand ?</td><td>« le patient a 39,2 °C ce matin »</td></tr>
+<tr><td>Connaissance : Comment ? Pourquoi ?</td><td>« &gt; 38 °C = fièvre → antipyrétique »</td></tr>
+<tr><td>Sagesse : quoi faire de mieux</td><td>organiser un dépistage préventif</td></tr></table>
+<ul>
+<li><b>KM, enjeux</b> : ne pas perdre les savoirs (départs, turnover), ne pas réinventer la roue, capitaliser les REX, innover. <b>Complexe</b> : connaissance tacite, liée à l'individu et au contexte, dispersée ; partage = culture (confiance, pouvoir), pas qu'un outil. <b>Rôle de l'organisation</b> : engagement de la direction, lieux et temps de partage (communautés de pratique), outils, reconnaissance, organisation apprenante.</li>
+<li><b>1<sup>re</sup> génération KM</b> (1990–2000) : codification, stockage, outils (« stock »). <b>2<sup>e</sup></b> (2000+) : <b>création</b> de connaissances, processus sociaux, réseaux (« flux », apprentissage) ; complète la 1<sup>re</sup>. Ba (Nonaka &amp; Konno) : espace partagé de création.</li>
+<li><b>Pourquoi capitaliser</b> : favoriser croissance, transmission, conservation (Steels 1993) ; constituer un capital intellectuel réutilisable (O'Leary 1998).</li>
+<li><b>Représentation des connaissances</b> : sert à échanger, transmettre, traiter (support externe, forme transmissible et traitable). <b>2 étapes</b> : ① modèle conceptuel (niveau connaissance, Newell) ; ② formalisation / opérationnalisation (langage formel, inférence).</li>
+<li><b>SBC</b> : base de connaissances + moteur d'inférences. <b>Modèle conceptuel</b> = connaissances du domaine + de raisonnement ; rôle : intermédiaire expert ↔ programme, documente, facilite la maintenance (KADS).</li>
+</ul>
 </div>
 </div>
 
@@ -310,6 +324,15 @@ MatchJoué(?m) ^ ButsVisiteuse(?m, ?b) ^ swrlb:multiply(?s, ?b, 2)
   FILTER NOT EXISTS { ?e ex:aValide ?uv }
   FILTER NOT EXISTS { ?uv ex:aPourPrerequis+ ?p .
                       FILTER NOT EXISTS { ?e ex:aValide ?p } } }</pre>
+
+<h2>7b · Compléments de cours (suite)</h2>
+<ul>
+<li><b>Ontologie, à quoi ça sert</b> : vocabulaire commun non ambigu, interopérabilité, indexation et <b>annotation sémantique</b>, recherche par le sens, raisonnement (faits implicites, cohérence). Dans une mémoire organisationnelle : structurer, indexer, relier personnes/projets/docs.</li>
+<li><b>Web de documents</b> : HTML pour humains ; limites : présentation sans sens, mots-clés (synonymes, homonymes), silos, pas d'inférence. <b>Web de données</b> : données RDF identifiées par URI et liées, compréhensibles par les machines.</li>
+<li><b>DBpedia</b> : infobox Wikipédia extraites en RDF, SPARQL, centre du LOD (FR : INRIA + Culture). <b>GoodRelations</b> : vocabulaire e-commerce (produits, offres, prix), dans schema.org. <b>MEMORAe</b> (UTC) : mémoire organisationnelle fondée sur une ontologie, ressources indexées et partagées, sert tout le cycle KM. <b>Annotation sémantique</b> : métadonnées formelles pointant vers les concepts (URI) d'une ontologie.</li>
+<li><b>3 technos du web sémantique</b> : RDF (données), RDFS/OWL (vocabulaire, ontologie, inférence), SPARQL (requêtes) ; + SWRL, SKOS.</li>
+</ul>
+<div class="warn"><b>RDFS A21 (7 inférés)</b> : Man241 type Person · Woman297 creator Book812 · Woman297 type Person · Book812 type Document · Woman297 type Docteur · t217 type These · Man241 type Vehicule. <b>Lectures OWL</b> : Femme ⊓ ∃aEnfant.Personne = mère ; Personne ⊓ ∃aParent.{M1} = enfant de M1 ; Personne ⊓ ∀aAnimal.Chien = tous ses animaux sont des chiens (vrai sans animal) ; Enseignant ⊓ Chercheur = enseignant-chercheur. A23 : localisé-à transitive, nombre_courrier fonctionnelle, owl:inverseOf symétrique.</div>
 
 </div>
 </div>

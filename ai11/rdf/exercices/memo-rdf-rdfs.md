@@ -1,10 +1,10 @@
 # Mémo RDF et RDFS
 
-Tout ce qu'il faut pour la partie 2 du final : modéliser un texte, dessiner le graphe, écrire et lire du RDF/XML, inférer avec RDFS. Les définitions viennent de la fiche de Maxime et du CM03.
+Tout ce qu'il faut pour la partie 2 du final : modéliser un texte, dessiner le graphe, écrire et lire du RDF/XML, inférer avec RDFS. Les définitions viennent des notes de TD et du CM03.
 
 ## 1 · Le vocabulaire de base
 
-| Mot | Définition (fiche de Maxime) | Exemple |
+| Mot | Définition | Exemple |
 | --- | --- | --- |
 | **Classe** | catégorie qui regroupe des éléments ayant des caractéristiques communes | Voiture |
 | **Propriété** | information qui décrit une classe ou ses éléments | couleur, marque, modèle |
@@ -47,7 +47,7 @@ Triplets **explicites** (dits par le texte) et **implicites** (types que l'on aj
 
 ## 5 · RDF/XML : le squelette
 
-Structure du fichier (fiche de Maxime) : 0. `rdf:RDF`, 1. déclarations, 2. classes, 3. propriétés, 4. individus.
+Structure du fichier : 0. `rdf:RDF`, 1. déclarations, 2. classes, 3. propriétés, 4. individus.
 
 ```xml
 <?xml version="1.0"?>
@@ -101,7 +101,7 @@ _:v        rdf:type    ex:Voiture .
 _:v        ex:couleur  "rouge" .
 ```
 
-**Réification** (fiche de Maxime) : représenter un triplet comme une ressource pour pouvoir en parler. On crée une ressource x de type `rdf:Statement` et on décrit ses trois composants. Usage : ajouter une affirmation sur l'affirmation elle-même (qui l'a dit, quand, avec quelle certitude).
+**Réification** : représenter un triplet comme une ressource pour pouvoir en parler. On crée une ressource x de type `rdf:Statement` et on décrit ses trois composants. Usage : ajouter une affirmation sur l'affirmation elle-même (qui l'a dit, quand, avec quelle certitude).
 
 ```
 ex:Jean  ex:croit       _:x .

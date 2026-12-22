@@ -1,6 +1,6 @@
 # Mémo plongements de graphes et RAG
 
-Le dernier chapitre (TD8), annoncé au final dans les notes de Maxime : « RDF RDFS, Ontologie, requête règle, **plongement/rag** ». Ce sont des **calculs à la main** : pose chaque étape, le barème suit les étapes.
+Le dernier chapitre (TD8), annoncé au final d'après les notes de TD : « RDF RDFS, Ontologie, requête règle, **plongement/rag** ». Ce sont des **calculs à la main** : pose chaque étape, le barème suit les étapes.
 
 ## 1 · Représenter un graphe
 

@@ -1,6 +1,6 @@
 # Cartographie des annales AI11 (ex-IA03)
 
-J'ai relu les six sujets (A18, A19, A21, A22, A23, A24), le corrigé intégré au PDF A24, les corrigés Moodle des TD et les notes de TD d'Alae, Jean et Maxime. Cette fiche dit ce qui tombe, combien ça rapporte et dans quel ordre réviser.
+J'ai relu les six sujets (A18, A19, A21, A22, A23, A24), le corrigé intégré au PDF A24, les corrigés Moodle des TD et des notes de TD d'étudiants. Cette fiche dit ce qui tombe, combien ça rapporte et dans quel ordre réviser.
 
 ## Format de l'épreuve
 
@@ -56,7 +56,7 @@ Pour le final de janvier 2027, tu m'as dit qu'**une feuille recto verso est auto
 
 ## Ce qui est attendu en 2027
 
-Dans ses notes du TD8, Maxime a noté ce que l'enseignant a annoncé pour l'examen : **RDF / RDFS, ontologie, requête et règle, plongement / RAG**. Le TD8 (plongements de graphes et RAG) n'a jamais été évalué en final : attends-toi à un exercice de calcul (TransE, DistMult, MRR, Hits@k) ou de raisonnement (pré-filtrage SPARQL, monde ouvert). Tout est dans la section [Plongements et RAG](/ai11/plongements).
+D'après les notes du TD8, l'enseignant a annoncé pour l'examen : **RDF / RDFS, ontologie, requête et règle, plongement / RAG**. Le TD8 (plongements de graphes et RAG) n'a jamais été évalué en final : attends-toi à un exercice de calcul (TransE, DistMult, MRR, Hits@k) ou de raisonnement (pré-filtrage SPARQL, monde ouvert). Tout est dans la section [Plongements et RAG](/ai11/plongements).
 
 ## Erreurs dans les corrigés officiels
 
@@ -66,7 +66,7 @@ Le PDF A24 contient un corrigé, et Moodle ceux des TD. Ils ont des erreurs qu'u
 - **A24, partie 2** : `reserve` a pour domaine `Touriste` et `connaîtLangue` aussi, alors qu'Alice (visiteuse) réserve et connaît le français : RDFS en déduit qu'Alice est une touriste.
 - **A24, partie 3** : `organise` déclarée fonctionnelle (un guide ne pourrait organiser qu'une visite de toute sa vie) ; `VisiteGuidée SubClassOf organise exactly 1 Guide` est écrit à l'envers.
 - **A24, partie 4** : la règle b a une variable `?visite` qui n'apparaît que dans la conclusion (règle non sûre), la règle c utilise `NOT`, qui n'existe pas en SWRL.
-- **TD7, score doublé** : la règle utilise `?butsHôte` sans l'avoir liée. La version de Maxime est la bonne.
+- **TD7, score doublé** : la règle utilise `?butsHôte` sans l'avoir liée. La version corrigée des notes de TD est la bonne.
 
 ## Ordre de révision conseillé
 

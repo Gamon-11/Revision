@@ -288,3 +288,15 @@ footer.foot{margin:56px 0 0;padding:24px 0 max(40px,env(safe-area-inset-bottom,0
 .adm-tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper-2);color:var(--muted)}
 .adm-badge{background:var(--again);color:#fff;border-radius:999px;font-size:.8rem;padding:1px 9px}
 .adm-bloc h2 .count{font-family:var(--font-body);font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:400}
+
+/* Encadré « Fiche A4 » en haut de chaque page d'UV */
+.fiche-a4{display:flex;align-items:center;gap:14px;margin:0 0 28px;padding:14px 18px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--fiche);border-radius:var(--radius);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:border-color .15s ease}
+.fiche-a4-ico{flex:none;width:44px;height:52px;border-radius:6px;background:var(--fiche-soft);color:var(--fiche);display:grid;place-items:center;font-family:var(--font-mono);font-size:.78rem;font-weight:600}
+.fiche-a4-txt{display:flex;flex-direction:column;min-width:0}
+.fiche-a4-txt strong{font-family:var(--font-display);font-size:1.05rem}
+.fiche-a4-txt small{color:var(--muted);font-size:.88rem;line-height:1.45}
+.fiche-a4-go{flex:none;margin-left:auto;font-weight:600;font-size:.9rem;color:var(--accent);white-space:nowrap}
+.fiche-a4-go::after{content:" →"}
+@media (hover:hover){.fiche-a4:hover{border-color:var(--fiche)}}
+@media (max-width:560px){.fiche-a4-go{display:none}}
+@media print{.fiche-a4{display:none}}

@@ -30,7 +30,7 @@ LIMIT 10
 | Mot-clé | Rôle | Exemple |
 | --- | --- | --- |
 | `a` | raccourci de `rdf:type` | `?x a ex:Match` |
-| `;` | même sujet, autre prédicat (astuce de Maxime : « pour garder le sujet ») | `?m a ex:Match ; ex:locale ?e .` |
+| `;` | même sujet, autre prédicat (astuce : « pour garder le sujet ») | `?m a ex:Match ; ex:locale ?e .` |
 | `,` | même sujet et prédicat, autre objet | `?x ex:parle ex:FR, ex:EN .` |
 | `DISTINCT` | supprime les doublons | `SELECT DISTINCT ?x` |
 | `OPTIONAL { }` | ajoute l'info **si elle existe**, sans éliminer la ligne | `OPTIONAL { ?a ex:annee ?an }` |
@@ -56,7 +56,7 @@ LIMIT 10
 - **OPTIONAL** pour « s'il est disponible » (A22, A23) : sans OPTIONAL, les lignes sans valeur disparaissent. Et ajoute la variable au `SELECT`.
 - **NOT EXISTS / MINUS** raisonnent en **monde fermé** sur les données présentes : c'est la seule négation disponible (pas en SWRL).
 - `rdfs:subClassOf` ne donne que les sous-classes **directes** ; `rdfs:subClassOf*` (ou `+`) toutes les sous-classes, à toutes les profondeurs (`*` inclut la classe elle-même).
-- `GROUP BY` regroupe les lignes qui ont la même valeur (Maxime : « renvoie la liste des classes, chacune une seule fois ») ; toute variable du SELECT doit être dans le GROUP BY ou dans un agrégat.
+- `GROUP BY` regroupe les lignes qui ont la même valeur (« renvoie la liste des classes, chacune une seule fois ») ; toute variable du SELECT doit être dans le GROUP BY ou dans un agrégat.
 - SPARQL **n'infère rien** tout seul : `?x a ex:Personne` ne trouve pas un Étudiant si `Etudiant ⊑ Personne` n'a pas été matérialisé par un raisonneur. Pour être sûr : `?x a/rdfs:subClassOf* ex:Personne`.
 - Le sens des propriétés : vérifie le domaine. `?prof ex:enseigne ?uv`, pas `?uv ex:enseigne ?prof`.
 
@@ -90,7 +90,7 @@ Builtins utiles : `swrlb:greaterThan`, `lessThan`, `equal`, `notEqual`, `add(?r,
 - **pas de création d'individu** : une règle ne peut pas inventer une nouvelle visite ;
 - elle ne peut pas exprimer « pour tous les prérequis » (quantification universelle) : il faut SPARQL avec `FILTER NOT EXISTS` (TD8).
 
-Exemple qui croise tout (TD7, version corrigée de Maxime) :
+Exemple qui croise tout (TD7, version corrigée) :
 
 ```
 MatchJoué(?m) ^ ButsVisiteuse(?m, ?b) ^ swrlb:multiply(?s, ?b, 2)

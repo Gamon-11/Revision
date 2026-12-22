@@ -301,7 +301,7 @@ func (s *Server) vote(w http.ResponseWriter, r *http.Request) {
 <div class="box"><h2>Formules et cas d'appariement</h2>
 <p><b>Mixte 2×2</b> (gains a<sub>ij</sub> de A, b<sub>ij</sub> de B, p = P(A ligne 1), q = P(B col. 1)) : q* = (a<sub>22</sub> − a<sub>12</sub>) / (a<sub>11</sub> − a<sub>12</sub> − a<sub>21</sub> + a<sub>22</sub>) ; p* = (b<sub>22</sub> − b<sub>21</sub>) / (b<sub>11</sub> − b<sub>12</sub> − b<sub>21</sub> + b<sub>22</sub>). Valable si 0 &lt; p*, q* &lt; 1.</p>
 <p><b>TTC A24</b> (départ BQ-IA02, CG-ML01, JBL-NF92, JPB-SY02, SL-SY09) : tour 1, cycle SL ⇄ JBL ⇒ SL NF92, JBL SY09 ; tour 2, CG se pointe lui-même ⇒ garde ML01 ; tour 3, BQ ⇄ JPB ⇒ BQ SY02, JPB IA02. Final : <b>BQ SY02, CG ML01, JBL SY09, JPB IA02, SL NF92</b>.</p>
-<p><b>Bar à chats A23</b> : Alice-Bichou, Bob-Groucha, David-Azraël, Charlie seule ⇒ pas parfait (4 clients, 3 chats) ; <b>instable</b> : (Charlie, Azraël) bloquante (Charlie préfère Azraël à rien, Azraël préfère Charlie à David).</p></div>
+<p><b>Bar à chats A23</b> : client A-Bichou, client B-Groucha, client D-Azraël, client C seul ⇒ pas parfait (4 clients, 3 chats) ; <b>instable</b> : (C, Azraël) bloquante (C préfère Azraël à rien, Azraël préfère C à D).</p></div>
 
 <div class="box"><h2>Formules de pouvoir · recul</h2>
 <p><b>Shapley</b> : φ<sub>i</sub> = Σ<sub>S ∌ i</sub> |S|! (n − |S| − 1)! / n! · [v(S ∪ {i}) − v(S)] (v = 1 si gagnante). <b>Banzhaf</b> brut : η<sub>i</sub> / 2<sup>n−1</sup> (probabilité d'être décisif) ; normalisé : η<sub>i</sub> / Σ η.</p>

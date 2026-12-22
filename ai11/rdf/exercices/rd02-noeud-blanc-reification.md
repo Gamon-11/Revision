@@ -55,7 +55,7 @@ Deux affirmations imbriquées : Jean croit [Pascale veut [Pascale voir Jean]]. �
 | _:y | rdf:predicate | ex:voir |
 | _:y | rdf:object | ex:Jean |
 
-C'est exactement la version des notes de Maxime. Graphe : Jean → x (croit) ; x → Statement, Pascale, veut, y par les quatre arcs rdf:type, rdf:subject, rdf:predicate, rdf:object ; y → Statement, Pascale, voir, Jean. Il y a un **cycle** (Jean apparaît au début et à la fin) : c'est normal.
+C'est exactement la version des notes de TD. Graphe : Jean → x (croit) ; x → Statement, Pascale, veut, y par les quatre arcs rdf:type, rdf:subject, rdf:predicate, rdf:object ; y → Statement, Pascale, voir, Jean. Il y a un **cycle** (Jean apparaît au début et à la fin) : c'est normal.
 
 **Le piège** : écrire `ex:Pascale ex:veut ex:voir` ou `ex:Pascale ex:veutVoir ex:Jean` affirme que Pascale veut voir Jean, alors que c'est seulement ce que **Jean croit**. La réification n'affirme pas le triplet décrit.
 

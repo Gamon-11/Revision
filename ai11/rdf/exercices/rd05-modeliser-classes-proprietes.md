@@ -68,9 +68,9 @@ Donnez classes, propriétés (avec signature) et instances. Combien d'instances 
 
 **Instances** : CIO (Organisation), Pierre de Coubertin (Personne), Jeux olympiques (Événement), JO 2024 (Édition), Paris (Ville), Natation (Discipline), 100 m dos F et 100 m dos M (Épreuve), La Défense Arena (Lieu), 16 athlètes, les nations et les équipes.
 
-**Personne** : 17 instances si Athlète ⊑ Personne (16 athlètes + Coubertin), 1 sinon. C'est la question que Maxime s'est posée dans ses notes : déclare Athlète sous-classe de Personne, c'est plus juste et ça permet de donner `nom` à Personne une seule fois.
+**Personne** : 17 instances si Athlète ⊑ Personne (16 athlètes + Coubertin), 1 sinon. C'est une question qui revient dans les notes de TD : déclare Athlète sous-classe de Personne, c'est plus juste et ça permet de donner `nom` à Personne une seule fois.
 
-Astuce des notes de Jean : une fois qu'on a mis des individus dedans, « ce n'est plus une ontologie, c'est une base de connaissances ».
+Astuce des notes de TD : une fois qu'on a mis des individus dedans, « ce n'est plus une ontologie, c'est une base de connaissances ».
 
 </details>
 
