@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>AI09 (RO06) · Fiche A4 recto verso (PPC, PLNE, tournées)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{--c:#8b3a1f}
+@page { size: A4 portrait; margin: 0; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Carlito,Calibri,"Liberation Sans Narrow","Arial Narrow","Liberation Sans",Arial,sans-serif;
+ font-size:7.1pt;line-height:1.15;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:4.5mm 4.5mm 3.5mm;overflow:hidden;break-after:page;page-break-after:always;
+ display:flex;flex-direction:column;position:relative;background:#fff}
+.page:last-child{break-after:auto;page-break-after:auto}
+.head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.3pt solid var(--c);margin-bottom:1.3mm;padding-bottom:.4mm}
+.head h1{font-size:10pt;margin:0;color:var(--c)}
+.head .meta{font-size:6.3pt;color:#444}
+.cols{flex:1;min-height:0;column-count:3;column-gap:2.2mm;column-fill:auto}
+.cols.c2{column-count:2}
+.box{break-inside:avoid;border:.6pt solid #9a9a9a;border-radius:1.1mm;margin:0 0 1.4mm;padding:.6mm 1.1mm .8mm}
+.box.split{break-inside:auto}
+.box h2{font-size:7.1pt;margin:-.6mm -1.1mm .7mm;padding:.45mm 1.1mm;background:var(--c);color:#fff;border-radius:.9mm .9mm 0 0;line-height:1.15}
+.box h3{font-size:6.7pt;margin:.7mm 0 .2mm;color:var(--c)}
+p{margin:.25mm 0}
+ul,ol{margin:.2mm 0;padding-left:3.2mm} li{margin:0 0 .1mm}
+table{border-collapse:collapse;width:100%;margin:.4mm 0}
+th,td{border:.4pt solid #b5b5b5;padding:.15mm .5mm;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:#eee;font-weight:bold}
+code,pre,.m{font-family:"Liberation Mono","DejaVu Sans Mono",monospace;font-size:5.9pt}
+pre{overflow-wrap:anywhere;margin:.4mm 0;background:#f2f2f2;border-left:1pt solid var(--c);padding:.4mm .7mm;white-space:pre-wrap;line-height:1.12}
+.k{color:var(--c);font-weight:bold}
+.warn{background:#fff3e0;border-left:1.2pt solid #e65100;padding:.3mm .8mm;margin:.4mm 0}
+.ex{background:#f4f8f2;border-left:1.2pt solid #558b2f;padding:.3mm .8mm;margin:.4mm 0}
+.small{font-size:5.9pt}
+.foot{position:absolute;bottom:1.2mm;right:4.5mm;font-size:5.5pt;color:#777}
+hr{border:0;border-top:.4pt dashed #aaa;margin:.6mm 0}
+@media screen{
+ body{background:#8a8a8a;padding:8mm 0}
+ .page{margin:0 auto 8mm;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+ .bar{max-width:210mm;margin:0 auto 4mm;color:#fff;font:13px system-ui,sans-serif}
+ .bar button{font:inherit;padding:4px 12px;cursor:pointer}
+}
+@media print{.bar{display:none}}
+</style></head>
+<body>
+<div class="bar">AI09 (RO06) · Fiche A4 recto verso (PPC, PLNE, tournées). Imprimer en A4, recto verso, échelle 100 % (sans « ajuster à la page »). <button onclick="window.print()">Imprimer</button></div>
+<!-- title:AI09 (RO06) · Fiche A4 recto verso (PPC, PLNE, tournées)|color:#8b3a1f -->
+<style>body{font-size:8.3pt}code,pre,.m{font-size:6.9pt}.small{font-size:7pt}.box h2{font-size:8.6pt}</style>
+<section class="page">
+<div class="head"><h1>AI09 · Recto : copie 1 PPC (GNU-Prolog) · copie 2 PL/PLNE</h1><span class="meta">Final 2 h · 1 feuille A4 R/V <b>manuscrite</b> · 3–4 exos de 4–6 pts, 1 copie par exo (sinon −1)</span></div>
+<div class="cols">
+
+<div class="box"><h2>Ce qui tombe (17 annales, A05 → A25)</h2>
+<table class="small"><tr><th>Copie</th><th>Sujet type</th></tr>
+<tr><td>1 · PPC (5 pts)</td><td>écrire le CSP <b>puis</b> le prédicat GNU-Prolog : sel et moutarde (A25, booléens), partition (A21, A23), couverture de sommets (P18, A18), ordo 2 machines (A16), Akari, tomographie, officiers d'Euler. La syntaxe est <b>rappelée</b> dans l'énoncé : les points sont dans le <b>modèle</b>.</td></tr>
+<tr><td>2 · PL (5 pts)</td><td>paramètres, variables, objectif, contraintes : affectation (A25), bin-packing (P18, P19), hitting set, ordonnancement, + « ajouter une contrainte… »</td></tr>
+<tr><td>3 · Tournées (8–10 pts)</td><td>VRP heuristique 6×, postier chinois 6×, preuves TSP 7×, Little 4×, Beasley 4×, Christofides 2×, PLNE TSP/TOP 2× (verso)</td></tr></table></div>
+
+<div class="box"><h2>Modéliser un CSP (X, D, C)</h2>
+<ol><li><b>Variables</b> : dire ce que chacune représente (« X<sub>i</sub> = ligne de la reine de la colonne i », « S<sub>i</sub> = 1 ssi i prend du sel »).</li>
+<li><b>Domaines</b> : D(X<sub>i</sub>) = {1..n}, {0,1} pour un choix oui/non.</li>
+<li><b>Contraintes</b> par familles, en maths <b>puis</b> en Prolog.</li></ol>
+<p>Bon modèle = petit espace de recherche (mettre du raisonnement dans le choix des variables : reines, 1 variable par colonne). Solution = affectation complète qui satisfait toutes les contraintes.</p>
+<pre>probleme(L) :-
+    L = [X1,X2,X3],
+    fd_domain(L, 1, 9),          % 1. domaines
+    fd_all_different(L),         % 2. contraintes
+    X1 + X2 #= X3,
+    fd_labeling(L).              % 3. recherche, TOUJOURS en dernier
+% optimisation : fd_minimize(fd_labeling(L), Cout) / fd_maximize(...)</pre></div>
+
+<div class="box"><h2>GNU-Prolog : l'essentiel</h2>
+<table><tr><td><code>#= #\= #&lt; #=&lt; #&gt; #&gt;=</code></td><td>arithmétique (<code>#=&lt;</code> et non <code>#&lt;=</code>) ; <code>#=#</code>… = consistance totale</td></tr>
+<tr><td><code>#&lt;=&gt; #\&lt;=&gt; #==&gt; #\ #\/ ## #/\</code></td><td>équiv., non-équiv., implique, non, ou, <b>xor</b>, et (réifiées : valent 0/1)</td></tr>
+<tr><td><code>fd_exactly(N,L,V)</code>, <code>fd_atmost</code>, <code>fd_atleast</code></td><td>N variables de L valent V</td></tr>
+<tr><td><code>fd_cardinality([C1..Cn],N)</code></td><td>N contraintes vraies</td></tr>
+<tr><td><code>fd_element(I,Liste,X)</code></td><td>X = I-ème entier (tableau de coûts)</td></tr>
+<tr><td><code>fd_element_var(I,Vars,X)</code></td><td>X = I-ème variable</td></tr>
+<tr><td><code>fd_relation(Tuples,Vars)</code></td><td>contrainte en extension</td></tr>
+<tr><td><code>fd_labeling(L,[variable_method(first_fail)])</code></td><td>heuristique « échec d'abord »</td></tr></table>
+<div class="warn"><code>is</code> calcule tout de suite, <code>#=</code> contraint ; <code>=</code> unifie. Variables FD ≥ 0 : comparer <code>X-I #\= Y-J</code> sans le stocker. Oublier <code>fd_labeling</code> = domaines réduits, pas de solution. Labeling avant les contraintes = générer-et-tester.</div></div>
+
+<div class="box"><h2>Patrons de modèles PPC</h2>
+<p><b>Booléens + logique (A25 sel/moutarde)</b> : S<sub>p</sub>, M<sub>p</sub> ∈ {0,1}. « p ne prend que du sel » ⇔ <code>S #= 1 #/\ M #= 0</code> · « un seul des deux » ⇔ <code>S + M #= 1</code> · « ni l'un ni l'autre » ⇔ <code>S + M #= 0</code> · « les deux » ⇔ <code>S + M #= 2</code> · « p prend du sel <b>si et seulement si</b> A » ⇔ <code>Sp #&lt;=&gt; (A)</code> · « ou bien … ou bien » exclusif ⇔ <code>##</code> (inclusif <code>#\/</code>).</p>
+<pre>sel_et_moutarde :-
+  L = [SB,MB,SC,MC,SD,MD,SL,ML,SM,MM], fd_domain(L,0,1),
+  SB #&lt;=&gt; (SC+MC #= 1),        % C. ne prend que du sel OU que de la moutarde
+  MB #&lt;=&gt; ((SD+MD #= 0) ## (SM+MM #= 2)), % ou bien ... ou bien
+  ... , fd_labeling(L), write(L), nl.</pre>
+<p><b>Partition</b> en k parties : X<sub>i</sub> ∈ {1..k} = partie de l'élément i ; contraintes de sommes par partie avec booléens <code>(Xi #= P)</code> réifiés ; casser les symétries (<code>X1 #= 1</code>).<br>
+<b>Couverture de sommets</b> min : X<sub>v</sub> ∈ {0,1}, ∀[u,v] : <code>Xu + Xv #&gt;= 1</code>, <code>fd_minimize(fd_labeling(L), Somme)</code>.<br>
+<b>Coloriage</b> : C<sub>v</sub> ∈ {1..k}, adjacents ⇒ <code>Cu #\= Cv</code>. <b>Reines</b> : <code>Xi #\= Xj</code>, <code>Xi - Xj #\= J - I</code>, <code>Xi - Xj #\= I - J</code>. <b>Carré magique / sudoku</b> : all_different + sommes. <b>SEND+MORE</b> : chiffres distincts, S, M ≠ 0, somme pondérée (ou retenues).<br>
+<b>Ordonnancement</b> : S<sub>i</sub> début, p<sub>i</sub> durée. Précédence <code>Si + Pi #=&lt; Sj</code> ; disjonction (même machine) <code>(Si+Pi #=&lt; Sj) #\/ (Sj+Pj #=&lt; Si)</code> ; makespan <code>Cmax #&gt;= Si + Pi</code> ∀i puis <code>fd_minimize(..., Cmax)</code>. 2 machines : M<sub>i</sub> ∈ {1,2}, <code>(Mi #= Mj) #==&gt; disjonction</code>.</p>
+<p><b>Rédaction attendue</b> : texte du modèle (variables, domaines, contraintes numérotées) puis code commenté ligne à ligne.</p></div>
+
+<div class="box"><h2>PL / PLNE : rédiger un modèle</h2>
+<p>Ordre imposé : <b>paramètres</b> (données) → <b>variables de décision</b> (sens, domaine : ℝ<sup>+</sup>, ℕ, {0,1}) → <b>objectif</b> (min/max) → <b>contraintes</b> (une ligne par famille, avec son « ∀ » et une phrase).</p>
+<div class="ex"><b>Affectation (A25)</b> : A<sub>ij</sub> coût de i sur j. x<sub>ij</sub> = 1 si i fait j.<br>
+min Σ<sub>i</sub>Σ<sub>j</sub> A<sub>ij</sub> x<sub>ij</sub> · Σ<sub>j</sub> x<sub>ij</sub> = 1 ∀i (une tâche par employé) · Σ<sub>i</sub> x<sub>ij</sub> = 1 ∀j (une personne par tâche) · x<sub>ij</sub> ∈ {0,1}.<br>
+« i fait j <b>ou</b> k et aucune autre » : <b>x<sub>ij</sub> + x<sub>ik</sub> = 1</b> (avec Σ<sub>j</sub> x<sub>ij</sub> = 1, les autres valent 0). La matrice est totalement unimodulaire : la relaxation continue donne une solution entière.</div>
+<p><b>Sac à dos</b> : max Σ v<sub>i</sub>x<sub>i</sub>, Σ w<sub>i</sub>x<sub>i</sub> ≤ W. <b>Bin-packing</b> : y<sub>k</sub> = boîte k utilisée, x<sub>ik</sub> = article i dans k ; min Σ y<sub>k</sub> ; Σ<sub>k</sub> x<sub>ik</sub> = 1 ∀i ; Σ<sub>i</sub> u<sub>i</sub>x<sub>ik</sub> ≤ y<sub>k</sub> ∀k. <b>Couverture / hitting set</b> : min Σ x<sub>e</sub> ; Σ<sub>e∈s</sub> x<sub>e</sub> ≥ 1 ∀s ∈ S. <b>Localisation</b> : y<sub>j</sub> ouvrir j (coût f<sub>j</sub>), x<sub>ij</sub> ≤ y<sub>j</sub>.</p></div>
+
+<div class="box"><h2>Linéariser la logique (x, y, z ∈ {0,1})</h2>
+<table><tr><th>Énoncé</th><th>Contrainte</th></tr>
+<tr><td>x ⇒ y</td><td>x ≤ y</td></tr>
+<tr><td>x ou y (au moins un)</td><td>x + y ≥ 1</td></tr>
+<tr><td>exactement un / au plus un</td><td>x + y = 1 / x + y ≤ 1</td></tr>
+<tr><td>z = x ∧ y</td><td>z ≤ x, z ≤ y, z ≥ x + y − 1</td></tr>
+<tr><td>z = x ∨ y</td><td>z ≥ x, z ≥ y, z ≤ x + y</td></tr>
+<tr><td>si y = 1 alors a·v ≤ b</td><td>a·v ≤ b + M(1 − y) (grand M)</td></tr>
+<tr><td>coût fixe : v &gt; 0 ⇒ payer f</td><td>v ≤ M·y, objectif + f·y</td></tr>
+<tr><td>disjonction i / j (même machine)</td><td>S<sub>i</sub> + p<sub>i</sub> ≤ S<sub>j</sub> + M(1 − y<sub>ij</sub>) et S<sub>j</sub> + p<sub>j</sub> ≤ S<sub>i</sub> + M·y<sub>ij</sub></td></tr>
+<tr><td>min max (makespan)</td><td>C ≥ S<sub>i</sub> + p<sub>i</sub> ∀i, min C</td></tr>
+<tr><td>|e| dans l'objectif</td><td>e = e⁺ − e⁻, e⁺, e⁻ ≥ 0, min e⁺ + e⁻</td></tr>
+<tr><td>au plus k parmi n</td><td>Σ x<sub>i</sub> ≤ k</td></tr></table></div>
+
+<div class="box"><h2>PLNE du TSP (A23) et du TOP (A25)</h2>
+<p><b>TSP</b> : x<sub>ij</sub> = 1 si on va de i à j. min Σ c<sub>ij</sub>x<sub>ij</sub> ; Σ<sub>j</sub> x<sub>ij</sub> = 1 ∀i ; Σ<sub>i</sub> x<sub>ij</sub> = 1 ∀j ; + anti-sous-tours :</p>
+<ul><li><b>Sous-ensembles</b> : Σ<sub>i∈S</sub>Σ<sub>j∈S</sub> x<sub>ij</sub> ≤ |S| − 1, ∀S ⊂ X, 2 ≤ |S| ≤ n − 1 → ~2<sup>n</sup> contraintes, relaxation <b>forte</b>.</li>
+<li><b>MTZ</b> : u<sub>i</sub> − u<sub>j</sub> + n·x<sub>ij</sub> ≤ n − 1, ∀i ≠ j ∈ {2..n}, 1 ≤ u<sub>i</sub> ≤ n − 1 (u = rang de passage) → O(n²) contraintes, relaxation <b>faible</b>.</li></ul>
+<p><b>TOP</b> (m véhicules de d à a, durée ≤ L, profit P<sub>i</sub> une fois) : x<sub>ijk</sub> arc (i,j) par k, y<sub>ik</sub> = i servi par k. max Σ<sub>i,k</sub> P<sub>i</sub>y<sub>ik</sub> ; Σ<sub>j</sub> x<sub>djk</sub> = Σ<sub>i</sub> x<sub>iak</sub> = 1 ∀k ; Σ<sub>j</sub> x<sub>ijk</sub> = Σ<sub>j</sub> x<sub>jik</sub> = y<sub>ik</sub> ∀i,k (conservation) ; Σ<sub>k</sub> y<sub>ik</sub> ≤ 1 ∀i ; Σ<sub>ij</sub> t<sub>ij</sub>x<sub>ijk</sub> ≤ L ∀k ; MTZ par véhicule. Méthode exacte : PSE (borne = relaxation continue ou profit des clients atteignables), génération de colonnes (branch &amp; price), ou PLNE + solveur.</p></div>
+
+<div class="box"><h2>Programmes complets à adapter</h2>
+<pre>% Couverture de sommets de cardinal minimal (P18, A18)
+couverture(L, N) :-
+    L = [A,B,C,D,E], fd_domain(L, 0, 1),     % X=1 : sommet dans S
+    A + B #&gt;= 1, A + C #&gt;= 1, B + D #&gt;= 1,   % une ligne par arête [u,v]
+    C + D #&gt;= 1, D + E #&gt;= 1,
+    N #= A + B + C + D + E,
+    fd_minimize(fd_labeling(L), N).
+
+% Partition de {1..7} en 2 parties de même somme (A21, A23)
+partition(L) :-
+    L = [X1,X2,X3,X4,X5,X6,X7], fd_domain(L, 0, 1), % Xi=1 : i dans A
+    X1 #= 1,                                        % casse la symétrie
+    1*X1+2*X2+3*X3+4*X4+5*X5+6*X6+7*X7 #= 14,       % somme(A) = 28/2
+    fd_labeling(L).
+% k parties : Xi in 1..k et booléens Bip #&lt;=&gt; (Xi #= P), sommes par partie
+
+% Ordonnancement : précédences, disjonctions, makespan
+ordo([S1,S2,S3], Cmax) :-
+    fd_domain([S1,S2,S3], 0, 50),
+    S1 + 3 #=&lt; S2,                                  % 1 avant 2
+    (S2 + 4 #=&lt; S3) #\/ (S3 + 2 #=&lt; S2),            % 2 et 3 disjointes
+    Cmax #&gt;= S2 + 4, Cmax #&gt;= S3 + 2,
+    fd_minimize(fd_labeling([S1,S2,S3]), Cmax).</pre></div>
+
+<div class="box"><h2>« Ajouter une contrainte » (PL, x binaires)</h2>
+<ul><li>i fait au plus 2 tâches : Σ<sub>j</sub> x<sub>ij</sub> ≤ 2 (remplace = 1).</li>
+<li>si i fait j alors k fait l : x<sub>ij</sub> ≤ x<sub>kl</sub>.</li>
+<li>i et k ne travaillent pas sur la même tâche : x<sub>ij</sub> + x<sub>kj</sub> ≤ 1 ∀j.</li>
+<li>i ne fait pas j : x<sub>ij</sub> = 0. Exactement un de {j, k, l} : x<sub>ij</sub> + x<sub>ik</sub> + x<sub>il</sub> = 1.</li>
+<li>Durée max par employé : Σ<sub>j</sub> A<sub>ij</sub> x<sub>ij</sub> ≤ H. Coût total ≤ B : Σ A<sub>ij</sub>x<sub>ij</sub> ≤ B.</li>
+<li>Bin-packing : un article i dans une boîte ouverte seulement : x<sub>ik</sub> ≤ y<sub>k</sub> ; casser la symétrie y<sub>k</sub> ≥ y<sub>k+1</sub>.</li></ul>
+<p class="small">Toujours redire le sens de chaque variable et justifier pourquoi la contrainte suffit.</p></div>
+
+</div><div class="foot">AI09 · recto</div>
+</section>
+
+<section class="page">
+<div class="head"><h1>AI09 · Verso : copie 3, graphes et tournées</h1><span class="meta">Mêmes instances d'une année à l'autre : minoterie, grille Q=8, réseau A–K, matrice 6×6</span></div>
+<div class="cols">
+
+<div class="box"><h2>Définitions de graphes</h2>
+<p><b>Hamiltonien</b> = chaque <b>sommet</b> 1 fois (TSP) · <b>Eulérien</b> = chaque <b>arête</b> 1 fois (postier). <b>Euler</b> : G connexe a un cycle eulérien ⇔ <b>tous les degrés pairs</b> ; une chaîne eulérienne ⇔ 0 ou 2 sommets impairs. Orienté : circuit eulérien ⇔ connexe et <b>pseudo-symétrique</b> (d⁺ = d⁻ partout). Poignées de main : Σd = 2|E| ⇒ nb de sommets impairs <b>pair</b>. Arbre = connexe sans cycle, n − 1 arêtes. ACM : Kruskal, Prim. Couplage = arêtes sans sommet commun. Inégalité triangulaire : c(i,k) ≤ c(i,j) + c(j,k) (vraie en euclidien).</p></div>
+
+<div class="box"><h2>Postier chinois (A11, A13, A15, A16, A18, A25)</h2>
+<ol><li>Tableau des <b>degrés</b> (attention aux sommets de degré 5).</li>
+<li>Impairs ⇒ « pas eulérien (théorème d'Euler), on doit repasser par certaines rues ».</li>
+<li><b>Plus courts chemins</b> entre impairs, écrire <b>tous</b> les appariements (4 impairs → 3), garder le min.</li>
+<li><b>Doubler</b> ces chemins ⇒ eulérien. <b>Longueur = Σ arêtes + couplage</b>. Donner un cycle <b>depuis le dépôt</b> (Fleury : ne pas couper le graphe restant).</li></ol>
+<div class="ex"><b>Réseau A–K</b> (AB 1000, AH 280, BK 200, BC 600, HK 200, KC 120, HF 200, HD 400, KD 640, CD 200, FD 1000, FE 360, ED 120 ; Σ = 5 320) : impairs <b>B(3) C(3) D(5) F(3)</b>. BC 320 (BKC), DF 480 (DEF), BF 600 (BKHF), CD 200, BD 520, CF 520 → {BC}+{DF} = {BF}+{CD} = <b>800</b>. Total <b>6 120 m = 6,12 km</b>. Cycle : B A H D C B K C K D E D F E F H K B.<br>Q'' (A16) : Σ 45 + 7 = <b>52</b>.</div>
+<p>CARP = postier <b>avec capacité</b> (demandes sur les arêtes, salage) : NP-difficile ; postier simple : polynomial (couplage).</p></div>
+
+<div class="box"><h2>TSP : bornes, ratios, preuves types</h2>
+<p><b>Bornes inf.</b> : ACM (retirer une arête d'un tour donne un arbre couvrant ⇒ c(ACM) ≤ OPT) ; <b>1-arbre</b> (ACM sur n−1 sommets + 2 plus petites arêtes du sommet exclu) ; réduction de Little ; ½ Σ<sub>v</sub> (2 plus petites arêtes de v). <b>Prouver l'optimalité sans méthode exacte</b> (A21) : exhiber une borne inf. = coût de la solution.</p>
+<p><b>Ratio</b> ρ : ∀I, H(I) ≤ ρ·OPT(I). « Arbitrairement grand » : exhiber une <b>famille</b> d'instances où H/OPT → ∞.</p>
+<table><tr><th>Heuristique</th><th>Ratio</th></tr>
+<tr><td>PPV</td><td>non borné sans Δ (arête finale de coût M → ∞) ; O(log n) avec Δ</td></tr>
+<tr><td>Arbre doublé</td><td><b>2</b> (avec Δ) : c(H) ≤ 2c(ACM) ≤ 2 OPT</td></tr>
+<tr><td>Christofides</td><td><b>3/2</b> (avec Δ) : ACM ≤ OPT, couplage ≤ OPT/2</td></tr>
+<tr><td>2-opt</td><td>pas de ratio constant</td></tr></table>
+<p><b>Visites multiples + Δ</b> (A05, A09, P18) : on court-circuite les répétitions sans allonger ⇒ il existe un optimum visitant chaque ville une fois. <b>2-opt et croisements</b> (euclidien) : 2 arêtes croisées = diagonales d'un quadrilatère, plus longues que 2 côtés opposés (inégalité triangulaire sur le point d'intersection) ⇒ le 2-opt améliore ⇒ un tour 2-opt-optimal <b>ne se croise pas</b> ; réciproque fausse. <b>Exact O(n!)</b> : énumérer les (n−1)!/2 tours. Optimum local ≠ global : un PPV + 2-opt peut rester bloqué (A21).</p>
+<p><b>Approx. k-absolue</b> : |F* − F| ≤ k ∀I (A13 : F* − F ≤ 1).</p></div>
+
+<div class="box"><h2>Heuristiques TSP</h2>
+<ul><li><b>PPV</b> : aller à la ville non visitée la plus proche ; annoncer la règle d'égalité.</li>
+<li><b>Christofides</b> : 1 ACM ; 2 couplage parfait min sur les sommets de degré <b>impair</b> de l'ACM ; 3 ACM + couplage ⇒ cycle eulérien ; 4 <b>raccourcis</b>. (Matrice 6×6 A14/A15 : ACM 8, couplage AB+CF = 5, tour ABCFEDA = <b>14</b> = optimal.)</li>
+<li><b>2-opt</b> : retirer (a,b), (c,d), remettre (a,c), (b,d) ; gain = c<sub>ab</sub> + c<sub>cd</sub> − c<sub>ac</sub> − c<sub>bd</sub> &gt; 0 ; le segment b…c est inversé.</li>
+<li><b>Fletcher</b> : arêtes par longueur croissante, refuser si <b>degré 3</b> ou <b>sous-cycle</b> ; la dernière ferme le cycle.</li>
+<li><b>Shamos</b> (élastique) : <b>enveloppe convexe</b> (dépôt inclus) puis insérer le point de plus petit surcoût d(i,k) + d(k,j) − d(i,j).</li></ul></div>
+
+<div class="box"><h2>Little (PSE, A11, A12, A14, A15)</h2>
+<ol><li><b>Réduire</b> : − min de chaque ligne, puis de chaque colonne ; borne = Σ des min.</li>
+<li><b>Regret</b> de chaque 0 (i,j) : min ligne i (hors j) + min colonne j (hors i).</li>
+<li>Séparer sur le <b>regret max</b> : « sans (i,j) » : borne + regret (mettre ∞) ; « avec (i,j) » : supprimer ligne i et colonne j, <b>∞ sur l'arc qui fermerait un sous-cycle</b> (fin de chaîne → début), réduire, ajouter.</li>
+<li>Explorer la plus petite borne ; <b>élaguer</b> si borne ≥ meilleure solution ; conclure « toutes les feuilles ≥ 14 ⇒ 14 optimal ».</li></ol>
+<p class="small">Matrice asymétrique (A11, A12) : ne pas symétriser. 6×6 A15 : borne racine 9, regret max AB = 3, tour ABCDEFA = 14.</p></div>
+
+<div class="box"><h2>VRP : PPV, balayage, Beasley, Clarke-Wright</h2>
+<p>Départ : ⌈Σ demandes / Q⌉ = nb min de camions. Cluster first-route second (Gillett-Miller) ↔ route first-cluster second (Beasley).</p>
+<ul><li><b>PPV tournée par tournée</b> : client le plus proche <b>qui tient</b> encore ; sinon retour dépôt.</li>
+<li><b>Gillett-Miller</b> : angle polaire θ = atan2(y − y<sub>D</sub>, x − x<sub>D</sub>) depuis le client et dans le sens imposés ; remplir le secteur jusqu'à Q ; TSP par secteur (Shamos, Fletcher). Égalité d'angle : le plus proche d'abord.</li>
+<li><b>Beasley</b> : tour géant numéroté 1..n ; arc (i−1 → j) si clients i..j tiennent dans Q, coût = dépôt → i → … → j → dépôt ; <b>plus court chemin</b> 0 → n (V(j) = min V(i−1) + coût). Optimal <b>pour l'ordre donné</b> seulement. (A15 : 24, découpage (B)(C,D)(E,F).)</li>
+<li><b>Clarke-Wright</b> : économie e(i,j) = d(i,0) + d(0,j) − d(i,j), décroissante ; fusionner si tournées différentes, i et j <b>en bout</b>, charge ≤ Q.</li></ul>
+<div class="ex"><b>Minoterie</b> (dépôt (3,3), Q = 10 t, 30 t) : PPV = 3 tournées, <b>47,22 km</b> ; Gillett-Miller depuis 8 (anti-horaire) + Shamos = <b>38,18 km</b> (−19 %).<br><b>Grille Q = 8 (A06, A18, A23)</b> : « que constate-t-on ? » → résultat (et nb de camions) <b>dépend de l'axe de départ</b> ; secteurs formés sur l'angle seul, sans distances. Améliorations : essayer tous les axes et garder le meilleur ; échanges/déplacements de clients entre secteurs voisins ; 2-opt dans chaque tournée.</div>
+<p class="small">√2 1,41 · √5 2,24 · √8 2,83 · √10 3,16 · √13 3,61 · √17 4,12 · √18 4,24 · √20 4,47 · √26 5,10 · √29 5,39 · √37 6,08</p></div>
+
+<div class="box"><h2>Dijkstra · ordonnancement · métaheuristiques</h2>
+<p><b>Dijkstra</b> (coûts ≥ 0) : d(s) = 0 ; fixer le sommet non définitif de plus petit d ; relâcher d(j) = min(d(j), d(i) + c<sub>ij</sub>) en notant le prédécesseur ; tableau une ligne par itération.</p>
+<p><b>Potentiel-tâches</b> : date au plus tôt t<sub>j</sub> = max(t<sub>i</sub> + p<sub>i</sub>) (avant) ; au plus tard T<sub>i</sub> = min(T<sub>j</sub>) − p<sub>i</sub> (arrière) ; marge totale T − t ; <b>chemin critique</b> = marges nulles, longueur = durée min. Méthode sérielle : liste de priorités, placer chaque tâche au plus tôt selon ressources. Précédence ≠ disjonction (pas d'ordre imposé).</p>
+<p><b>Atelier sans attente</b> → TSP : ville = job, c<sub>ij</sub> = décalage minimal entre le début de i et celui de j sans attente.</p>
+<p><b>Métaheuristique</b> : schéma général pour sortir des optimums locaux : descente (voisinage, optimum local), <b>tabou</b> (liste de mouvements interdits), <b>recuit</b> (accepter une dégradation avec proba e<sup>−Δ/T</sup>, T ↓), <b>génétique</b> (population, croisement, mutation), GRASP, ILS. Constructive (PPV, Christofides) ≠ amélioration (2-opt).</p></div>
+
+<div class="box"><h2>Présenter les calculs (copie 3)</h2>
+<p><b>Beasley A15</b> (tour géant B C D E F, Q = 5, demandes 3 1 2 3 1) :</p>
+<table class="small"><tr><th>arc</th><th>tournée</th><th>coût</th><th>arc</th><th>tournée</th><th>coût</th></tr>
+<tr><td>0→1</td><td>ABA</td><td>2</td><td>2→4</td><td>ADEA</td><td>10</td></tr>
+<tr><td>0→2</td><td>ABCA</td><td>6</td><td>3→4</td><td>AEA</td><td>8</td></tr>
+<tr><td>1→2</td><td>ACA</td><td>8</td><td>3→5</td><td>AEFA</td><td>11</td></tr>
+<tr><td>1→3</td><td>ACDA</td><td>11</td><td>4→5</td><td>AFA</td><td>10</td></tr>
+<tr><td>2→3</td><td>ADA</td><td>8</td><td></td><td></td><td></td></tr></table>
+<p class="small">V1 = 2, V2 = 6, V3 = min(2+11, 6+8) = 13, V4 = min(6+10, 13+8) = 16, V5 = min(13+11, 16+10) = <b>24</b>. PPV sur la même instance : 21 (2 camions) ⇒ l'ordre du tour géant compte.</p>
+<p><b>Shamos</b> : écrire chaque surcoût, ex. d(2,5) + d(5,D) − d(2,D) = 1 + 2,24 − 3,16 = 0,07 ; insérer le plus petit.</p>
+<p><b>Gillett-Miller</b> : tableau client | angle | demande | cumul | secteur, puis un dessin par secteur.</p>
+<p><b>PPV non borné (preuve)</b> : villes sur une ligne + une arête retour de coût M ; le PPV est forcé de la prendre alors que OPT ne dépend pas de M ⇒ PPV/OPT → ∞ quand M → ∞.</p>
+<p><b>Christofides 3/2</b> : c(ACM) ≤ OPT ; le tour optimal raccourci sur les sommets impairs (Δ) se décompose en 2 couplages parfaits, le plus petit ≤ OPT/2 ; les raccourcis n'allongent pas (Δ) ⇒ c ≤ 1,5 OPT.</p></div>
+
+<div class="box"><h2>Pièges qui coûtent des points</h2>
+<ul><li>Annoncer la <b>règle d'égalité</b> (plus petit numéro, alphabétique) avant de l'utiliser.</li>
+<li>Postier : unités (m → km), cycle partant du bon sommet, chemins indirects plus courts (CF = 520 par K, H).</li>
+<li>Little : ∞ anti-sous-cycle après chaque « avec » ; conclure sur l'optimalité.</li>
+<li>Christofides : couplage sur les seuls sommets <b>impairs</b> de l'ACM.</li>
+<li>Ratios 2 et 3/2 : <b>seulement avec l'inégalité triangulaire</b>.</li>
+<li>Beasley : coût d'arc = aller + retour au dépôt.</li>
+<li>Une copie par exercice, nom sur chaque copie.</li></ul></div>
+
+</div><div class="foot">AI09 · verso</div>
+</section>
+
+</body></html>
