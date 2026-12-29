@@ -91,8 +91,8 @@ window.SITE = {
         {
           id: "ppc",
           titre: "PPC (GNU-Prolog)",
-          resume: "Programmation par contraintes : les 11 exercices du TD avec l'énoncé d'abord, la correction ensuite. Tous les programmes sont testés en GNU-Prolog.",
-          recherche: "Chercher (ex. reines, disjonction, fd_minimize)…",
+          resume: "Programmation par contraintes : les 11 exercices du TD et les annales A15 à A25, avec l'énoncé d'abord, la correction ensuite. Tous les programmes sont testés en GNU-Prolog.",
+          recherche: "Chercher (ex. reines, A23, disjonction)…",
           groupes: [
             {
               titre: "Vue d'ensemble",
@@ -132,6 +132,18 @@ window.SITE = {
               items: [
                 { type: "exercice", titre: "Ex 8 : construire sa maison", resume: "Précédences sans ressource, minimiser la date de fin, vérifier par le chemin critique.", src: "/ai09/ppc/exercices/ex08-maison.md", tags: ["précédence"] },
                 { type: "exercice", titre: "Ex 11 : ordonnancement (A16)", resume: "Une machine : ri, pi, di, disjonction, Cmax puis ΣCi. Version 2 machines de l'annale A16.", src: "/ai09/ppc/exercices/ex11-ordonnancement.md", tags: ["disjonction", "A16"] }
+              ]
+            },
+            {
+              titre: "5 · Annales A15 à A25",
+              resume: "Tous les exercices GNU-Prolog des finaux de A15 à A25, du plus récent au plus ancien : énoncé complet, puis correction. P19 n'en avait pas.",
+              items: [
+                { type: "exercice", titre: "Annale A25 Ex I : sel et moutarde", resume: "Énigme de Lewis Carroll : 10 variables 0/1, équivalences #<=>, ou exclusif ##.", src: "/ai09/ppc/exercices/annale-a25-sel-et-moutarde.md", tags: ["A25", "réification"] },
+                { type: "exercice", titre: "Annale A23 Ex I : partition", resume: "Couper 10 objets en deux ensembles de même poids, puis même cardinal, puis cardinal minimal. Avec l'affichage demandé.", src: "/ai09/ppc/exercices/annale-a23-partition.md", tags: ["A23", "0/1"] },
+                { type: "exercice", titre: "Annale A21 Ex II : tripartition", resume: "Trois ensembles A, B, C, deux capacités, un gain à maximiser avec fd_maximize.", src: "/ai09/ppc/exercices/annale-a21-tripartition.md", tags: ["A21", "0/1", "optimisation"] },
+                { type: "exercice", titre: "Annales P18 et A18 Ex I : couverture de sommets", resume: "Énoncé tombé deux fois à l'identique : une contrainte par arête, puis fd_minimize.", src: "/ai09/ppc/exercices/annale-a18-couverture-sommets.md", tags: ["A18", "P18", "optimisation"] },
+                { type: "exercice", titre: "Annale A16 Ex I : ordonnancement, 2 machines", resume: "Les données de l'exercice 11 avec une variable machine par tâche. Somme des fins minimale : 35.", src: "/ai09/ppc/exercices/annale-a16-ordonnancement.md", tags: ["A16", "disjonction"] },
+                { type: "exercice", titre: "Annale A15 Ex I : Akari", resume: "Placer des ampoules sur une grille 5×5 : sommes 0/1 sur des segments de lignes et de colonnes.", src: "/ai09/ppc/exercices/annale-a15-akari.md", tags: ["A15", "grille"] }
               ]
             }
           ]
