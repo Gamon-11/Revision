@@ -300,3 +300,23 @@ footer.foot{margin:56px 0 0;padding:24px 0 max(40px,env(safe-area-inset-bottom,0
 @media (hover:hover){.fiche-a4:hover{border-color:var(--fiche)}}
 @media (max-width:560px){.fiche-a4-go{display:none}}
 @media print{.fiche-a4{display:none}}
+
+/* Compte à rebours du final : panneau sur la page d'UV, encart sur la carte de l'accueil */
+.cd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin:0 0 14px;padding:16px 20px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--uv,var(--accent));border-radius:var(--radius);box-shadow:var(--shadow)}
+.cd-infos{display:flex;flex-direction:column;min-width:0}
+.cd-infos strong{font-family:var(--font-display);font-size:1.1rem}
+.cd-infos span{color:var(--muted);font-size:.93rem}
+.cd-infos span:first-of-type::first-letter,.cd-mini span:first-of-type::first-letter{text-transform:uppercase}
+.cd-infos span,.cd-mini span{display:block}
+.cd-chiffres{display:flex;gap:8px}
+.cd-chiffres div{min-width:62px;padding:8px 6px;text-align:center;background:var(--bg);border-radius:var(--radius-s)}
+.cd-chiffres b{display:block;font-family:var(--font-display);font-weight:800;font-size:1.8rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.cd-chiffres span{font-size:.8rem;color:var(--muted)}
+.cd>.cd-texte{font-family:var(--font-display);font-size:1.3rem}
+.cd [hidden]{display:none}
+.cd-mini{padding:10px 12px;background:var(--bg);border-radius:var(--radius-s);font-size:.88rem;line-height:1.45}
+.cd-mini .cd-texte{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.cd-mini span{color:var(--muted)}
+.cd-fini{opacity:.65}
+@media (max-width:560px){.cd-chiffres{width:100%}.cd-chiffres div{flex:1;min-width:0}}
+@media print{.cd,.cd-mini{display:none}}

@@ -6,6 +6,9 @@
  *   atelier : page HTML interactive (lien direct vers le fichier .html)
  *   fiche   : fichier Markdown affiché par /fiche.html (tableaux, formules LaTeX)
  *   corrige : comme une fiche, mais rangé sous « Corrigé »
+ *
+ * final (dans une UV) : date, heure et salle de l'examen, pour le compte à rebours.
+ *   Le +01:00 est l'heure de Paris en hiver (+02:00 en été).
  */
 window.SITE = {
   titre: "Révisions",
@@ -17,6 +20,7 @@ window.SITE = {
       code: "AI09",
       nom: "Recherche opérationnelle",
       examen: "Final RO06-AI09",
+      final: { debut: "2027-01-13T08:00:00+01:00", fin: "2027-01-13T10:00:00+01:00", salle: "SI S ASP (Halle Des Sports)" },
       resume: "PPC en GNU-Prolog, modélisation PLNE, TSP / VRP et heuristiques de tournées.",
       couleur: "#1f5fd1",
 
@@ -191,6 +195,7 @@ window.SITE = {
       code: "AI30",
       nom: "Systèmes multi-agents",
       examen: "Final AI30 (ex-IA04)",
+      final: { debut: "2027-01-12T17:45:00+01:00", fin: "2027-01-12T19:45:00+01:00", salle: "SI S ASP (Halle Des Sports)" },
       resume: "Agents et SMA, Go et concurrence, communication REST/JSON, simulation, vote, appariements, indices de pouvoir, jeux et négociation.",
       couleur: "#1f8a5b",
       prochaine: "Croyances (fusion et révision, distance de Hamming) : à ajouter quand elles seront vues en cours.",
@@ -414,6 +419,7 @@ window.SITE = {
       code: "SH30",
       nom: "Gestion financière",
       examen: "Final SH30 (2 h, fiche A4)",
+      final: { debut: "2027-01-14T17:45:00+01:00", fin: "2027-01-14T19:45:00+01:00", salle: "SI S ASP (Halle Des Sports)" },
       resume: "Entreprise et projet : bilan fonctionnel, FRNG, BFR, CAF, tableaux de financement, puis compte de résultat différentiel, seuil de rentabilité, emprunt, crédit-bail et plan de financement d'un projet d'investissement.",
       couleur: "#b45309",
 
@@ -502,6 +508,7 @@ window.SITE = {
       code: "AI11",
       nom: "Ingénierie des connaissances et Web sémantique",
       examen: "Final AI11 (2 h, fiche recto verso)",
+      final: { debut: "2027-01-15T11:00:00+01:00", fin: "2027-01-15T13:00:00+01:00", salle: "BF A 310" },
       resume: "Gestion des connaissances, ontologies, RDF et RDFS, OWL, SPARQL et SWRL, plongements de graphes et RAG. Annales A18 à A24 corrigées et une fiche recto verso à imprimer.",
       couleur: "#7c3aed",
 

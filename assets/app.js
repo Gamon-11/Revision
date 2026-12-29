@@ -27,13 +27,21 @@
   var TYPES = { atelier: "Atelier", exercice: "Exercice", fiche: "Fiche", corrige: "Corrigé" };
   function itemHref(it) { return it.type === "atelier" ? it.href : "/fiche.html?src=" + encodeURIComponent(it.src); }
 
-  /* ---------- thème clair / sombre ---------- */
-  var saved = store("rv-theme");
-  if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-  function currentTheme() {
-    var t = document.documentElement.dataset.theme;
-    if (t) return t;
-    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  /* ---------- thème : automatique (comme l'appareil), jour ou nuit ---------- */
+  var THEMES = { auto: ["◐", "automatique (comme l'appareil)"], light: ["☀", "jour"], dark: ["☾", "nuit"] };
+  var NEXT = { auto: "light", light: "dark", dark: "auto" };
+  function themeChoice() { var t = store("rv-theme"); return THEMES[t] ? t : "auto"; }
+  function applyTheme() {
+    var c = themeChoice(), de = document.documentElement;
+    if (c === "auto") delete de.dataset.theme; else de.dataset.theme = c;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
+    m.content = getComputedStyle(de).getPropertyValue("--paper").trim() || "#ffffff";
+  }
+  applyTheme();
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", applyTheme);
   }
 
   /* ---------- en-tête ---------- */
@@ -54,12 +62,16 @@
       (pseudo && store("rv-admin") === "1" ? '<a class="user-link" href="/admin" title="Gérer les comptes">Admin</a>' : "") +
       '<button class="icon-btn" id="theme" type="button" aria-label="Changer de thème"></button></div>';
     var b = document.getElementById("theme");
-    function paint() { b.textContent = currentTheme() === "dark" ? "☀" : "☾"; }
+    function paint() {
+      var t = THEMES[themeChoice()];
+      b.textContent = t[0];
+      b.setAttribute("aria-label", "Thème : " + t[1] + ". Cliquer pour changer");
+      b.title = "Thème : " + t[1];
+    }
     paint();
     b.onclick = function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      store("rv-theme", next);
+      store("rv-theme", NEXT[themeChoice()]);
+      applyTheme();
       paint();
     };
   }
@@ -146,6 +158,69 @@
     });
   }
 
+  /* ---------- compte à rebours des finaux ----------
+   * Lit uv.final ({ debut, fin, salle }) dans data.js. Dates affichées à l'heure de Paris. */
+  function dateParis(iso, opts) {
+    opts.timeZone = "Europe/Paris";
+    return new Intl.DateTimeFormat("fr-FR", opts).format(new Date(iso));
+  }
+  function finalInfos(f) {
+    var h = { hour: "2-digit", minute: "2-digit" };
+    return {
+      jour: dateParis(f.debut, { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+      heures: "de " + dateParis(f.debut, h) + " à " + dateParis(f.fin, h),
+      salle: "salle " + f.salle
+    };
+  }
+  function cdCarte(uv) {
+    if (!uv.final) return "";
+    var i = finalInfos(uv.final);
+    return '<div class="cd-mini" data-cd="' + esc(uv.id) + '"><strong class="cd-texte"></strong>' +
+      "<span>" + esc(i.jour) + ", " + esc(i.heures) + "</span><span>" + esc(i.salle.charAt(0).toUpperCase() + i.salle.slice(1)) + "</span></div>";
+  }
+  function cdPanneau(uv) {
+    var hero = document.querySelector(".hero");
+    if (!uv.final || !hero) return;
+    var i = finalInfos(uv.final);
+    var el = document.createElement("section");
+    el.className = "cd";
+    el.dataset.cd = uv.id;
+    el.style.setProperty("--uv", uv.couleur || "");
+    el.setAttribute("aria-label", "Compte à rebours du final " + uv.code);
+    el.innerHTML = '<div class="cd-infos"><strong>Final ' + esc(uv.code) + "</strong><span>" + esc(i.jour) + ", " + esc(i.heures) +
+      "</span><span>" + esc(i.salle.charAt(0).toUpperCase() + i.salle.slice(1)) + '</span></div><div class="cd-chiffres">' +
+      [["j", "jours"], ["h", "heures"], ["m", "min"], ["s", "s"]].map(function (u) {
+        return '<div><b data-u="' + u[0] + '">0</b><span>' + u[1] + "</span></div>";
+      }).join("") + '</div><strong class="cd-texte" hidden></strong>';
+    hero.insertAdjacentElement("afterend", el);
+  }
+  function deux(n) { return (n < 10 ? "0" : "") + n; }
+  function cdTick() {
+    var now = Date.now();
+    document.querySelectorAll("[data-cd]").forEach(function (el) {
+      var f = findUv(el.dataset.cd).final;
+      var reste = Math.ceil((new Date(f.debut).getTime() - now) / 1000);
+      var texte = el.querySelector(".cd-texte"), chiffres = el.querySelector(".cd-chiffres");
+      var etat = reste > 0 ? "avant" : now < new Date(f.fin).getTime() ? "pendant" : "fini";
+      var j = Math.floor(reste / 86400), h = Math.floor(reste / 3600) % 24, m = Math.floor(reste / 60) % 60, s = reste % 60;
+      el.classList.toggle("cd-fini", etat === "fini");
+      if (etat !== "avant") texte.textContent = etat === "pendant" ? "Final en cours" : "Final passé";
+      else if (!chiffres) texte.textContent = "Dans " + (j ? j + " j " : "") + (j || h ? deux(h) + " h " : "") + deux(m) + " min " + deux(s) + " s";
+      if (!chiffres) return;
+      chiffres.hidden = etat !== "avant";
+      texte.hidden = etat === "avant";
+      if (etat !== "avant") return;
+      var v = { j: j, h: deux(h), m: deux(m), s: deux(s) };
+      chiffres.querySelectorAll("b").forEach(function (b) { b.textContent = v[b.dataset.u]; });
+      chiffres.querySelector("span").textContent = j > 1 ? "jours" : "jour";
+    });
+  }
+  function cdDemarrer() {
+    if (!document.querySelector("[data-cd]")) return;
+    cdTick();
+    setInterval(cdTick, 1000);
+  }
+
   /* ---------- accueil ---------- */
   function renderHome() {
     header([]);
@@ -156,18 +231,21 @@
       var n = 0, all = [];
       (uv.sections || []).forEach(function (s) { n += allItems(s).length; all = all.concat(allItems(s)); });
       return '<a class="card uv-card" style="--uv:' + esc(uv.couleur || "") + '" href="/' + esc(uv.id) + '"' + rvAttr(all) + '>' +
-        '<span class="code">' + esc(uv.code) + "</span><h3>" + esc(uv.nom) + "</h3><p>" + esc(uv.resume) + "</p>" +
+        '<span class="code">' + esc(uv.code) + "</span><h3>" + esc(uv.nom) + "</h3><p>" + esc(uv.resume) + "</p>" + cdCarte(uv) +
         '<div class="meta"><span class="chip">' + (uv.sections || []).length + " section" + ((uv.sections || []).length > 1 ? "s" : "") +
         '</span><span class="chip">' + n + " ressources</span>" + (uv.examen ? '<span class="chip tag">' + esc(uv.examen) + "</span>" : "") + "</div></a>";
     }).join("") +
       '<div class="card uv-card soon"><span class="code">+</span><h3>Autre UV</h3><p>Ajoute une entrée dans <code>assets/data.js</code> et un dossier à son nom.</p></div>';
     paintCards(g);
+    cdDemarrer();
   }
 
   /* ---------- page UV ---------- */
   function renderUv() {
     var uv = findUv(body.dataset.uv);
     header([[uv.code, "/" + uv.id]]);
+    cdPanneau(uv);
+    cdDemarrer();
     var box = document.getElementById("sections");
     var secs = uv.sections || [];
     box.innerHTML = secs.map(function (s) {

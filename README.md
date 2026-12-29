@@ -17,7 +17,7 @@ Les fiches sont chargées avec `fetch`, donc il faut un petit serveur (ouvrir `i
 npx serve .
 ```
 
-`serve.json` désactive les « clean URLs » de `serve` (sa redirection de `/fiche.html?src=…` vers `/fiche` perd le `?src=` et affiche « Cette fiche n'existe pas ») et sert `/connexion`, `/revision`, `/admin`. Vercel l'ignore et garde `vercel.json`. Évite `python3 -m http.server` : il ne connaît pas `/connexion` (404).
+`serve.json` donne à `serve` les mêmes adresses que Vercel (`/`, `/ai09`, `/connexion`, `/revision`, `/admin`, sans `.html`), sauf pour `fiche.html` : sinon la redirection de `/fiche.html?src=…` vers `/fiche` perd le `?src=` et affiche « Cette fiche n'existe pas ». Après une modification de `serve.json`, relancer `npx serve .` (il ne le relit qu'au démarrage). Vercel l'ignore et garde `vercel.json`. Évite `python3 -m http.server` : il ne connaît pas `/connexion` (404).
 
 ## Organisation
 
@@ -73,7 +73,9 @@ ai09/metaheuristique/       section Métaheuristique
 1. Ajouter un objet dans `uvs` de `assets/data.js` (`id`, `code`, `nom`, `resume`, `couleur`, `sections`).
 2. Créer `<id>/index.html` en copiant `ai09/index.html` : changer `data-uv="ai09"` et remplacer le bloc de rappel
    (format de l'épreuve, priorités, antisèche) par celui de la nouvelle UV.
-3. Facultatif : `prochaine: "…"` dans l'UV affiche une carte « Prochaine section » sur sa page.
+3. Facultatif : `final: { debut: "2027-01-13T08:00:00+01:00", fin: "2027-01-13T10:00:00+01:00", salle: "…" }` dans l'UV
+   affiche le compte à rebours de l'examen sur l'accueil et sur la page de l'UV (`+01:00` = heure de Paris en hiver).
+4. Facultatif : `prochaine: "…"` dans l'UV affiche une carte « Prochaine section » sur sa page.
 
 ## Comptes et révision espacée
 
