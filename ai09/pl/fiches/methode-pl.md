@@ -118,16 +118,152 @@ Si b = 1 la première contrainte est active (i avant j) et la seconde est toujou
 
 ## Forme standard (exercices 1 à 3 du chapitre 1)
 
-La forme standard du cours : **max**, contraintes **=**, toutes les variables **≥ 0**, constantes à droite.
+### C'est quoi, et pourquoi ?
 
-| Ce qu'on a | Ce qu'on fait |
-| --- | --- |
-| min f | max (−f) |
-| contrainte ≤ b | on **ajoute** une variable d'écart s ≥ 0 : … + s = b |
-| contrainte ≥ b | on **retranche** une variable de surplus s ≥ 0 : … − s = b |
-| x ≥ 2 | on pose x' = x − 2 ≥ 0 |
-| x libre | x = u − v, u, v ≥ 0 (ou on l'élimine avec une égalité) |
-| 6 ≤ expr ≤ 15 | deux contraintes : une avec écart, une avec surplus |
+Un même problème peut s'écrire de plein de façons : avec min ou max, avec ≤, ≥ ou =, avec des variables positives ou pas. L'algorithme du simplexe, lui, n'accepte **qu'une seule forme**. La « mettre sous forme standard », c'est réécrire le problème dans cette forme **sans changer ses solutions**.
+
+La forme standard du cours a 4 règles :
+
+1. l'objectif est un **max** ;
+2. toutes les contraintes sont des **égalités (=)** ;
+3. toutes les variables sont **≥ 0** ;
+4. les variables sont **à gauche**, le nombre seul **à droite**.
+
+Exemple d'un problème **déjà** sous forme standard :
+
+```latex
+\max\ 3x + 2y \quad\text{s.c.}\quad x + y + s = 4,\qquad x, y, s \ge 0
+```
+
+Pour y arriver, on a 7 transformations, une par « défaut » possible. Chacune est expliquée avec un exemple chiffré.
+
+### 1. Objectif en min → on change de signe
+
+Minimiser une quantité, c'est pareil que maximiser son opposé : le point le plus bas de f est le point le plus haut de −f.
+
+```latex
+\min\ 3x + 2y \quad\Longrightarrow\quad \max\ -3x - 2y
+```
+
+La **solution** (les valeurs de x et y) est la même. Seule la **valeur** de l'objectif change de signe : si le coût minimal vaut 10, le max de −3x − 2y vaut −10. Pense à remettre le signe à la fin.
+
+### 2. Contrainte ≤ → on ajoute une variable d'écart
+
+```latex
+2x + 3y \le 12 \quad\Longrightarrow\quad 2x + 3y + s = 12,\qquad s \ge 0
+```
+
+**Ce que représente s** : ce qu'il reste. Si 2x + 3y sont des heures utilisées sur 12 heures disponibles, s est le nombre d'heures **non utilisées**.
+
+- x = 3, y = 1 : on utilise 2·3 + 3·1 = 9 h, donc **s = 3** (3 h libres). ✔
+- x = 6, y = 0 : on utilise 12 h, donc **s = 0** (la contrainte est saturée). ✔
+- x = 6, y = 1 : on voudrait 15 h, il faudrait s = −3, interdit car s ≥ 0. ✘ Ce point violait bien 2x + 3y ≤ 12.
+
+Donc « ≤ 12 » et « = 12 avec s ≥ 0 » acceptent exactement les mêmes (x, y).
+
+### 3. Contrainte ≥ → on retranche une variable de surplus
+
+```latex
+x + y \ge 4 \quad\Longrightarrow\quad x + y - s = 4,\qquad s \ge 0
+```
+
+**Ce que représente s** : ce qu'on a **en trop** par rapport au minimum demandé.
+
+- x = 3, y = 2 : x + y = 5, on dépasse de 1, donc **s = 1**. ✔
+- x = 1, y = 1 : x + y = 2, il faudrait s = −2, interdit. ✘ Ce point violait bien x + y ≥ 4.
+
+Moyen mnémotechnique : pour ≤ on **ajoute** ce qui manque pour atteindre b, pour ≥ on **enlève** ce qui dépasse b.
+
+### 4. Variable avec une borne (x ≥ 2) → on décale
+
+La forme standard veut x ≥ 0, pas x ≥ 2. On pose une nouvelle variable **x' = x − 2**, donc **x = x' + 2** et x' ≥ 0. Puis on **remplace x partout** (objectif et contraintes).
+
+```latex
+\max\ x + y \ \ \text{s.c.}\ \ x + y \le 10,\ x \ge 2,\ y \ge 0
+\quad\Longrightarrow\quad
+\max\ x' + y + 2 \ \ \text{s.c.}\ \ x' + y \le 8,\ x', y \ge 0
+```
+
+(x' + 2 + y ≤ 10 donne x' + y ≤ 8.) Le « + 2 » de l'objectif est une constante : elle ne change pas où se trouve l'optimum, on la met de côté et on la rajoute à la valeur finale. Une fois x' trouvé, on revient à x : si x' = 3, alors x = 5.
+
+Cas voisin, **x ≤ 0** : on pose x' = −x ≥ 0 et on remplace x par −x' partout.
+
+### 5. Variable libre (sans signe) → différence de deux positives
+
+Si x peut être négatif, on l'écrit **x = u − v** avec u ≥ 0 et v ≥ 0. Tout nombre est une différence de deux positifs :
+
+| x | u | v |
+| --- | --- | --- |
+| 5 | 5 | 0 |
+| −3 | 0 | 3 |
+| 0 | 0 | 0 |
+
+Puis on remplace x par (u − v) partout. Exemple : max x + y s.c. 2x + y = 6, y ≥ 0, x libre devient max u − v + y s.c. 2u − 2v + y = 6, u, v, y ≥ 0.
+
+**Autre méthode (celle de l'exemple 1.6 du poly)** : si x apparaît dans une égalité, on l'isole et on le remplace. Avec 2x + y = 6 : x = 3 − y/2, donc max x + y = max 3 + y/2, et il ne reste que y. On a une variable de moins.
+
+### 6. Contrainte double → deux contraintes
+
+```latex
+6 \le x + y + z \le 15 \quad\Longrightarrow\quad
+\begin{cases} x + y + z \le 15 & \Rightarrow\ x + y + z + s_1 = 15\\ x + y + z \ge 6 & \Rightarrow\ x + y + z - s_2 = 6 \end{cases}
+```
+
+Une variable d'écart pour le côté ≤, une variable de surplus pour le côté ≥.
+
+### 7. Variables des deux côtés → on regroupe
+
+```latex
+2x + 5 \le y + 9 \quad\Longrightarrow\quad 2x - y \le 4
+```
+
+On passe les variables à gauche et les nombres à droite, puis on applique la règle 2 ou 3.
+
+### Exemple complet, étape par étape
+
+Mettre sous forme standard :
+
+```latex
+\min\ 2x + 3y \quad\text{s.c.}\quad x + y \ge 5,\qquad x - 2y \le 4,\qquad x \ge 1,\qquad y \text{ libre}
+```
+
+**Étape A : les variables.** x ≥ 1 → x = x' + 1 avec x' ≥ 0 (règle 4). y libre → y = u − v avec u, v ≥ 0 (règle 5).
+
+**Étape B : on remplace dans l'objectif.**
+
+```latex
+\min\ 2(x'+1) + 3(u - v) = \min\ 2x' + 3u - 3v + 2 \ \Longrightarrow\ \max\ -2x' - 3u + 3v\ \ (\text{constante } +2 \text{ mise de côté})
+```
+
+**Étape C : on remplace dans les contraintes, on regroupe les nombres à droite.**
+
+```latex
+\begin{aligned}
+(x'+1) + (u-v) \ge 5 \ &\Longrightarrow\ x' + u - v \ge 4\\
+(x'+1) - 2(u-v) \le 4 \ &\Longrightarrow\ x' - 2u + 2v \le 3
+\end{aligned}
+```
+
+**Étape D : écart et surplus** (règles 2 et 3).
+
+**Résultat :**
+
+```latex
+\begin{aligned}
+\max\ & -2x' - 3u + 3v\\
+\text{s.c. } & x' + u - v - s_1 = 4\\
+& x' - 2u + 2v + s_2 = 3\\
+& x',\, u,\, v,\, s_1,\, s_2 \ge 0
+\end{aligned}
+```
+
+Les 4 règles sont vérifiées : un max, que des =, que des variables ≥ 0, les nombres à droite.
+
+<div class="astuce">
+
+**Checklist pour l'examen.** (1) Bornes et signes des variables d'abord (règles 4 et 5), (2) remplacer partout, (3) min → max, (4) nombres à droite, (5) un écart par ≤, un surplus par ≥, (6) recopier la liste complète des variables ≥ 0, sans oublier les s. Les corrigés détaillés des exercices 1 à 3 sont dans la page « Chapitre 1 ».
+
+</div>
 
 ## Les grands classiques à reconnaître
 
