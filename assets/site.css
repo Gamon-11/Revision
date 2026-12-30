@@ -193,6 +193,9 @@ footer.foot{margin:56px 0 0;padding:24px 0 max(40px,env(safe-area-inset-bottom,0
 .doc-actions .chip{font-size:.8rem}
 .err{background:var(--warn-soft);color:var(--warn);padding:14px 16px;border-radius:var(--radius-s)}
 
+.prose .fig{margin:1.2em 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.prose .fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.prose .fig figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;text-align:center}
 /* Modèles de PL : les 4 étapes du prof, chacune avec sa couleur */
 .prose .plm{margin:.9em 0;padding:4px 16px 6px;border-left:5px solid var(--plc);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--plc) 8%,var(--paper))}
 .prose .plm>p:first-child{margin-top:.6em}
