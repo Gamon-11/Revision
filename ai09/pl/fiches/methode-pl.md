@@ -110,6 +110,47 @@ Un PL n'accepte que des expressions **linéaires** : des nombres × des variable
 
 **Deuxième méthode** (celle de la forme standard) : x = u − v et |x| = u + v, voir le dessin suivant.
 
+#### Et pour **maximiser** |x| ? (plus difficile, peut tomber)
+
+On pourrait croire qu'il suffit de retourner les inégalités : max t avec t ≤ x et t ≤ −x. **C'est faux.** Avec x = −3, ça donne t ≤ −3 **et** t ≤ 3, donc t vaut au plus −3, alors qu'on voulait |−3| = 3.
+
+Ce qu'il faut vraiment, c'est t ≤ x **ou** t ≤ −x (t doit rester sous la plus grande des deux droites, pas sous les deux). Or dans un PL, toutes les contraintes s'appliquent **en même temps** : un « ou » ne s'écrit pas directement.
+
+<figure class="fig"><svg viewBox="0 0 560 232" role="img" aria-label="max valeur absolue : zone non convexe sous le V" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="13" fill="currentColor"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><polygon points="160,218.0 160,110 280,200 400,110 400,218.0" fill="#c2410c" fill-opacity="0.13"/><line x1="20" y1="200" x2="545" y2="200" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><text x="548" y="195" text-anchor="end" fill="currentColor">x</text><line x1="280" y1="225" x2="280" y2="10" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><text x="290" y="18" text-anchor="start" fill="currentColor">t</text><line x1="80" y1="197" x2="80" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="80" y="216" text-anchor="middle" font-size="11">-5</text><line x1="120" y1="197" x2="120" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="120" y="216" text-anchor="middle" font-size="11">-4</text><line x1="160" y1="197" x2="160" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="160" y="216" text-anchor="middle" font-size="11">-3</text><line x1="200" y1="197" x2="200" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="200" y="216" text-anchor="middle" font-size="11">-2</text><line x1="240" y1="197" x2="240" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="240" y="216" text-anchor="middle" font-size="11">-1</text><line x1="320" y1="197" x2="320" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="320" y="216" text-anchor="middle" font-size="11">1</text><line x1="360" y1="197" x2="360" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="360" y="216" text-anchor="middle" font-size="11">2</text><line x1="400" y1="197" x2="400" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="400" y="216" text-anchor="middle" font-size="11">3</text><line x1="440" y1="197" x2="440" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="440" y="216" text-anchor="middle" font-size="11">4</text><line x1="480" y1="197" x2="480" y2="203" stroke="currentColor" stroke-width="1.5"/><text x="480" y="216" text-anchor="middle" font-size="11">5</text><line x1="280" y1="200" x2="480" y2="50" stroke="#1f6fd1" stroke-width="2.5"/><text x="480" y="42" text-anchor="middle" fill="#1f6fd1" font-weight="600">t ≤ x</text><line x1="280" y1="200" x2="80" y2="50" stroke="#c2410c" stroke-width="2.5"/><text x="80" y="42" text-anchor="middle" fill="#c2410c" font-weight="600">t ≤ −x</text><line x1="160" y1="218.0" x2="160" y2="110" stroke="#8a96a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="400" y1="218.0" x2="400" y2="110" stroke="#8a96a6" stroke-width="1" stroke-dasharray="3 3"/><text x="280" y="171.5" text-anchor="middle" fill="#c2410c" font-weight="600" font-size="12">zone permise : sous l&#39;une OU l&#39;autre</text><text x="280" y="186.5" text-anchor="middle" fill="#c2410c" font-size="11">(forme de V : pas convexe)</text><line x1="160" y1="209.0" x2="160" y2="118" stroke="#e07b00" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar)"/><circle cx="160" cy="110" r="6" fill="#e07b00"/><text x="150" y="134" text-anchor="end" fill="#e07b00" font-weight="600">max t → t = 3 = |−3|</text></svg><figcaption>Pour maximiser, t doit être sous l&#39;une <strong>ou</strong> l&#39;autre droite : la zone a une forme de V, avec un creux. Un PL ne sait décrire que des zones sans creux (convexes) : il faut une binaire.</figcaption></figure>
+
+**La solution : une binaire b et un grand M**, exactement comme la disjonction de l'astuce 5. On suppose x borné : −L ≤ x ≤ L.
+
+```latex
+\max\ t \quad\text{s.c.}\quad t \le x + M(1 - b),\qquad t \le -x + M\,b,\qquad -L \le x \le L,\qquad b \in \{0,1\}
+```
+
+- **b = 1** : la 1re contrainte devient t ≤ x (active), la 2e devient t ≤ −x + M, toujours vraie. Le solveur choisit b = 1 quand x ≥ 0.
+- **b = 0** : c'est l'inverse, t ≤ −x est active. Le solveur choisit b = 0 quand x ≤ 0.
+
+**Combien vaut M ?** Il faut que la contrainte désactivée soit vraie quoi qu'il arrive. Avec b = 1, on a besoin de −x + M ≥ x, soit M ≥ 2x, donc **M ≥ 2L** suffit.
+
+Autre écriture équivalente avec u et v : x = u − v, max u + v, et on interdit u et v positifs en même temps avec u ≤ L·b et v ≤ L·(1 − b).
+
+<div class="astuce">
+
+**À retenir.** min |x| : facile, deux contraintes « ≥ » (t ≥ x **et** t ≥ −x). max |x| : un « ou » caché, donc une binaire et un grand M. Même règle que pour min max : min d'un max est facile, **max d'un max** demande une binaire.
+
+</div>
+
+<details class="corr"><summary>Mini-exercice : max |x − 1| sous 0 ≤ x ≤ 5</summary>
+
+On pose t pour |x − 1|. Ici x − 1 varie entre −1 et 4, donc |x − 1| ≤ 4 et **M = 2 × 4 = 8** suffit.
+
+```latex
+\max\ t \quad\text{s.c.}\quad t \le (x-1) + 8(1-b),\qquad t \le -(x-1) + 8b,\qquad 0 \le x \le 5,\qquad b\in\{0,1\}
+```
+
+Avec b = 1 : t ≤ x − 1, le meilleur est x = 5, t = 4. Avec b = 0 : t ≤ 1 − x, le meilleur est x = 0, t = 1. Le solveur garde **b = 1, x = 5, t = 4** = |5 − 1|. ✔
+
+Si on avait écrit (à tort) t ≤ x − 1 **et** t ≤ 1 − x, le meilleur serait x = 1, t = 0 : complètement faux.
+
+</details>
+
 ### 3. Variable libre : x = u − v
 
 **Quand ?** Une variable qui peut être négative (forme standard), ou pour remplacer une valeur absolue.
